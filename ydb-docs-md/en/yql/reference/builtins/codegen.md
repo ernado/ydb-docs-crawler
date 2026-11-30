@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/builtins/codegen.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/codegen.md"
 description: "When running calculations, you can generate the code including S-expressions nodes. This uses a mechanism for packing the code in the resource. After building t"
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Functions for code generation

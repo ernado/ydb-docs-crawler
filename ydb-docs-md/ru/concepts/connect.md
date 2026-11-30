@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/concepts/connect.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/concepts/connect.md"
 description: "Для соединения с БД YDB из YDB CLI или приложения, использующего YDB SDK, необходимо указать эндпоинт и путь базы данных. Эндпоинт."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Соединение с БД

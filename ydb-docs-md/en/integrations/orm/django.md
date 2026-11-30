@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/integrations/orm/django.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/integrations/orm/django.md"
 description: "Django is a popular Python web framework with a powerful ORM for working with databases."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Django

@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/concepts/query_execution/federated_query/ydb.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/concepts/query_execution/federated_query/ydb.md"
 description: "YDB can act as an external data source for another YDB database. This section discusses the organization of collaboration between two independent YDB databases"
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Working with YDB Databases

@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/dev/primary-key/column-oriented.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/dev/primary-key/column-oriented.md"
 description: "В отличие от строковых таблиц YDB, колоночные таблицы партиционируют данные не по первичным ключам, а по специально выделенным ключам — ключам партицирования. П"
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Выбор ключей для максимальной производительности колоночных таблиц

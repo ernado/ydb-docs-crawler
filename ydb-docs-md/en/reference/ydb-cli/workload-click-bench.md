@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/ydb-cli/workload-click-bench.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/workload-click-bench.md"
 description: "The load is based on data and queries from the https://github.com/ClickHouse/ClickBench repository, and the queries and table layout are adapted to YDB."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # ClickBench load
@@ -55,7 +55,7 @@ ydb workload clickbench init --help
 | `--external-s3-endpoint <value>` or `-e <value>` | Only relevant for external tables. Link to S3 Bucket with data. |  |
 | `--string` | Use `String` type for text fields. `Utf8` is used by default. |  |
 | `--datetime` | Use `Date`, `Datetime` and `Timestamp` type for time-related fields. | `Date32`, `Datetime64` and `Timestamp64` |
-| `--partition-size` | Maximum partition size in megabytes (AUTO_PARTITIONING_PARTITION_SIZE_MB) for row tables. | 2000 |
+| `--partition-size` | Maximum partition size in mebibytes (`AUTO_PARTITIONING_PARTITION_SIZE_MB`) for row tables. | 2048 |
 | `--clear` | If the table at the specified path has already been created, it will be deleted. |  |
 | `--dry-run` | Do not execute initialization queries, but only display their text. |  |
 

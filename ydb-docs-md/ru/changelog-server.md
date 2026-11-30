@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/changelog-server.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/changelog-server.md"
 description: "Версия 26.1 Версия 26.1.1.22. Дата выхода: 27 июля 2026. Исправления ошибок."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Список изменений YDB Server

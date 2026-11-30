@@ -3929,6 +3929,11 @@
             }
           ],
           "id": "751"
+        },
+        {
+          "name": "Clock skew between client hosts and the cluster",
+          "href": "en/troubleshooting/client-clock-skew",
+          "id": "753"
         }
       ],
       "id": "722"
@@ -3940,40 +3945,40 @@
         {
           "name": "General questions",
           "href": "en/faq/common",
-          "id": "754"
+          "id": "755"
         },
         {
           "name": "SDK",
           "href": "en/faq/sdk",
-          "id": "755"
+          "id": "756"
         },
         {
           "name": "Errors",
           "href": "en/faq/errors",
-          "id": "756"
+          "id": "757"
         },
         {
           "name": "YQL",
           "href": "en/faq/yql",
-          "id": "757"
+          "id": "758"
         },
         {
           "name": "Analytics",
           "href": "en/faq/analytics",
-          "id": "758"
+          "id": "759"
         },
         {
           "name": "Known issues",
           "href": "en/faq/known-issues",
-          "id": "759"
+          "id": "760"
         },
         {
           "name": "All questions on one page",
           "href": "en/faq/all",
-          "id": "760"
+          "id": "761"
         }
       ],
-      "id": "753"
+      "id": "754"
     },
     {
       "name": "Public materials",
@@ -3985,25 +3990,25 @@
             {
               "name": 2025,
               "href": "en/public-materials/videos/2025",
-              "id": "764"
+              "id": "765"
             },
             {
               "name": 2024,
               "href": "en/public-materials/videos/2024",
-              "id": "765"
+              "id": "766"
             },
             {
               "name": 2023,
               "href": "en/public-materials/videos/2023",
-              "id": "766"
+              "id": "767"
             },
             {
               "name": 2022,
               "href": "en/public-materials/videos/2022",
-              "id": "767"
+              "id": "768"
             }
           ],
-          "id": "763"
+          "id": "764"
         },
         {
           "name": "Articles",
@@ -4012,18 +4017,18 @@
             {
               "name": 2024,
               "href": "en/public-materials/publications/2024",
-              "id": "769"
+              "id": "770"
             },
             {
               "name": 2023,
               "href": "en/public-materials/publications/2023",
-              "id": "770"
+              "id": "771"
             }
           ],
-          "id": "768"
+          "id": "769"
         }
       ],
-      "id": "762"
+      "id": "763"
     },
     {
       "name": "Downloads",
@@ -4032,35 +4037,35 @@
         {
           "name": "YDB Open-Source Database",
           "href": "en/downloads/ydb-open-source-database",
-          "id": "772"
+          "id": "773"
         },
         {
           "name": "Yandex Enterprise Database",
           "href": "en/downloads/yandex-enterprise-database",
-          "id": "773"
+          "id": "774"
         },
         {
           "name": "YDB CLI",
           "href": "en/downloads/ydb-cli",
-          "id": "774"
+          "id": "775"
         },
         {
           "name": "YDB DSTool",
           "href": "en/downloads/ydb-dstool",
-          "id": "775"
+          "id": "776"
         },
         {
           "name": "YDB Ops",
           "href": "en/downloads/ydb-ops",
-          "id": "776"
+          "id": "777"
         },
         {
           "name": "YDB Ansible",
           "href": "en/downloads/ydb-ansible",
-          "id": "777"
+          "id": "778"
         }
       ],
-      "id": "771"
+      "id": "772"
     },
     {
       "name": "Changelog",
@@ -4068,25 +4073,25 @@
         {
           "name": "YDB Server",
           "href": "en/changelog-server",
-          "id": "779"
+          "id": "780"
         },
         {
           "name": "Yandex Enterprise Database",
           "href": "en/changelog-enterprise",
-          "id": "780"
+          "id": "781"
         },
         {
           "name": "YDB CLI",
           "href": "en/changelog-cli",
-          "id": "781"
+          "id": "782"
         },
         {
           "name": "Security changelog",
           "href": "en/security-changelog",
-          "id": "782"
+          "id": "783"
         }
       ],
-      "id": "778"
+      "id": "779"
     }
   ],
   "path": "en/toc.yaml",

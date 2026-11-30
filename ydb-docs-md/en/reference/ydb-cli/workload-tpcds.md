@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/ydb-cli/workload-tpcds.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/workload-tpcds.md"
 description: "The workload is based on the TPC-DS specification, with the queries and table schemas adapted for YDB."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # TPC-DS workload
@@ -53,7 +53,7 @@ ydb workload tpcds init --help
 | `--external-s3-endpoint <value>` or `-e <value>` | Relevant only for external tables. Link to the S3 bucket with data. |  |
 | `--string` | Use the `String` type for text fields. | `Utf8` |
 | `--datetime` | Use for time-related fields of type `Date`, `Datetime`, and `Timestamp`. | `Date32`, `Datetime64`, `Timestamp64` |
-| `--partition-size` | Maximum partition size in megabytes (AUTO_PARTITIONING_PARTITION_SIZE_MB) for row tables. | 2000 |
+| `--partition-size` | Maximum partition size in mebibytes (`AUTO_PARTITIONING_PARTITION_SIZE_MB`) for row tables. | 2048 |
 | `--float-mode <value>` | Specifies the data type to use for fractional fields. Possible values are `double` and `decimal`. `double` uses the `Double` type, `decimal` uses `Decimal` with dimensions specified by the test standard. | `double` |
 | `--scale` | Sets the percentage of the benchmark's data size and workload to use, relative to full scale. | 1 |
 | `--clear` | If the table at the specified path already exists, it will be deleted. |  |

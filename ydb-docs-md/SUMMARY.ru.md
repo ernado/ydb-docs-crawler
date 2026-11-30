@@ -750,6 +750,7 @@
     - [Total size limit exceeded](ru/troubleshooting/spilling/total-size-limit-exceeded.md)
   - Примеры диагностики
     - [Перегруженный шард](ru/troubleshooting/examples/schemas/overloaded-shard-simple-case.md)
+  - [Расхождение времени между клиентскими хостами и кластером](ru/troubleshooting/client-clock-skew.md)
 - [Вопросы и ответы](ru/faq/index.md)
   - [Общие вопросы](ru/faq/common.md)
   - [SDK](ru/faq/sdk.md)

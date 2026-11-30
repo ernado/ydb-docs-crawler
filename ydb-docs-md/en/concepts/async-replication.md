@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/concepts/async-replication.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/concepts/async-replication.md"
 description: "Asynchronous replication allows for synchronizing data between YDB databases in near real time. It can also be used for data migration between databases with mi"
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Asynchronous Replication

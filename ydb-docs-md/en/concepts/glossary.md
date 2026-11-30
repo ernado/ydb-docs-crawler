@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/concepts/glossary.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/concepts/glossary.md"
 description: "This article is an overview of terms and definitions used in YDB and its documentation. It starts with key terms that will be useful to get acquainted with earl"
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # YDB glossary
@@ -66,23 +66,31 @@ Multiple terms related to the [distributed storage implementation](glossary.md#d
 
 ### Storage group
 
-A **storage group**, **Distributed storage group**, or **Blob storage group** is a location for reliable data storage similar to [RAID](https://en.wikipedia.org/wiki/RAID), but using disks of multiple servers. Depending on the chosen [cluster topology](glossary.md#topology), storage groups use different algorithms to ensure high availability, similar to [standard RAID levels](https://en.wikipedia.org/wiki/Standard_RAID_levels).
+**Storage group**, **distributed storage group**, or **Blob storage group** is a place for reliable data storage, similar to [RAID](https://en.wikipedia.org/wiki/RAID), but using disks from multiple servers. Depending on the selected [cluster topology](glossary.md#topology), storage groups use different algorithms to ensure high availability, similar to [standard RAID levels](https://en.wikipedia.org/wiki/Standard_RAID_levels).
 
-[Distributed storage](glossary.md#distributed-storage) typically manages a large number of relatively small storage groups. Each group can be assigned to a specific [database](glossary.md#database) to increase disk capacity and input/output throughput available to this database.
+[Distributed storage](glossary.md#distributed-storage) typically manages a large number of relatively small storage groups. Data of cluster-wide system [tablets](glossary.md#tablet) is stored in [static groups](glossary.md#static-group). Each [database](glossary.md#database) includes one or more [dynamic groups](glossary.md#dynamic-group), which provide that database with disk capacity and I/O throughput.
 
 #### Static group
 
-A **static group** is a special [storage group](glossary.md#storage-group) created during the initial cluster deployment. Its primary role is to store system [tablet's](glossary.md#tablet) data, which can be considered cluster-wide metadata.
+**Static group** is a special [storage group](glossary.md#storage-group) created during the initial cluster deployment. Its main role is to store data of system [tablets](glossary.md#tablet), which can be considered as cluster-wide metadata.
 
-A static group might require special attention during major maintenance, such as decommissioning an [availability zone](glossary.md#regions-az).
+A static group requires special attention during major cluster maintenance, such as decommissioning an [availability zone](glossary.md#regions-az).
 
 #### Dynamic group
 
-Regular storage groups that are not [static](glossary.md#static-group) are called **dynamic groups**. They are called dynamic because they can be created and decommissioned on the fly during [cluster](glossary.md#cluster) operation.
+Ordinary storage groups that are not [static](glossary.md#static-group) are called **dynamic groups**. They are called dynamic because they can be created and deleted on the fly while the [cluster](glossary.md#cluster) is running.
+
+Each dynamic group belongs to a single [database](glossary.md#database) and stores that database's data. [Tablets](glossary.md#tablet) in the database reach these groups through [channels](glossary.md#channel). Each channel is assigned to one group, and that assignment can change over time.
 
 #### Virtual storage group {#virtual-storage-groups}
 
-**Virtual storage group** is an entity that is not actually a [storage group](glossary.md#storage-group), but looks like one from the outside (provides a similar external interface). It can store its data in other storage groups or in S3.
+**Virtual storage group** is an entity that exposes the same external interface as a [storage group](glossary.md#storage-group). A virtual storage group stores the data written to it either in other storage groups or in S3-compatible storage, in contrast to [static](glossary.md#static-group) and [dynamic groups](glossary.md#dynamic-group), which store their data on [VDisks](glossary.md#vdisk).
+
+Virtual storage groups decouple the physical placement of data from the logical allocation of storage to tablets. This gives the administrator more flexibility in storage management, including the ability to decommission dynamic groups and reduce the storage allocated to a particular [database](glossary.md#database).
+
+#### BlobDepot {#blob-depot}
+
+**BlobDepot** is a system [tablet](glossary.md#tablet) in [distributed storage](glossary.md#distributed-storage) that serves [virtual storage groups](glossary.md#virtual-storage-groups). It stores a virtual group's data in other dynamic groups or in S3-compatible storage and is also used to decommission dynamic groups.
 
 ### Storage pool
 
@@ -698,13 +706,21 @@ A **LogoBlobID** is the [LogoBlob](glossary.md#logoblob) identifier in the [Dist
 
 #### PDisk
 
-**PDisk** or **Physical disk** is a component that controls a physical disk drive (block device). In other words, PDisk is a subsystem that implements an abstraction similar to a specialized file system on top of block devices (or files simulating a block device for testing purposes). PDisk provides data integrity controls (including [erasure encoding](glossary.md#erasure-coding) of sector groups for data recovery on single bad sectors, integrity control with checksums), transparent data-at-rest encryption of all disk data, and transactional guarantees of disk operations (write confirmation strictly after `fsync`).
+**PDisk** or **physical disk** is a component that controls a physical disk drive (block device). In other words, PDisk is a subsystem that implements an abstraction similar to a specialized file system on top of block devices (or files that emulate a block device for testing purposes). PDisk provides durability guarantees for disk operations (a write is acknowledged strictly after it completes successfully).
 
-PDisk contains a scheduler that provides device bandwidth sharing between several clients ([VDisks](glossary.md#vdisk)). PDisk divides a block device into chunks called [slots](glossary.md#slot) (about 128 megabytes in size; smaller chunks are allowed). No more than 1 VDisk can own each slot at a time. PDisk also supports a recovery log shared between PDisk service records and all VDisks.
+PDisk stores data for its clients ([VDisks](glossary.md#vdisk)) and manages their I/O. Each PDisk serves multiple VDisks and divides its capacity, IOPS, and bandwidth among them. PDisk includes a specialized operation scheduler that shares the device's bandwidth among the VDisks. VDisks can move from one PDisk to another using replication mechanisms without interrupting data access for applications and users.
+
+The maximum number of VDisks on a single PDisk is determined by the number of [VDisk slots](glossary.md#slot), which depends on the physical device type. Each VDisk occupies a certain number of slots on a PDisk (usually one slot, and two in some configurations). When the free slots are exhausted, no additional VDisks can be placed on that PDisk.
+
+PDisk keeps state-recovery logs for PDisk service records and for all VDisks. It detects data corruption using checksums. In addition, PDisk supports transparent encryption of all data on the disk.
 
 #### VDisk
 
-**VDisk** or **Virtual disk** is a component that implements the persistence of [distributed storage](glossary.md#distributed-storage) [LogoBlobs](glossary.md#logoblob) on [PDisks](glossary.md#pdisk). VDisk stores all its data on PDisks. One VDisk corresponds to one PDisk, but usually, several VDisks are linked to one PDisk. Unlike PDisk, which hides chunks and logs behind it, VDisk provides an interface at the LogoBlob and [LogoBlobID](glossary.md#logoblobid) level, like writing LogoBlob, reading LogoBlobID data, and deleting a set of LogoBlob using a special command. VDisk is a member of a [storage group](glossary.md#storage-group). VDisk itself is local, but many VDisks in a given group provide reliable data storage. The VDisks in a group synchronize the data with each other and replicate the data in case of loss. A set of VDisks in a storage group forms a distributed RAID.
+**VDisk** or **virtual disk** is a component that implements storage of [distributed storage](glossary.md#distributed-storage) [LogoBlob](glossary.md#logoblob) data on a [PDisk](glossary.md#pdisk). A VDisk stores all of its data on a PDisk. One VDisk stores its data on a single PDisk, while one PDisk usually corresponds to several VDisks.
+
+VDisk provides an interface for reading and writing LogoBlobs identified by [LogoBlobID](glossary.md#logoblobid).
+
+VDisk is a member of a [storage group](glossary.md#storage-group). The VDisk itself is local: it runs on the node where its PDisk is located. Multiple VDisks in a storage group provide reliable data storage. VDisks in a group synchronize data with each other and replicate data in case of loss. The set of VDisks in a storage group forms the equivalent of a distributed RAID array.
 
 #### Yard
 

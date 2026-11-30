@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/troubleshooting/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/troubleshooting/index.md"
 description: "В данном разделе описана диагностика проблем, которые могут возникнуть с базами данных YDB и приложениями, работающими с этими базами данных."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Диагностика проблем
@@ -15,3 +15,4 @@ revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
 В данном разделе описана диагностика проблем, которые могут возникнуть с базами данных YDB и приложениями, работающими с этими базами данных.
 
 - [Диагностика проблем с производительностью](performance/index.md)
+- [Расхождение времени между клиентскими хостами и кластером](client-clock-skew.md)

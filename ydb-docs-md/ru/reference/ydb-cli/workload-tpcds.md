@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/ydb-cli/workload-tpcds.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-cli/workload-tpcds.md"
 description: "Нагрузка базируется на документе TPC-DS документация, а запросы и схемы таблиц адаптированы под YDB."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # TPC-DS нагрузка
@@ -53,7 +53,7 @@ ydb workload tpcds init --help
 | `--external-s3-endpoint <значение>` или `-e <значение>` | Актуально только для внешних таблиц. Ссылка на S3-Bucket с данными. |  |
 | `--string` | Использовать для текстовых полей тип `String`. | `Utf8` |
 | `--datetime` | Использовать для полей, связанных со временем типа `Date`, `Datetime` и `Timestamp`. | `Date32`, `Datetime64` и `Timestamp64` |
-| `--partition-size` | Максимальный размер партиции в мегабайтах (AUTO_PARTITIONING_PARTITION_SIZE_MB) для строчных таблиц | 2000 |
+| `--partition-size` | Максимальный размер партиции в мебибайтах (`AUTO_PARTITIONING_PARTITION_SIZE_MB`) для строчных таблиц | 2048 |
 | `--float-mode <значение>` | Какой тип данных использовать для полей вещественного типа. Возможные значения: `double` и `decimal`. `double` - использовать тип `Double`, `decimal` - `Decimal` с размерностью, заданной стандартом теста. | `double` |
 | `--scale` | Задает процент от полного размера данных и нагрузки теста, который будет использоваться. | 1 |
 

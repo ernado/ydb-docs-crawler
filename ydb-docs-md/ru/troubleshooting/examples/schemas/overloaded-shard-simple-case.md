@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/troubleshooting/examples/schemas/overloaded-shard-simple-case.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/troubleshooting/examples/schemas/overloaded-shard-simple-case.md"
 description: "В этой статье рассматривается пример диагностики перегруженных шардов и решения этой проблемы."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Пример диагностики перегруженных шардов

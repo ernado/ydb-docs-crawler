@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/security-changelog.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/security-changelog.md"
 description: "Исправлено в YDB 22.4.44, 2022-11-28 CVE-2022-28228."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Список изменений безопасности

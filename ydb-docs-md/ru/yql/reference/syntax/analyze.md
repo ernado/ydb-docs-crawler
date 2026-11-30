@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/syntax/analyze.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/analyze.md"
 description: "ANALYZE принудительно запускает сбор статистики для стоимостного оптимизатора YDB. Синтаксис. ANALYZE <path_to_table> [ (<column_name> [,...]) ]."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # ANALYZE

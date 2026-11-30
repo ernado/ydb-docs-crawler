@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/dev/custom-attributes.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/dev/custom-attributes.md"
 description: "You can use custom attributes to store any information and process it in your app or using the CLI."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Custom attributes in tables

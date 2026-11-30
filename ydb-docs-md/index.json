@@ -4,20 +4,20 @@
   "languages": [
     {
       "lang": "en",
-      "revision": "5783baf4a26ccb796054e5b5f3109cb157158102",
-      "page_count": 727,
+      "revision": "9c5e63ba5b84c314d06a82f767c5a923e784ae33",
+      "page_count": 728,
       "toc": "toc.en.json",
       "summary": "SUMMARY.en.md"
     },
     {
       "lang": "ru",
-      "revision": "5783baf4a26ccb796054e5b5f3109cb157158102",
-      "page_count": 737,
+      "revision": "9c5e63ba5b84c314d06a82f767c5a923e784ae33",
+      "page_count": 738,
       "toc": "toc.ru.json",
       "summary": "SUMMARY.ru.md"
     }
   ],
-  "page_count": 1464,
+  "page_count": 1466,
   "pages": [
     {
       "doc_path": "en/",
@@ -489,7 +489,7 @@
       "description": "A table is a relational table containing a set of related data, composed of rows and columns. Tables represent entities. For instance, a blog article can be rep",
       "source_path": "en/core/concepts/datamodel/table.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/concepts/datamodel/table.md",
-      "bytes": 24779,
+      "bytes": 24781,
       "lang": "en"
     },
     {
@@ -522,7 +522,7 @@
       "description": "This article is an overview of terms and definitions used in YDB and its documentation. It starts with key terms that will be useful to get acquainted with earl",
       "source_path": "en/core/concepts/glossary.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/concepts/glossary.md",
-      "bytes": 69308,
+      "bytes": 70869,
       "lang": "en"
     },
     {
@@ -1061,7 +1061,7 @@
       "description": " Hive is a tablet responsible for managing other tablets, including selecting nodes for them to run on and deciding when to rebalance tablets.",
       "source_path": "en/core/contributor/hive.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/contributor/hive.md",
-      "bytes": 5982,
+      "bytes": 6190,
       "lang": "en"
     },
     {
@@ -5604,7 +5604,7 @@
       "description": " The load is based on data and queries from the https://github.com/ClickHouse/ClickBench repository, and the queries and table layout are adapted to YDB.",
       "source_path": "en/core/reference/ydb-cli/workload-click-bench.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/workload-click-bench.md",
-      "bytes": 8130,
+      "bytes": 8132,
       "lang": "en"
     },
     {
@@ -5615,7 +5615,7 @@
       "description": " A simple load type using a YDB database as a Key-Value storage. Types of load. This load test runs several types of load:",
       "source_path": "en/core/reference/ydb-cli/workload-kv.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/workload-kv.md",
-      "bytes": 10441,
+      "bytes": 10435,
       "lang": "en"
     },
     {
@@ -5659,7 +5659,7 @@
       "description": " The workload is based on the TPC-DS specification, with the queries and table schemas adapted for YDB.",
       "source_path": "en/core/reference/ydb-cli/workload-tpcds.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/workload-tpcds.md",
-      "bytes": 8670,
+      "bytes": 8672,
       "lang": "en"
     },
     {
@@ -5670,7 +5670,7 @@
       "description": " The workload is based on the TPC-H specification, with the queries and table schemas adapted for YDB.",
       "source_path": "en/core/reference/ydb-cli/workload-tpch.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/workload-tpch.md",
-      "bytes": 8676,
+      "bytes": 8678,
       "lang": "en"
     },
     {
@@ -6022,7 +6022,7 @@
       "description": "Once a network connection is established, the server starts to accept client requests with authentication information for processing. The server uses it to iden",
       "source_path": "en/core/security/authentication.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/security/authentication.md",
-      "bytes": 19850,
+      "bytes": 20217,
       "lang": "en"
     },
     {
@@ -6099,7 +6099,18 @@
       "description": " This section of the YDB documentation provides guidance on troubleshooting issues related to YDB databases and the applications that interact with them.",
       "source_path": "en/core/troubleshooting/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/troubleshooting/index.md",
-      "bytes": 759,
+      "bytes": 833,
+      "lang": "en"
+    },
+    {
+      "doc_path": "en/troubleshooting/client-clock-skew",
+      "url": "https://ydb.tech/docs/en/troubleshooting/client-clock-skew?version=v26.1",
+      "file": "en/troubleshooting/client-clock-skew.md",
+      "title": "Clock skew between client hosts and the cluster",
+      "description": "System clock skew on the host where a client application (SDK or CLI) runs can cause authentication errors. This is especially common when obtaining a token via",
+      "source_path": "en/core/troubleshooting/client-clock-skew.md",
+      "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/troubleshooting/client-clock-skew.md",
+      "bytes": 5639,
       "lang": "en"
     },
     {
@@ -6275,7 +6286,7 @@
       "description": "Synchronized clocks are critical for distributed databases. If system clocks on the YDB servers drift excessively, distributed transactions will experience incr",
       "source_path": "en/core/troubleshooting/performance/system/system-clock-drift.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/troubleshooting/performance/system/system-clock-drift.md",
-      "bytes": 7872,
+      "bytes": 8034,
       "lang": "en"
     },
     {
@@ -6407,7 +6418,7 @@
       "description": "Below are the general-purpose functions. For specialized functions, there are separate articles: aggregate functions, window functions, and functions for lists,",
       "source_path": "en/core/yql/reference/builtins/basic.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/basic.md",
-      "bytes": 34742,
+      "bytes": 38411,
       "lang": "en"
     },
     {
@@ -7034,7 +7045,7 @@
       "description": "The invocation of CREATE TABLE creates a table with the specified data schema and primary key columns ( PRIMARY KEY ). It also allows defining secondary indexes",
       "source_path": "en/core/yql/reference/syntax/create_table/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/create_table/index.md",
-      "bytes": 11907,
+      "bytes": 11913,
       "lang": "en"
     },
     {
@@ -8486,7 +8497,7 @@
       "description": "Таблица — это реляционная таблица, содержащая набор связанных данных, состоящий из строк и столбцов. Таблицы описывают сущности. Например, статья в блоге может ",
       "source_path": "ru/core/concepts/datamodel/table.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/concepts/datamodel/table.md",
-      "bytes": 50848,
+      "bytes": 50862,
       "lang": "ru"
     },
     {
@@ -8519,7 +8530,7 @@
       "description": "Эта статья представляет собой обзор терминов и определений, используемых в YDB и её документации. Он начинается с ключевых терминов, с которыми полезно ознакоми",
       "source_path": "ru/core/concepts/glossary.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/concepts/glossary.md",
-      "bytes": 129629,
+      "bytes": 132004,
       "lang": "ru"
     },
     {
@@ -9069,7 +9080,7 @@
       "description": "Hive — таблетка, отвечающая за управление другими таблетками, а именно за выбор узлов базы для их запуска, принятие решений о необходимости перебалансировки таб",
       "source_path": "ru/core/contributor/hive.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/contributor/hive.md",
-      "bytes": 11493,
+      "bytes": 11808,
       "lang": "ru"
     },
     {
@@ -13733,7 +13744,7 @@
       "description": " Простой вид нагрузки, использующий БД YDB как Key-Value хранилище. Виды нагрузки. Данный нагрузочный тест содержит несколько видов нагрузки:",
       "source_path": "ru/core/reference/ydb-cli/workload-kv.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-cli/workload-kv.md",
-      "bytes": 15765,
+      "bytes": 15760,
       "lang": "ru"
     },
     {
@@ -13777,7 +13788,7 @@
       "description": " Нагрузка базируется на документе TPC-DS документация, а запросы и схемы таблиц адаптированы под YDB.",
       "source_path": "ru/core/reference/ydb-cli/workload-tpcds.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-cli/workload-tpcds.md",
-      "bytes": 13802,
+      "bytes": 13804,
       "lang": "ru"
     },
     {
@@ -13788,7 +13799,7 @@
       "description": " Нагрузка базируется на документе TPC-H документация, а запросы и схемы таблиц адаптированы под YDB.",
       "source_path": "ru/core/reference/ydb-cli/workload-tpch.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-cli/workload-tpch.md",
-      "bytes": 13550,
+      "bytes": 13552,
       "lang": "ru"
     },
     {
@@ -14129,7 +14140,7 @@
       "description": "После успешной установки сетевого соединения сервер принимает к обработке запросы от клиента, в которых передается аутентификационная информация в виде аутентиф",
       "source_path": "ru/core/security/authentication.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/security/authentication.md",
-      "bytes": 38549,
+      "bytes": 39188,
       "lang": "ru"
     },
     {
@@ -14206,7 +14217,18 @@
       "description": " В данном разделе описана диагностика проблем, которые могут возникнуть с базами данных YDB и приложениями, работающими с этими базами данных.",
       "source_path": "ru/core/troubleshooting/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/troubleshooting/index.md",
-      "bytes": 1058,
+      "bytes": 1193,
+      "lang": "ru"
+    },
+    {
+      "doc_path": "ru/troubleshooting/client-clock-skew",
+      "url": "https://ydb.tech/docs/ru/troubleshooting/client-clock-skew?version=v26.1",
+      "file": "ru/troubleshooting/client-clock-skew.md",
+      "title": "Расхождение времени между клиентскими хостами и кластером",
+      "description": "Сдвиг системных часов на хосте, где запущено клиентское приложение (SDK или CLI), может приводить к ошибкам аутентификации. Особенно это проявляется при выдаче ",
+      "source_path": "ru/core/troubleshooting/client-clock-skew.md",
+      "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/troubleshooting/client-clock-skew.md",
+      "bytes": 8039,
       "lang": "ru"
     },
     {
@@ -14382,7 +14404,7 @@
       "description": "Синхронизированное время на серверах баз данных имеет важное значение для распределённых баз данных. Если системные часы на серверах YDB будут сильно расходитьс",
       "source_path": "ru/core/troubleshooting/performance/system/system-clock-drift.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/troubleshooting/performance/system/system-clock-drift.md",
-      "bytes": 14183,
+      "bytes": 14483,
       "lang": "ru"
     },
     {
@@ -14514,7 +14536,7 @@
       "description": "Ниже описаны функции общего назначения, а для специализированных функций есть отдельные статьи: агрегатные, оконные, а также для работы со списками, словарями, ",
       "source_path": "ru/core/yql/reference/builtins/basic.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/basic.md",
-      "bytes": 58751,
+      "bytes": 64710,
       "lang": "ru"
     },
     {
@@ -15141,7 +15163,7 @@
       "description": "Вызов CREATE TABLE создает таблицу с указанной схемой данных и ключевыми колонками ( PRIMARY KEY ). Позволяет определить вторичные индексы на создаваемой таблиц",
       "source_path": "ru/core/yql/reference/syntax/create_table/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/create_table/index.md",
-      "bytes": 18169,
+      "bytes": 18178,
       "lang": "ru"
     },
     {

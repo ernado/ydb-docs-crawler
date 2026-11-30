@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/ydb-cli/workload-click-bench.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-cli/workload-click-bench.md"
 description: "Нагрузка базируется на данных и запросах из репозитория https://github.com/ClickHouse/ClickBench, а запросы и схема таблицы адаптированы под YDB."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # ClickBench нагрузка
@@ -55,7 +55,7 @@ ydb workload clickbench init --help
 | `--external-s3-endpoint <значение>` или `-e <значение>` | Актуально только для внешних таблиц. Ссылка на S3-Bucket с данными |  |
 | `--string` | Использовать для текстовых полей тип `String` | `Utf8` |
 | `--datetime` | Использовать для полей, связанных со временем типа `Date`, `Datetime` и `Timestamp` | `Date32`, `Datetime64` и `Timestamp64`. |
-| `--partition-size` | Максимальный размер партиции в мегабайтах (`AUTO_PARTITIONING_PARTITION_SIZE_MB`) для строчных таблиц. | 2000 |
+| `--partition-size` | Максимальный размер партиции в мебибайтах (`AUTO_PARTITIONING_PARTITION_SIZE_MB`) для строчных таблиц. | 2048 |
 | `--clear` | Если по указанному пути таблица уже была создана, она будет удалена. |  |
 | `--dry-run` | Не выполнять инициализационные запросы, а только вывести их текст. |  |
 

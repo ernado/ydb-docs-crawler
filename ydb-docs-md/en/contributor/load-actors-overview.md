@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/contributor/load-actors-overview.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/contributor/load-actors-overview.md"
 description: "Testing system performance is an important stage of adding changes to the YDB core. With load testing, you can:"
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Overview of testing with load actors

@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/troubleshooting/performance/system/system-clock-drift.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/troubleshooting/performance/system/system-clock-drift.md"
 description: "Синхронизированное время на серверах баз данных имеет важное значение для распределённых баз данных. Если системные часы на серверах YDB будут сильно расходитьс"
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Расхождение системного времени между серверами
@@ -16,6 +16,8 @@ revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
 
 > [!CAUTION]
 > Важно поддерживать системное время на серверах YDB в синхронном состоянии, чтобы избегать больших задержек.
+
+О сдвиге часов на хостах клиентских приложений и связанных ошибках аутентификации см. [Расхождение времени между клиентскими хостами и кластером](../../client-clock-skew.md).
 
 ## Симптомы и пороги {#symptoms-thresholds}
 

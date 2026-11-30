@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/concepts/limits-ydb.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/concepts/limits-ydb.md"
 description: "В разделе описаны параметры ограничений, установленных в YDB. Ограничения объектов схемы."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Ограничения базы данных

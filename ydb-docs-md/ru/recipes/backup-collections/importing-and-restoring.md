@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/recipes/backup-collections/importing-and-restoring.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/recipes/backup-collections/importing-and-restoring.md"
 description: "Импорт резервных копий из внешнего хранилища и восстановление данных в базе данных. Импорт из файловой системы. Импорт ранее экспортированных резервных копий:"
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Импорт и восстановление резервных копий

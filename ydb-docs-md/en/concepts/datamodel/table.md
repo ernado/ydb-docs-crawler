@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/concepts/datamodel/table.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/concepts/datamodel/table.md"
 description: "A table is a relational table containing a set of related data, composed of rows and columns. Tables represent entities. For instance, a blog article can be rep"
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Table
@@ -96,11 +96,11 @@ When choosing the minimum number of partitions, it makes sense to consider that 
 #### AUTO_PARTITIONING_PARTITION_SIZE_MB {#auto_partitioning_partition_size_mb}
 
 - Type: `Uint64`.
-- Default value: `2000 MB` (`2 GB`).
+- Default value: `2048 MiB` (`2 GiB`).
 
-The desired partition size threshold in megabytes. Recommended values range from `10 MB` to `2000 MB`. If this threshold is exceeded, a shard may split. This setting takes effect when the [`AUTO_PARTITIONING_BY_SIZE`](table.md#auto_partitioning_by_size) mode is enabled.
-
-This value serves as a recommendation for partitioning. Partitioning may sometimes not occur even if the configured size is exceeded.
+The desired partition size threshold in mebibytes. Recommended values range from `10 MiB` to `2048 MiB`. If this threshold is exceeded, a shard may split.  
+ The specified value serves only as a recommendation for splitting. Splitting may not occur even if the configured size is exceeded.  
+ This setting applies when the [`AUTO_PARTITIONING_BY_SIZE`](table.md#auto_partitioning_by_size) mode is enabled.
 
 #### AUTO_PARTITIONING_MIN_PARTITIONS_COUNT {#auto_partitioning_min_partitions_count}
 

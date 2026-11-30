@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/ydb-cli/workload-kv.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-cli/workload-kv.md"
 description: "Простой вид нагрузки, использующий БД YDB как Key-Value хранилище. Виды нагрузки. Данный нагрузочный тест содержит несколько видов нагрузки:"
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Key-Value нагрузка
@@ -46,7 +46,7 @@ ydb workload kv init --help
 | --- | --- |
 | `--init-upserts <значение>` | Количество операций вставки, которые нужно сделать при инициализации. Значение по умолчанию: 1000. |
 | `--min-partitions` | Минимальное количество шардов для таблиц. Значение по умолчанию: 40. |
-| `--partition-size` | Максимальный размер одной партиции (настройка `AUTO_PARTITIONING_PARTITION_SIZE_MB`). Значение по умолчанию 2000. |
+| `--partition-size` | Максимальный размер партиции в мебибайтах (`AUTO_PARTITIONING_PARTITION_SIZE_MB`). Значение по умолчанию: 2048. |
 | `--auto-partition` | Включение/выключение автошардирования. Возможные значения: 0 или 1. Значение по умолчанию: 1. |
 | `--max-first-key` | Максимальное значение primary ключа таблицы. Значение по умолчанию: . |
 | `--len` | Размер строк в байтах, которые вставляются в таблицу, как values. Значение по умолчанию: 8. |

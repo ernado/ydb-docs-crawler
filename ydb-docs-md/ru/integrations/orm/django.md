@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/integrations/orm/django.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/integrations/orm/django.md"
 description: "Django — это популярный Python веб-фреймворк с мощной ORM для работы с базами данных."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Django

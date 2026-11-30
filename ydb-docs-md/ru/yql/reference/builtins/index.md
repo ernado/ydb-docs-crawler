@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/builtins/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/index.md"
 description: "Базовые. Агрегатные. Оконные. Для работы со списками. Для работы со словарями. Для работы со структурами. Для работы с типами. Для работы с генерацией кода."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Встроенные функции YQL

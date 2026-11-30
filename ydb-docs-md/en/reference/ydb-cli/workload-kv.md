@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/ydb-cli/workload-kv.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/workload-kv.md"
 description: "A simple load type using a YDB database as a Key-Value storage. Types of load. This load test runs several types of load:"
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Key-Value load
@@ -46,7 +46,7 @@ ydb workload kv init --help
 | --- | --- |
 | `--init-upserts <value>` | Number of insertion operations to be performed during initialization. Default: 1000. |
 | `--min-partitions` | Minimum number of shards for tables. Default: 40. |
-| `--partition-size` | Maximum size of one shard (the `AUTO_PARTITIONING_PARTITION_SIZE_MB` setting). Default: 2000. |
+| `--partition-size` | Maximum shard size in mebibytes (`AUTO_PARTITIONING_PARTITION_SIZE_MB`). Default: 2048. |
 | `--auto-partition` | Enabling/disabling auto-sharding. Possible values: 0 or 1. Default: 1. |
 | `--max-first-key` | Maximum value of the primary key of the table. Default: . |
 | `--len` | The size of the rows in bytes that are inserted into the table as values. Default: 8. |

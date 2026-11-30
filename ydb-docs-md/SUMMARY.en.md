@@ -745,6 +745,7 @@
     - [Total size limit exceeded](en/troubleshooting/spilling/total-size-limit-exceeded.md)
   - Diagnostic examples
     - [Overloaded shard](en/troubleshooting/examples/schemas/overloaded-shard-simple-case.md)
+  - [Clock skew between client hosts and the cluster](en/troubleshooting/client-clock-skew.md)
 - [Questions and answers](en/faq/index.md)
   - [General questions](en/faq/common.md)
   - [SDK](en/faq/sdk.md)

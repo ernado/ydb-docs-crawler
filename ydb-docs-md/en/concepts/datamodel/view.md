@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/concepts/datamodel/view.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/concepts/datamodel/view.md"
 description: "A view logically represents a table formed by a given query. The view itself contains no data. The content of a view is generated every time you SELECT from it."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # View

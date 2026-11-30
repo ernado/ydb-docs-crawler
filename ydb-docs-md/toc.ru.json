@@ -3955,6 +3955,11 @@
             }
           ],
           "id": "756"
+        },
+        {
+          "name": "Расхождение времени между клиентскими хостами и кластером",
+          "href": "ru/troubleshooting/client-clock-skew",
+          "id": "758"
         }
       ],
       "id": "727"
@@ -3966,40 +3971,40 @@
         {
           "name": "Общие вопросы",
           "href": "ru/faq/common",
-          "id": "759"
+          "id": "760"
         },
         {
           "name": "SDK",
           "href": "ru/faq/sdk",
-          "id": "760"
+          "id": "761"
         },
         {
           "name": "Ошибки",
           "href": "ru/faq/errors",
-          "id": "761"
+          "id": "762"
         },
         {
           "name": "YQL",
           "href": "ru/faq/yql",
-          "id": "762"
+          "id": "763"
         },
         {
           "name": "Аналитика",
           "href": "ru/faq/analytics",
-          "id": "763"
+          "id": "764"
         },
         {
           "name": "Известные проблемы",
           "href": "ru/faq/known-issues",
-          "id": "764"
+          "id": "765"
         },
         {
           "name": "Все вопросы на одной странице",
           "href": "ru/faq/all",
-          "id": "765"
+          "id": "766"
         }
       ],
-      "id": "758"
+      "id": "759"
     },
     {
       "name": "Загрузки",
@@ -4008,35 +4013,35 @@
         {
           "name": "YDB Open-Source Database",
           "href": "ru/downloads/ydb-open-source-database",
-          "id": "768"
+          "id": "769"
         },
         {
           "name": "Yandex Enterprise Database",
           "href": "ru/downloads/yandex-enterprise-database",
-          "id": "769"
+          "id": "770"
         },
         {
           "name": "YDB CLI",
           "href": "ru/downloads/ydb-cli",
-          "id": "770"
+          "id": "771"
         },
         {
           "name": "YDB DSTool",
           "href": "ru/downloads/ydb-dstool",
-          "id": "771"
+          "id": "772"
         },
         {
           "name": "YDB Ops",
           "href": "ru/downloads/ydb-ops",
-          "id": "772"
+          "id": "773"
         },
         {
           "name": "YDB Ansible",
           "href": "ru/downloads/ydb-ansible",
-          "id": "773"
+          "id": "774"
         }
       ],
-      "id": "767"
+      "id": "768"
     },
     {
       "name": "Публичные материалы",
@@ -4048,55 +4053,55 @@
             {
               "name": 2026,
               "href": "ru/public-materials/videos/2026",
-              "id": "776"
+              "id": "777"
             },
             {
               "name": 2025,
               "href": "ru/public-materials/videos/2025",
-              "id": "777"
+              "id": "778"
             },
             {
               "name": 2024,
               "href": "ru/public-materials/videos/2024",
-              "id": "778"
+              "id": "779"
             },
             {
               "name": 2023,
               "href": "ru/public-materials/videos/2023",
-              "id": "779"
+              "id": "780"
             },
             {
               "name": 2022,
               "href": "ru/public-materials/videos/2022",
-              "id": "780"
+              "id": "781"
             },
             {
               "name": 2021,
               "href": "ru/public-materials/videos/2021",
-              "id": "781"
+              "id": "782"
             },
             {
               "name": 2020,
               "href": "ru/public-materials/videos/2020",
-              "id": "782"
+              "id": "783"
             },
             {
               "name": 2019,
               "href": "ru/public-materials/videos/2019",
-              "id": "783"
+              "id": "784"
             },
             {
               "name": 2018,
               "href": "ru/public-materials/videos/2018",
-              "id": "784"
+              "id": "785"
             },
             {
               "name": 2017,
               "href": "ru/public-materials/videos/2017",
-              "id": "785"
+              "id": "786"
             }
           ],
-          "id": "775"
+          "id": "776"
         },
         {
           "name": "Статьи",
@@ -4105,33 +4110,33 @@
             {
               "name": 2025,
               "href": "ru/public-materials/publications/2025",
-              "id": "787"
+              "id": "788"
             },
             {
               "name": 2024,
               "href": "ru/public-materials/publications/2024",
-              "id": "788"
+              "id": "789"
             },
             {
               "name": 2023,
               "href": "ru/public-materials/publications/2023",
-              "id": "789"
+              "id": "790"
             },
             {
               "name": 2021,
               "href": "ru/public-materials/publications/2021",
-              "id": "790"
+              "id": "791"
             }
           ],
-          "id": "786"
+          "id": "787"
         },
         {
           "name": "Подкасты",
           "href": "ru/public-materials/podcasts",
-          "id": "791"
+          "id": "792"
         }
       ],
-      "id": "774"
+      "id": "775"
     },
     {
       "name": "Список изменений",
@@ -4139,25 +4144,25 @@
         {
           "name": "YDB Server",
           "href": "ru/changelog-server",
-          "id": "793"
+          "id": "794"
         },
         {
           "name": "Yandex Enterprise Database",
           "href": "ru/changelog-enterprise",
-          "id": "794"
+          "id": "795"
         },
         {
           "name": "YDB CLI",
           "href": "ru/changelog-cli",
-          "id": "795"
+          "id": "796"
         },
         {
           "name": "Список изменений безопасности",
           "href": "ru/security-changelog",
-          "id": "796"
+          "id": "797"
         }
       ],
-      "id": "792"
+      "id": "793"
     },
     {
       "name": "Обучение",
@@ -4166,25 +4171,25 @@
         {
           "name": "Курс для администраторов",
           "href": "https://yandex.cloud/ru/training/ydb-admin?utm_medium=owned&utm_source=oss_docs",
-          "id": "798"
+          "id": "799"
         },
         {
           "name": "Курс для разработчиков",
           "href": "https://ydb.yandex.ru/training/ydb-developer?utm_medium=owned&utm_source=oss_docs",
-          "id": "799"
+          "id": "800"
         },
         {
           "name": "Сертификация для администраторов",
           "href": "https://yandex.cloud/ru/certification/ydbadministrator?utm_medium=owned&utm_source=oss_docs",
-          "id": "800"
+          "id": "801"
         },
         {
           "name": "Сертификация для разработчиков",
           "href": "https://yandex.cloud/ru/certification/ydbdeveloper?utm_medium=owned&utm_source=oss_docs",
-          "id": "801"
+          "id": "802"
         }
       ],
-      "id": "797"
+      "id": "798"
     },
     {
       "name": "Карьера",
@@ -4193,15 +4198,15 @@
         {
           "name": "Команда",
           "href": "https://ydb.tech/ru/careers/",
-          "id": "803"
+          "id": "804"
         },
         {
           "name": "Студентам",
           "href": "https://ydb.tech/ru/students/",
-          "id": "804"
+          "id": "805"
         }
       ],
-      "id": "802"
+      "id": "803"
     }
   ],
   "path": "ru/toc.yaml",

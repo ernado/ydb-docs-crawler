@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/security/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/security/index.md"
 description: "This section of YDB documentation covers security-related aspects of working with YDB. It'll be useful for compliance purposes too."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # YDB for Security Engineers

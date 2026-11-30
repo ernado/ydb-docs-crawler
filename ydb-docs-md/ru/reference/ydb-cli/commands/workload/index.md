@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/ydb-cli/commands/workload/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-cli/commands/workload/index.md"
 description: "С помощью команды workload вы можете запустить различные виды нагрузки для вашей БД. Общий вид команды: ydb [global options...] workload [subcommands...]."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Нагрузочное тестирование

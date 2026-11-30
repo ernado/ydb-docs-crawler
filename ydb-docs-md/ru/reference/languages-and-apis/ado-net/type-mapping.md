@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/languages-and-apis/ado-net/type-mapping.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/languages-and-apis/ado-net/type-mapping.md"
 description: "Ниже перечислены встроенные сопоставления при чтении и записи типов CLR в типы YDB. Таблица сопоставления типов на чтение."
-revision: "5783baf4a26ccb796054e5b5f3109cb157158102"
+revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 ---
 
 # Поддерживаемые типы данных в интеграции с ADO.NET и их соответствие
