@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/ydb-dstool/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-dstool/index.md"
 description: "С помощью утилиты YDB DSTool вы можете управлять дисковой подсистемой кластера YDB. Чтобы установить и настроить утилиту, выполните инструкцию."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Обзор утилиты YDB DSTool

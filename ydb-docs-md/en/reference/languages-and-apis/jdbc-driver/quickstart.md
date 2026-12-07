@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/languages-and-apis/jdbc-driver/quickstart.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/languages-and-apis/jdbc-driver/quickstart.md"
 description: "Download the JDBC driver for YDB. Copy the.jar file to the directory specified in the CLASSPATH environment variable or load the.jar file in your IDE."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Quick start with JDBC driver

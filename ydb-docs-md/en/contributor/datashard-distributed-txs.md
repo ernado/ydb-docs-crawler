@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/contributor/datashard-distributed-txs.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/contributor/datashard-distributed-txs.md"
 description: "YDB implements distributed transactions, which are based on ideas from the Calvin: Fast Distributed Transactions for Partitioned Database Systems paper. These t"
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # DataShard: distributed transactions

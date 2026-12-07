@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/syntax/select/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/select/index.md"
 description: "Returns the result of evaluating the expressions specified after SELECT. It can be used in combination with other operations to obtain other effect. Examples."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # SELECT

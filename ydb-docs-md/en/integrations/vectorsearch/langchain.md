@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/integrations/vectorsearch/langchain.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/integrations/vectorsearch/langchain.md"
 description: "Integration of YDB with langchain enables the use of YDB as a vector store for RAG applications."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # LangChain

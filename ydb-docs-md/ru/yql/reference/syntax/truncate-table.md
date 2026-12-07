@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/syntax/truncate-table.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/truncate-table.md"
 description: "TRUNCATE TABLE удаляет все пользовательские данные из указанной таблицы и ее индексов. Синтаксис. TRUNCATE TABLE <table_name>; Ограничения."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # TRUNCATE TABLE

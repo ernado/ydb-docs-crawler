@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/syntax/select/unique_distinct_hints.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/select/unique_distinct_hints.md"
 description: "Непосредственно после SELECT возможно добавить SQL хинты unique или distinct которые заявляют, что эта проекция порождает данные, содержащие уникальные значения"
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # UNIQUE DISTINCT hints

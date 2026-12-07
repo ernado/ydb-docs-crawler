@@ -6,11 +6,16 @@ version: "v26.1"
 lang: "en"
 source_path: "en/core/yql/reference/syntax/analyze.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/analyze.md"
-description: "ANALYZE forces the collection of statistics for YDB cost-based optimizer. Syntax. ANALYZE <path_to_table> [ (<column_name> [,...]) ]."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+description: "Feature is disabled by default."
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # ANALYZE
+
+> [!NOTE]
+> **Feature is disabled by default**
+>
+> In this version, column statistics are disabled by the [`enable_column_statistics`](../../../reference/configuration/feature_flags.md) flag. `ANALYZE` and the use of statistics by the optimizer become available after you enable the flag in the cluster configuration. [How to check availability](../../../reference/configuration/feature_flags.md#check-availability).
 
 `ANALYZE` forces the collection of statistics for [YDB cost-based optimizer](../../../concepts/query_execution/optimizer.md).
 

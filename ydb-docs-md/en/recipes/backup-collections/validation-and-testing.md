@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/recipes/backup-collections/validation-and-testing.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/recipes/backup-collections/validation-and-testing.md"
 description: "Verify backup integrity and test restoration procedures. Verify backup completion. Check that backup operations completed successfully:"
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Validating and Testing Backups
@@ -74,11 +74,11 @@ ydb tools restore -p /Root/test_restore_verification -i /tmp/test_restore
 
 ## Validation checklist
 
-- \[ \] Backup operations complete without errors
-- \[ \] Backup directories are created with expected timestamps
-- \[ \] Exported backups can be imported successfully
-- \[ \] Restored data matches expected content
-- \[ \] Incremental chain integrity is maintained
+- Backup operations complete without errors
+- Backup directories are created with expected timestamps
+- Exported backups can be imported successfully
+- Restored data matches expected content
+- Incremental chain integrity is maintained
 
 ## Recommended testing schedule
 

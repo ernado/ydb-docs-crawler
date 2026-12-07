@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/devops/observability/system-views.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/devops/observability/system-views.md"
 description: "For internal introspection of cluster state, users can query special service views (system views). These views are available from the cluster root directory and"
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Cluster System Views

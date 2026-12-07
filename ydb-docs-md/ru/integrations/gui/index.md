@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/integrations/gui/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/integrations/gui/index.md"
 description: "Среда Инструкция Уровень поддержки. Встроенный UI. Справка. DBeaver. Инструкция. C помощью JDBC-драйвера. JetBrains Database viewer. —. C помощью JDBC-драйвера."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Графические пользовательские интерфейсы

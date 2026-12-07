@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/recipes/backup-collections/maintenance-and-cleanup.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/recipes/backup-collections/maintenance-and-cleanup.md"
 description: "Управление жизненным циклом резервных копий и очистка старых резервных копий для контроля использования хранилища. Определение цепочек резервных копий."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Обслуживание и очистка резервных копий

@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/docker/start.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/docker/start.md"
 description: "Перед началом работы. Создайте каталог для тестирования YDB и используйте его в качестве текущего рабочего каталога:"
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Запуск YDB в Docker

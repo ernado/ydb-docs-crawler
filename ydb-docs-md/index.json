@@ -4,14 +4,14 @@
   "languages": [
     {
       "lang": "en",
-      "revision": "9c5e63ba5b84c314d06a82f767c5a923e784ae33",
+      "revision": "a8ef95aef28b9f50c3e866074a0651b60c26db8c",
       "page_count": 728,
       "toc": "toc.en.json",
       "summary": "SUMMARY.en.md"
     },
     {
       "lang": "ru",
-      "revision": "9c5e63ba5b84c314d06a82f767c5a923e784ae33",
+      "revision": "a8ef95aef28b9f50c3e866074a0651b60c26db8c",
       "page_count": 738,
       "toc": "toc.ru.json",
       "summary": "SUMMARY.ru.md"
@@ -409,10 +409,10 @@
       "url": "https://ydb.tech/docs/en/concepts/datamodel/backup-collection?version=v26.1",
       "file": "en/concepts/datamodel/backup-collection.md",
       "title": "Backup Collection",
-      "description": "A backup collection organizes full and incremental backups of selected row-oriented tables into managed chains. It allows recovery to the state of the latest ba",
+      "description": " Experimental feature.",
       "source_path": "en/core/concepts/datamodel/backup-collection.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/concepts/datamodel/backup-collection.md",
-      "bytes": 9381,
+      "bytes": 9774,
       "lang": "en"
     },
     {
@@ -1017,7 +1017,7 @@
       "description": "Building on the high-level overview in Contributing to YDB documentation, this article dives deeper into what happens during the documentation pull request revi",
       "source_path": "en/core/contributor/documentation/review.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/contributor/documentation/review.md",
-      "bytes": 9985,
+      "bytes": 9889,
       "lang": "en"
     },
     {
@@ -1611,7 +1611,7 @@
       "description": "Vector indexes are specialized data structures that enable efficient vector search in multidimensional spaces. Unlike secondary indexes, which optimize searchin",
       "source_path": "en/core/dev/vector-indexes.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/dev/vector-indexes.md",
-      "bytes": 13429,
+      "bytes": 14115,
       "lang": "en"
     },
     {
@@ -3514,7 +3514,7 @@
       "description": " Verify backup integrity and test restoration procedures. Verify backup completion. Check that backup operations completed successfully:",
       "source_path": "en/core/recipes/backup-collections/validation-and-testing.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/recipes/backup-collections/validation-and-testing.md",
-      "bytes": 4262,
+      "bytes": 4232,
       "lang": "en"
     },
     {
@@ -3877,7 +3877,7 @@
       "description": " # Enabling logging. Below are examples of code that enables logging in different YDB SDKs. Go. Java. PHP. Python. Native SDK. database/sql.",
       "source_path": "en/core/recipes/ydb-sdk/debug-logs.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/recipes/ydb-sdk/debug-logs.md",
-      "bytes": 21958,
+      "bytes": 21960,
       "lang": "en"
     },
     {
@@ -4119,7 +4119,7 @@
       "description": " YDB implements feature flags following the established feature toggling approach.",
       "source_path": "en/core/reference/configuration/feature_flags.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/configuration/feature_flags.md",
-      "bytes": 7327,
+      "bytes": 7720,
       "lang": "en"
     },
     {
@@ -5912,7 +5912,7 @@
       "description": " This article provides examples of how to use the YDB SDK to work with topics. Before performing the examples, create a topic and add a consumer.",
       "source_path": "en/core/reference/ydb-sdk/topic.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-sdk/topic.md",
-      "bytes": 135471,
+      "bytes": 137309,
       "lang": "en"
     },
     {
@@ -6822,10 +6822,10 @@
       "url": "https://ydb.tech/docs/en/yql/reference/syntax/analyze?version=v26.1",
       "file": "en/yql/reference/syntax/analyze.md",
       "title": "ANALYZE",
-      "description": " ANALYZE forces the collection of statistics for YDB cost-based optimizer. Syntax. ANALYZE <path_to_table> [ (<column_name> [,...]) ].",
+      "description": " Feature is disabled by default.",
       "source_path": "en/core/yql/reference/syntax/analyze.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/analyze.md",
-      "bytes": 1325,
+      "bytes": 1641,
       "lang": "en"
     },
     {
@@ -7804,7 +7804,7 @@
       "description": " The terms \"simple\", \"primitive\", and \"elementary\" data types are used as synonyms. Numeric types. Type. Description. Notes. Bool. Boolean value. Int8.",
       "source_path": "en/core/yql/reference/types/primitive.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/types/primitive.md",
-      "bytes": 23264,
+      "bytes": 23313,
       "lang": "en"
     },
     {
@@ -8417,10 +8417,10 @@
       "url": "https://ydb.tech/docs/ru/concepts/datamodel/backup-collection?version=v26.1",
       "file": "ru/concepts/datamodel/backup-collection.md",
       "title": "Коллекция резервных копий",
-      "description": "Коллекция резервных копий организует полные и инкрементальные резервные копии выбранных строковых таблиц в управляемые цепочки. Она позволяет восстановить данны",
+      "description": " Экспериментальная функциональность.",
       "source_path": "ru/core/concepts/datamodel/backup-collection.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/concepts/datamodel/backup-collection.md",
-      "bytes": 17699,
+      "bytes": 18356,
       "lang": "ru"
     },
     {
@@ -8992,7 +8992,7 @@
       "description": "Эта статья описывает процесс создания документации для новых команд YDB CLI. Она содержит шаблон и рекомендации, основанные на существующих статьях о командах C",
       "source_path": "ru/core/contributor/documentation/cli-command-documentation.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/contributor/documentation/cli-command-documentation.md",
-      "bytes": 15809,
+      "bytes": 15767,
       "lang": "ru"
     },
     {
@@ -9036,7 +9036,7 @@
       "description": " Развивая общий обзор из Участие в разработке документации YDB, эта статья подробнее рассматривает, что происходит на этапе ревью pull-запроса с документацией.",
       "source_path": "ru/core/contributor/documentation/review.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/contributor/documentation/review.md",
-      "bytes": 17492,
+      "bytes": 17396,
       "lang": "ru"
     },
     {
@@ -9630,7 +9630,7 @@
       "description": "Векторные индексы — это специализированные структуры данных, которые позволяют эффективно выполнять векторный поиск в многомерных пространствах. В отличие от вт",
       "source_path": "ru/core/dev/vector-indexes.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/dev/vector-indexes.md",
-      "bytes": 13914,
+      "bytes": 15084,
       "lang": "ru"
     },
     {
@@ -11654,7 +11654,7 @@
       "description": " Проверка целостности резервных копий и тестирование процедур восстановления. Проверка завершения резервного копирования.",
       "source_path": "ru/core/recipes/backup-collections/validation-and-testing.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/recipes/backup-collections/validation-and-testing.md",
-      "bytes": 7717,
+      "bytes": 7687,
       "lang": "ru"
     },
     {
@@ -12215,7 +12215,7 @@
       "description": " В рамках классического подхода feature toggling проект YDB реализует механизм фича-флагов.",
       "source_path": "ru/core/reference/configuration/feature_flags.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/configuration/feature_flags.md",
-      "bytes": 12130,
+      "bytes": 12705,
       "lang": "ru"
     },
     {
@@ -14041,7 +14041,7 @@
       "description": " В этой статье приведены примеры использования YDB SDK для работы с топиками. Перед выполнением примеров создайте топик и добавьте читателя.",
       "source_path": "ru/core/reference/ydb-sdk/topic.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-sdk/topic.md",
-      "bytes": 197016,
+      "bytes": 199584,
       "lang": "ru"
     },
     {
@@ -14929,10 +14929,10 @@
       "url": "https://ydb.tech/docs/ru/yql/reference/syntax/analyze?version=v26.1",
       "file": "ru/yql/reference/syntax/analyze.md",
       "title": "ANALYZE",
-      "description": " ANALYZE принудительно запускает сбор статистики для стоимостного оптимизатора YDB. Синтаксис. ANALYZE <path_to_table> [ (<column_name> [,...]) ].",
+      "description": " Функциональность выключена по умолчанию.",
       "source_path": "ru/core/yql/reference/syntax/analyze.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/analyze.md",
-      "bytes": 1863,
+      "bytes": 2330,
       "lang": "ru"
     },
     {

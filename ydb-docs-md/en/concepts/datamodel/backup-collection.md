@@ -6,11 +6,16 @@ version: "v26.1"
 lang: "en"
 source_path: "en/core/concepts/datamodel/backup-collection.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/concepts/datamodel/backup-collection.md"
-description: "A backup collection organizes full and incremental backups of selected row-oriented tables into managed chains. It allows recovery to the state of the latest ba"
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+description: "Experimental feature."
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Backup Collection
+
+> [!WARNING]
+> **Experimental feature**
+>
+> This feature is under development and is disabled by default by the [`enable_backup_service`](../../reference/configuration/feature_flags.md) flag. Its behavior may change without backward compatibility, and the feature may never become generally available. Enabling the flag may cause errors, cluster instability, or make it impossible to change the YDB version. Do not enable this flag in production clusters. [Learn more](../../reference/configuration/feature_flags.md#experimental).
 
 A backup collection organizes full and incremental backups of selected [row-oriented tables](table.md#row-oriented-tables) into managed chains. It allows **recovery to the state of the latest backup in the chain**, providing protection against accidental data loss such as erroneous deletions or modifications.
 

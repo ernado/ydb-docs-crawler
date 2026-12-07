@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/ydb-sdk/topic.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-sdk/topic.md"
 description: "This article provides examples of how to use the YDB SDK to work with topics. Before performing the examples, create a topic and add a consumer."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Working with topics
@@ -1118,6 +1118,33 @@ Only connections with matching [producer and message group](../../concepts/topic
 
   {% endlist %}
 
+  To write by key to multiple partitions, use `topic_client.multiwriter()` (Python SDK 3.37.0 or later). Pass a string key in the `key` parameter of each message. The SDK selects the partition by key and preserves the order of messages with the same key.
+
+  {% list tabs %}
+
+  - Native SDK
+
+    ```python
+    with driver.topic_client.multiwriter(topic_path) as writer:
+        writer.write(ydb.TopicWriterMessage(data="order-created", key="user-42"))
+    ```
+
+  - Native SDK (Asyncio)
+
+    ```python
+    async with driver.topic_client.multiwriter(topic_path) as writer:
+        await writer.write(ydb.TopicWriterMessage(data="order-created", key="user-42"))
+    ```
+
+  {% endlist %}
+
+  The regular `topic_client.writer()` rejects keyed messages.
+
+  To select a routing strategy explicitly, pass it to `multiwriter()` using the `partition_chooser` parameter, for example `partition_chooser=ydb.TopicWriterPartitionByKeyBound()`.
+
+  - `ydb.TopicWriterPartitionByKeyBound()` selects the partition whose key range contains the hashed key. The SDK uses this strategy by default when auto-partitioning is enabled or the topic description includes key ranges.
+  - `ydb.TopicWriterPartitionByKeyKafka()` uses a Kafka-compatible key hash modulo the partition count. This is the default for topics with a fixed partition count and no key ranges. This strategy rejects partitions with key ranges. For topics with auto-partitioning, use `ydb.TopicWriterPartitionByKeyBound()`.
+
 - Native SDK
 
   ```python
@@ -1154,6 +1181,20 @@ Only connections with matching [producer and message group](../../concepts/topic
   await writer.write("mess")
   await writer.write(bytes([1, 2, 3]))
   await writer.write(["mess-1", "mess-2"])
+  ```
+
+- Native SDK
+
+  ```python
+  with driver.topic_client.multiwriter(topic_path) as writer:
+      writer.write(ydb.TopicWriterMessage(data="order-created", key="user-42"))
+  ```
+
+- Native SDK (Asyncio)
+
+  ```python
+  async with driver.topic_client.multiwriter(topic_path) as writer:
+      await writer.write(ydb.TopicWriterMessage(data="order-created", key="user-42"))
   ```
 
 - Java

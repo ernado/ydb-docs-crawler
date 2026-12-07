@@ -6,11 +6,16 @@ version: "v26.1"
 lang: "ru"
 source_path: "ru/core/yql/reference/syntax/analyze.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/analyze.md"
-description: "ANALYZE принудительно запускает сбор статистики для стоимостного оптимизатора YDB. Синтаксис. ANALYZE <path_to_table> [ (<column_name> [,...]) ]."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+description: "Функциональность выключена по умолчанию."
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # ANALYZE
+
+> [!NOTE]
+> **Функциональность выключена по умолчанию**
+>
+> В этой версии статистика столбцов выключена флагом [`enable_column_statistics`](../../../reference/configuration/feature_flags.md). `ANALYZE` и использование статистики оптимизатором становятся доступны после включения флага в конфигурации кластера. [Как проверить доступность](../../../reference/configuration/feature_flags.md#check-availability).
 
 `ANALYZE` принудительно запускает сбор статистики для [стоимостного оптимизатора YDB](../../../concepts/query_execution/optimizer.md).
 

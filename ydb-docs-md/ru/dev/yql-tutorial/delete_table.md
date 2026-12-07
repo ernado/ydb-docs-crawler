@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/dev/yql-tutorial/delete_table.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/dev/yql-tutorial/delete_table.md"
 description: "Удалите созданные таблицы с помощью конструкции DROP TABLE. DROP TABLE episodes; DROP TABLE seasons; DROP TABLE series;"
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Удаление таблиц

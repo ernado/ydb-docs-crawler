@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/syntax/drop-resource-pool-classifier.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/drop-resource-pool-classifier.md"
 description: "DROP RESOURCE POOL CLASSIFIER удаляет классификатор пулов ресурсов. Синтаксис. DROP RESOURCE POOL CLASSIFIER <name>. Параметры."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # DROP RESOURCE POOL CLASSIFIER

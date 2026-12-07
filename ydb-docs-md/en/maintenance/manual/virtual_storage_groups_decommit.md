@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/maintenance/manual/virtual_storage_groups_decommit.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/maintenance/manual/virtual_storage_groups_decommit.md"
 description: "Alert."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Decommissioning groups using virtual groups

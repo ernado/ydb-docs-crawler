@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/devops/concepts/system-requirements.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/devops/concepts/system-requirements.md"
 description: "This section provides recommendations for deploying YDB clusters that are relevant regardless of the chosen deployment method ( Ansible, Kubernetes, or manual )"
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # YDB System Requirements and Recommendations

@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/dev/vector-indexes.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/dev/vector-indexes.md"
 description: "Vector indexes are specialized data structures that enable efficient vector search in multidimensional spaces. Unlike secondary indexes, which optimize searchin"
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Vector Indexes
@@ -290,3 +290,9 @@ To prevent degradation:
 
 - Avoid creating a vector index on an empty table.
 - If a large volume of new data has been added, [build a new index](../yql/reference/syntax/alter_table/indexes.md) and [atomically replace](../reference/ydb-cli/commands/secondary_index.md#rename) the old index with the updated one.
+
+To determine when an index replacement is required:
+
+1. Select a representative set of query vectors. Measure recall by comparing the index search results with the exact results of a full scan of the same table.
+2. Measure the search time for the same queries. Repeat the measurements with the same distance function and search settings, including [KMeansTreeSearchTopSize](../yql/reference/syntax/select/vector_index.md#kmeanstreesearchtopsize).
+3. Build a new index and atomically replace the old one if recall has consistently decreased or search time has increased after the data distribution changed. A growing row count alone is a reason to measure, not a replacement threshold.

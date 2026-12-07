@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/devops/concepts/maintenance-without-downtime.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/devops/concepts/maintenance-without-downtime.md"
 description: "A YDB cluster periodically needs maintenance, such as upgrading its version or replacing broken disks. Maintenance can cause a cluster or its databases to becom"
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Maintenance without downtime

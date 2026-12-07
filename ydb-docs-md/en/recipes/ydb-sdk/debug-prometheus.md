@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/recipes/ydb-sdk/debug-prometheus.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/recipes/ydb-sdk/debug-prometheus.md"
 description: "Below are examples of the code for enabling metrics in Prometheus in different YDB SDKs. Go. Java. Python. JavaScript. Rust. Native SDK. database/sql."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Enabling metrics in Prometheus

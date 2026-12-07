@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/contributor/documentation/review.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/contributor/documentation/review.md"
 description: "Building on the high-level overview in Contributing to YDB documentation, this article dives deeper into what happens during the documentation pull request revi"
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Review process for YDB documentation
@@ -73,17 +73,17 @@ Building on the high-level overview in [Contributing to YDB documentation](index
 
 ### If the PR is new content for the main branch
 
-- \[ \] The text is understandable for the article's target audience.
-- \[ \] The text is technically accurate.
-- \[ \] The text is grammatically correct, with no punctuation, spelling, or typographical errors.
-- \[ \] Terminology is consistent. The first mention of each term used in the article is a link to its explanation in the [YDB glossary](../../concepts/glossary.md) or a well-known source like Wikipedia.
-- \[ \] Each new article is correctly placed in the [documentation structure](structure.md).
-- \[ \] Each article follows a single [genre](genres.md) and aligns with its place in the documentation structure.
-- \[ \] Each new article includes links to all relevant existing documentation pages, either inline or in a "See also" section.
-- \[ \] Relevant existing articles are updated with links to new articles.
-- \[ \] All new articles are listed in YAML files with table of contents and their folder's `index.md`.
-- \[ \] All renamed or moved articles are reflected in [redirects.yaml](https://github.com/ydb-platform/ydb/blob/main/ydb/docs/redirects.yaml).
-- \[ \] The article's voice, tone, and style match the rest of the documentation or, at a minimum, remain consistent within the article.
+- The text is understandable for the article's target audience.
+- The text is technically accurate.
+- The text is grammatically correct, with no punctuation, spelling, or typographical errors.
+- Terminology is consistent. The first mention of each term used in the article is a link to its explanation in the [YDB glossary](../../concepts/glossary.md) or a well-known source like Wikipedia.
+- Each new article is correctly placed in the [documentation structure](structure.md).
+- Each article follows a single [genre](genres.md) and aligns with its place in the documentation structure.
+- Each new article includes links to all relevant existing documentation pages, either inline or in a "See also" section.
+- Relevant existing articles are updated with links to new articles.
+- All new articles are listed in YAML files with table of contents and their folder's `index.md`.
+- All renamed or moved articles are reflected in [redirects.yaml](https://github.com/ydb-platform/ydb/blob/main/ydb/docs/redirects.yaml).
+- The article's voice, tone, and style match the rest of the documentation or, at a minimum, remain consistent within the article.
 
 > [!TIP]
 > This checklist is a condensed version of [YDB documentation style guide](style-guide.md) and serves as a reminder. Feel free to copy-paste it into the pull request description and check off items as you go. Refer to the full style guide for initial understanding and additional details.
@@ -92,11 +92,11 @@ Building on the high-level overview in [Contributing to YDB documentation](index
 
 The documentation content is independently published on the website from multiple Git branches. Similar to source code development, `main` is the documentation for upcoming releases, while the documentation for each specific YDB release is published from a stable branch. For example, YDB v25.1 corresponds to the `stable-25-1` branch. If the documentation content needs to be cherry-picked from `main` to a stable branch, a separate PR is created with `stable-***` as the target branch. The review process for such PRs is different, as the content has already been reviewed when it was merged into `main`. Use the following checklist instead:
 
-- \[ \] The backport PR mentions identifiers or links to one or more PRs where this content was introduced in the `main` branch.
-- \[ \] The content of the backport PR matches the original PRs to `main`. The content has been correctly moved if there was a structural refactoring between branches.
-- \[ \] The PR compiles correctly, the preview generates without errors or warnings, and the content appears in the correct locations.
-- \[ \] There are no merge artifacts such as duplicate content, `>>>>>>>>`-like Git markers, or similar issues.
-- \[ \] The feature appears to be available in the corresponding YDB release. Double-check with the author or feature owner if unsure.
+- The backport PR mentions identifiers or links to one or more PRs where this content was introduced in the `main` branch.
+- The content of the backport PR matches the original PRs to `main`. The content has been correctly moved if there was a structural refactoring between branches.
+- The PR compiles correctly, the preview generates without errors or warnings, and the content appears in the correct locations.
+- There are no merge artifacts such as duplicate content, `>>>>>>>>`-like Git markers, or similar issues.
+- The feature appears to be available in the corresponding YDB release. Double-check with the author or feature owner if unsure.
 
 ## What documentation review is not
 

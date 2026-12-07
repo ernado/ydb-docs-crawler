@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/types/primitive.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/types/primitive.md"
 description: "The terms \"simple\", \"primitive\", and \"elementary\" data types are used as synonyms. Numeric types. Type. Description. Notes. Bool. Boolean value. Int8."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Primitive data types
@@ -75,16 +75,19 @@ SELECT
 | `Yson` | [YSON](yson.md) in text or binary representation | Does not support comparison, cannot be used in the primary key and in the columns that form the secondary index key |
 | `Uuid` | Universal identifier [UUID](https://tools.ietf.org/html/rfc4122) | Not supported in columnar tables |
 
-The maximum size of a value in a cell of a non-key column with any string data type is 8 MB.
-
-{% endnote %}  
- In contrast to the `Json` data type, which stores the original text representation provided by the user, `JsonDocument` uses a binary indexed representation. An important semantic difference is that `JsonDocument` does not preserve formatting, the order of keys in objects, or their duplicates.
-
-Thanks to the indexed representation, `JsonDocument` allows you to traverse the document model using `JsonPath` without the need to parse the entire content. This enables efficient execution of operations from the [JSON API](../builtins/json.md), reducing latency and the cost of user queries. Query execution on `JsonDocument` can be several times more efficient, depending on the type of load.
-
-Due to the added redundancy, `JsonDocument` is less efficient in terms of storage. The additional storage overhead depends on the specific content and averages 20–30% of the original volume. Storing data in `JsonDocument` format requires additional conversion from the text representation, which makes writing less efficient. However, for most read-intensive scenarios involving JSON data processing, this data type is preferable and is recommended for use.
-
-The Double type is used to store numbers (JSON Number) in JsonDocument and for arithmetic operations on them in the [JSON API](../builtins/json.md). Loss of precision is possible when using non-standard number representations in the original JSON document.
+> [!NOTE]
+> **Size limitations**
+>
+> The maximum size of a value in a cell of a non-key column with any string data type is 8 MB.
+>
+> {% endnote %}
+>  In contrast to the `Json` data type, which stores the original text representation provided by the user, `JsonDocument` uses a binary indexed representation. An important semantic difference is that `JsonDocument` does not preserve formatting, the order of keys in objects, or their duplicates.
+>
+> Thanks to the indexed representation, `JsonDocument` allows you to traverse the document model using `JsonPath` without the need to parse the entire content. This enables efficient execution of operations from the [JSON API](../builtins/json.md), reducing latency and the cost of user queries. Query execution on `JsonDocument` can be several times more efficient, depending on the type of load.
+>
+> Due to the added redundancy, `JsonDocument` is less efficient in terms of storage. The additional storage overhead depends on the specific content and averages 20–30% of the original volume. Storing data in `JsonDocument` format requires additional conversion from the text representation, which makes writing less efficient. However, for most read-intensive scenarios involving JSON data processing, this data type is preferable and is recommended for use.
+>
+> The Double type is used to store numbers (JSON Number) in JsonDocument and for arithmetic operations on them in the [JSON API](../builtins/json.md). Loss of precision is possible when using non-standard number representations in the original JSON document.
 
 ## Date and time {#datetime}
 

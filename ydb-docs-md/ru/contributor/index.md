@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/contributor/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/contributor/index.md"
 description: "Данный раздел содержит материалы для разработчиков и контрибьюторов YDB. Сборка и тестирование с использованием Ya Make. Работа над изменениями."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Разработка YDB

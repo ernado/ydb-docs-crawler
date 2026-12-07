@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/devops/concepts/versioning.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/devops/concepts/versioning.md"
 description: "YDB releases are named with a version that is a string consisting of several components. Depending on the context, some of the rightmost components may be omitt"
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # YDB Versioning

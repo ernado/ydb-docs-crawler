@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/ydb-sdk/topic.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-sdk/topic.md"
 description: "В этой статье приведены примеры использования YDB SDK для работы с топиками. Перед выполнением примеров создайте топик и добавьте читателя."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Работа с топиками
@@ -1163,6 +1163,33 @@ revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
 
   {% endlist %}
 
+  Для записи по ключу в несколько партиций используйте `topic_client.multiwriter()` (Python SDK 3.37.0 и выше). Передавайте строковый ключ в параметре `key` каждого сообщения. SDK выбирает партицию по ключу и сохраняет порядок сообщений с одинаковым ключом.
+
+  {% list tabs %}
+
+  - Native SDK
+
+    ```python
+    with driver.topic_client.multiwriter(topic_path) as writer:
+        writer.write(ydb.TopicWriterMessage(data="order-created", key="user-42"))
+    ```
+
+  - Native SDK (Asyncio)
+
+    ```python
+    async with driver.topic_client.multiwriter(topic_path) as writer:
+        await writer.write(ydb.TopicWriterMessage(data="order-created", key="user-42"))
+    ```
+
+  {% endlist %}
+
+  Обычный `topic_client.writer()` отклоняет сообщения с ключом.
+
+  Чтобы выбрать стратегию явно, передайте её в параметре `partition_chooser` метода `multiwriter()`, например `partition_chooser=ydb.TopicWriterPartitionByKeyBound()`.
+
+  - `ydb.TopicWriterPartitionByKeyBound()` выбирает партицию, в диапазон которой попадает хеш ключа. SDK использует эту стратегию по умолчанию, если включено автопартиционирование или в описании топика указаны диапазоны ключей.
+  - `ydb.TopicWriterPartitionByKeyKafka()` использует совместимый с Kafka хеш ключа и выбирает партицию по остатку от деления на число партиций. Это стратегия по умолчанию для топиков с фиксированным числом партиций без диапазонов ключей. Эта стратегия отклоняет партиции с диапазонами ключей. Для топиков с автопартиционированием используйте `ydb.TopicWriterPartitionByKeyBound()`.
+
 - Native SDK
 
   ```python
@@ -1199,6 +1226,20 @@ revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
   await writer.write("mess")
   await writer.write(bytes([1, 2, 3]))
   await writer.write(["mess-1", "mess-2"])
+  ```
+
+- Native SDK
+
+  ```python
+  with driver.topic_client.multiwriter(topic_path) as writer:
+      writer.write(ydb.TopicWriterMessage(data="order-created", key="user-42"))
+  ```
+
+- Native SDK (Asyncio)
+
+  ```python
+  async with driver.topic_client.multiwriter(topic_path) as writer:
+      await writer.write(ydb.TopicWriterMessage(data="order-created", key="user-42"))
   ```
 
 - Java

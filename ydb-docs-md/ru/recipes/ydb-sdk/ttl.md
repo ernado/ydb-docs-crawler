@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/recipes/ydb-sdk/ttl.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/recipes/ydb-sdk/ttl.md"
 description: "В этом разделе приведены примеры настройки TTL строковых и колоночных таблиц при помощи YDB SDK. Включение TTL для существующих строковых и колоночных таблиц."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # Настройка времени жизни строк (TTL) таблицы

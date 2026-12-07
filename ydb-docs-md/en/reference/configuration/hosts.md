@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/configuration/hosts.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/configuration/hosts.md"
 description: "This group lists the static cluster nodes on which the Storage processes run and specifies their main characteristics: Numeric node ID."
-revision: "9c5e63ba5b84c314d06a82f767c5a923e784ae33"
+revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 ---
 
 # hosts
