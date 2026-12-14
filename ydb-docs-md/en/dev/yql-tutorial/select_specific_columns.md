@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/dev/yql-tutorial/select_specific_columns.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/dev/yql-tutorial/select_specific_columns.md"
 description: "Select the data from the columns series_id, release_date, and title. At the same time, rename title to series_title and cast the type of release_date from Uint3"
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Selecting data from specific columns

@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/devops/configuration-management/configuration-v1/config-overview.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/devops/configuration-management/configuration-v1/config-overview.md"
 description: "To start a YDB node, configuration is required. There are two types of configuration: Static — a YAML format file stored on the node's local disk."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Configuration V1 Overview

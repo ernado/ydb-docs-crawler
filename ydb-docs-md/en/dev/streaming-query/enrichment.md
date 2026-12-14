@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/dev/streaming-query/enrichment.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/dev/streaming-query/enrichment.md"
 description: "Data enrichment means attaching additional information from a lookup to events in the stream. For example, an event may only contain an ID, while a lookup provi"
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Data enrichment

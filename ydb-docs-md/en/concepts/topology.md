@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/concepts/topology.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/concepts/topology.md"
 description: "A YDB cluster consists of storage and database nodes. As the data stored in YDB is available only via queries and API calls, both types of nodes are essential f"
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # YDB Cluster Topology

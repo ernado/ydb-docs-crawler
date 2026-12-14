@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/troubleshooting/spilling/total-size-limit-exceeded.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/troubleshooting/spilling/total-size-limit-exceeded.md"
 description: "Превышен максимальный суммарный размер файлов спиллинга (параметр max_total_size ). Это происходит, когда общий размер всех файлов спиллинга достигает настроенн"
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Total size limit exceeded

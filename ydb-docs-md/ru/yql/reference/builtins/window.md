@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/builtins/window.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/window.md"
 description: "Синтаксис вызова оконных функций подробно описан в отдельной статье. Агрегатные функции. Все агрегатные функции также могут использоваться в роли оконных."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Список оконных функций в YQL

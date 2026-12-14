@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/changelog-server.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/changelog-server.md"
 description: "Version 26.1 Version 26.1.1.22. Release date: July 27, 2026. Bug Fixes."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # YDB Server changelog

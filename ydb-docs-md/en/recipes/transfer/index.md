@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/recipes/transfer/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/recipes/transfer/index.md"
 description: "This section provides practical examples for setting up a transfer from topics to tables. Contents: Transfer — quick start."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Topic-to-Table Data Transfer Recipes

@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/concepts/streaming-query/streaming-query.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/concepts/streaming-query/streaming-query.md"
 description: "Потоковый запрос — это тип запроса, предназначенный для непрерывной обработки неограниченного потока данных ( stream processing ). В отличие от обычных запросов"
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Потоковые запросы

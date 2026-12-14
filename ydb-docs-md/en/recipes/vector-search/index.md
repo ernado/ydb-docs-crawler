@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/recipes/vector-search/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/recipes/vector-search/index.md"
 description: "This section of YDB documentation contains vector index recipes: Vector Index — Quick Start."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Vector index recipes

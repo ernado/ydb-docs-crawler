@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/maintenance/manual/node_restarting.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/maintenance/manual/node_restarting.md"
 description: "Stopping/restarting a YDB process on a node. To make sure that the process is stoppable, follow these steps. Access the node via SSH. Execute the command."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Safe restart and shutdown of nodes

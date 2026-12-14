@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/observability/tracing/setup.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/observability/tracing/setup.md"
 description: "Примечание. Подробно трассировка описана на сайте opentelemetry в разделе observability primer."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Трассировка в YDB
@@ -19,7 +19,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 ![Пример трассы](https://raw.githubusercontent.com/ydb-platform/ydb/main/ydb/docs/ru/core/reference/observability/tracing/_images/spans.png "Пример трассы")
 
-Для аггрегации разрозненных спанов в трассы они отправляются в *коллектор*. Это сервис, который аггрегирует и сохраняет получаемые спаны для последующего анализа трасс. YDB не включает в себя этот сервис, администратор должен поднять его самостоятельно. Обычно в качестве коллектора используется [jaeger](https://www.jaegertracing.io/).
+Для агрегации разрозненных спанов в трассы они отправляются в *коллектор*. Это сервис, который агрегирует и сохраняет получаемые спаны для последующего анализа трасс. YDB не включает в себя этот сервис, администратор должен поднять его самостоятельно. Обычно в качестве коллектора используется [jaeger](https://www.jaegertracing.io/).
 
 ## Минимальная конфигурация {#minimalnaya-konfiguraciya}
 

@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/concepts/analytics/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/concepts/analytics/index.md"
 description: "YDB is a distributed, fault-tolerant database that provides components for building a data warehouse (DWH) on a unified platform."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Overview

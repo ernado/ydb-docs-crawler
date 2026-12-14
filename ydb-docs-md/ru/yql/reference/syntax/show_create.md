@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/syntax/show_create.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/show_create.md"
 description: "SHOW CREATE возвращает запрос, возможно состоящий из нескольких DDL-выражений, необходимых для воссоздания структуры выбранного объекта: таблицы или представлен"
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # SHOW CREATE
@@ -41,7 +41,7 @@ SHOW CREATE [TABLE|VIEW] <name>;
 
   - Для таблиц: основной оператор [CREATE TABLE](create_table/index.md) (с путем относительно базы), а также дополнительные команды, необходимые для описания текущего состояния и настроек:
 
-    - [ALTER TABLE ... ALTER INDEX](alter_table/secondary_index.md#alter-index)— для задания настроек партицирования вторичных индексов.
+    - [ALTER TABLE ... ALTER INDEX](alter_table/indexes.md#alter-index) — для задания настроек партицирования вторичных индексов.
     - [ALTER TABLE ... ADD CHANGEFEED](alter_table/changefeed.md)— для добавления потока изменений.
     - `ALTER SEQUENCE` — для восстановления состояния `Sequence` у колонок типа [Serial](../types/serial.md).
 

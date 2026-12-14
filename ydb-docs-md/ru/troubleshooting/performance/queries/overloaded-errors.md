@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/troubleshooting/performance/queries/overloaded-errors.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/troubleshooting/performance/queries/overloaded-errors.md"
 description: "YDB возвращает ошибки OVERLOADED в следующих случаях: Перегруженные партиции таблиц, у которых в очереди на выполнение более 15000 запросов."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Ошибки «overloaded»

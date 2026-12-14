@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/kafka-api/constraints.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/kafka-api/constraints.md"
 description: "YDB supports Apache Kafka protocol version 3.4.0 with the following constraints: Only SASL/PLAIN authentication is supported."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Kafka API constraints

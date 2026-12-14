@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/recipes/ydb-sdk/balancing-prefer-location.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/recipes/ydb-sdk/balancing-prefer-location.md"
 description: "Below are examples of setting the \"prefer availability zone\" balancing algorithm in different YDB SDKs. Go. C++. Python. JavaScript. Java. Rust. Native SDK."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Prefer a specific availability zone

@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/devops/configuration-management/configuration-v1/dynamic-config-selectors.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/devops/configuration-management/configuration-v1/dynamic-config-selectors.md"
 description: "YDB предоставляет DSL конфигурации кластера для более гибкого управления применением настроек к узлам кластера. Селекторы."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Domain-specific language (DSL) конфигурации кластера
@@ -179,7 +179,7 @@ selector:
 ### !remove
 
 **Область применения:** YAML sequence element под `!inherit:<key>`  
- **Действие:** удалить элемент с соотвествующим ключом.  
+ **Действие:** удалить элемент с соответствующим ключом.  
  **Пример:**
 
 |  |  |  |

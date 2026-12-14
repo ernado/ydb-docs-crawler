@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/syntax/batch-delete.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/batch-delete.md"
 description: "Tip. Before diving into BATCH DELETE FROM, it is recommended to familiarize yourself with the standard DELETE FROM."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # BATCH DELETE FROM

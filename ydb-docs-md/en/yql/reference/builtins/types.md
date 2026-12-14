@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/builtins/types.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/types.md"
 description: "FormatType."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Functions for data types
@@ -23,7 +23,7 @@ Building a type from a string with description. [Documentation for its format](.
 ### Examples
 
 ```yql
-SELECT FormatType(ParseType("List<Int32>"));  -- List<int32>
+SELECT FormatType(ParseType("List<Int32>"));  -- List<Int32>
 ```
 
 ## TypeOf
@@ -307,7 +307,7 @@ Building a type handle from a string with description. [Documentation for its fo
 #### Examples {#examples21}
 
 ```yql
-SELECT FormatType(ParseTypeHandle("List<Int32>"));  -- List<int32>
+SELECT FormatType(ParseTypeHandle("List<Int32>"));  -- List<Int32>
 ```
 
 ### TypeKind

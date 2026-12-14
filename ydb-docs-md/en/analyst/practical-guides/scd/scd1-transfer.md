@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/analyst/practical-guides/scd/scd1-transfer.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/analyst/practical-guides/scd/scd1-transfer.md"
 description: "This article describes the implementation of the Slowly Changing Dimensions Type 1 (SCD1) pattern in YDB. Used tools."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Using the TRANSFER mechanism to implement SCD1 based on data from CDC sources in YDB

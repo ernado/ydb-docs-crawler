@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/builtins/struct.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/struct.md"
 description: "TryMember. Trying to get a field from the structure. If it's not found among the fields or null in the structure value, use the default value. Arguments:"
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Functions for structures
@@ -365,7 +365,7 @@ SELECT
     StructUnion($left, $right),                 -- <|a: 1, b: 2, c: 3, d: 2, e: 3|>
     StructUnion($left, $right, $merge),         -- <|a: 1, b: 2, c: 4, d: 2, e: 3|>
     StructIntersection($left, $right, $merge),  -- <|c: 4|>
-    StructDifference($left, $right),            -- <|a: 1, b: 1|>
+    StructDifference($left, $right),            -- <|a: 1, b: 2|>
     StructSymmetricDifference($left, $right)    -- <|a: 1, b: 2, d: 2, e: 3|>
 ;
 ```

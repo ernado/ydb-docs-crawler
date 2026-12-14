@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/integrations/migration/goose.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/integrations/migration/goose.md"
 description: "Введение."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Версионирование схемы данных и миграции в YDB с использованием "goose"

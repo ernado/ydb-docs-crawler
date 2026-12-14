@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/concepts/connect.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/concepts/connect.md"
 description: "To connect to a YDB database from the YDB CLI or an app running the YDB SDK, specify your endpoint and database path. Endpoint."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Connecting to a Database

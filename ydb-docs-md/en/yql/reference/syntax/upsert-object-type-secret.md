@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/syntax/upsert-object-type-secret.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/upsert-object-type-secret.md"
 description: "Warning. The syntax for managing secrets will change in future YDB releases. To change the contents of a secret, use the following statement:"
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # UPSERT OBJECT (TYPE SECRET)

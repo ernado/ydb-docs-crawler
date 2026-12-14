@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/downloads/ydb-cli.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/downloads/ydb-cli.md"
 description: "YDB CLI ( ydb ) — утилита командной строки для работы с базами данных YDB. Распространяется под лицензией Apache 2.0. Совет."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Загрузка YDB CLI
@@ -22,6 +22,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 |  |  |  |  |
 | --- | --- | --- | --- |
 | Версия | Дата выпуска | Скачать | Список изменений |
+| v.2.36.0 | 26.11.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.36.0/linux/amd64/ydb) | [См. список](../changelog-cli.md#2-36-0) |
 | v.2.31.0 | 20.04.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.31.0/linux/amd64/ydb) | [См. список](../changelog-cli.md#2-31-0) |
 | v.2.30.0 | 07.04.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.30.0/linux/amd64/ydb) | [См. список](../changelog-cli.md#2-30-0) |
 | v.2.29.0 | 11.02.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.29.0/linux/amd64/ydb) | [См. список](../changelog-cli.md#2-29-0) |
@@ -52,6 +53,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 |  |  |  |  |
 | --- | --- | --- | --- |
 | Версия | Дата выпуска | Скачать | Список изменений |
+| v.2.36.0 | 26.11.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.36.0/linux/arm64/ydb) | [См. список](../changelog-cli.md#2-36-0) |
 | v.2.31.0 | 20.04.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.31.0/linux/arm64/ydb) | [См. список](../changelog-cli.md#2-31-0) |
 | v.2.30.0 | 07.04.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.30.0/linux/arm64/ydb) | [См. список](../changelog-cli.md#2-30-0) |
 | v.2.29.0 | 11.02.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.29.0/linux/arm64/ydb) | [См. список](../changelog-cli.md#2-29-0) |
@@ -80,6 +82,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 |  |  |  |  |
 | --- | --- | --- | --- |
 | Версия | Дата выпуска | Скачать | Список изменений |
+| v.2.36.0 | 26.11.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.36.0/darwin/amd64/ydb) | [См. список](../changelog-cli.md#2-36-0) |
 | v.2.31.0 | 20.04.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.31.0/darwin/amd64/ydb) | [См. список](../changelog-cli.md#2-31-0) |
 | v.2.30.0 | 07.04.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.30.0/darwin/amd64/ydb) | [См. список](../changelog-cli.md#2-30-0) |
 | v.2.29.0 | 11.02.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.29.0/darwin/amd64/ydb) | [См. список](../changelog-cli.md#2-29-0) |
@@ -112,6 +115,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 |  |  |  |  |
 | --- | --- | --- | --- |
 | Версия | Дата выпуска | Скачать | Список изменений |
+| v.2.36.0 | 26.11.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.36.0/darwin/arm64/ydb) | [См. список](../changelog-cli.md#2-36-0) |
 | v.2.31.0 | 20.04.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.31.0/darwin/arm64/ydb) | [См. список](../changelog-cli.md#2-31-0) |
 | v.2.30.0 | 07.04.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.30.0/darwin/arm64/ydb) | [См. список](../changelog-cli.md#2-30-0) |
 | v.2.29.0 | 11.02.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.29.0/darwin/arm64/ydb) | [См. список](../changelog-cli.md#2-29-0) |
@@ -142,6 +146,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 |  |  |  |  |
 | --- | --- | --- | --- |
 | Версия | Дата выпуска | Скачать | Список изменений |
+| v.2.36.0 | 26.11.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.36.0/windows/amd64/ydb.exe) | [См. список](../changelog-cli.md#2-36-0) |
 | v.2.31.0 | 20.04.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.31.0/windows/amd64/ydb.exe) | [См. список](../changelog-cli.md#2-31-0) |
 | v.2.30.0 | 07.04.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.30.0/windows/amd64/ydb.exe) | [См. список](../changelog-cli.md#2-30-0) |
 | v.2.29.0 | 11.02.2026 | [Бинарный файл](https://storage.yandexcloud.net/yandexcloud-ydb/release/2.29.0/windows/amd64/ydb.exe) | [См. список](../changelog-cli.md#2-29-0) |

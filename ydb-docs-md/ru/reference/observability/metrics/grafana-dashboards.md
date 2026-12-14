@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/observability/metrics/grafana-dashboards.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/observability/metrics/grafana-dashboards.md"
 description: "На этой странице описаны дашборды Grafana для YDB. Как установить и настроить дашборды описано в разделе по настройке мониторинга кластера YDB. DB status."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Дашборды Grafana для YDB

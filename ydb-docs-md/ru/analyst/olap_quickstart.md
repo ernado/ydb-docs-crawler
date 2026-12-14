@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/analyst/olap_quickstart.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/analyst/olap_quickstart.md"
 description: "Quickstart: Загрузка данных TPC-H из Object Storage и выполнение аналитического запроса."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # ru/analyst/olap_quickstart

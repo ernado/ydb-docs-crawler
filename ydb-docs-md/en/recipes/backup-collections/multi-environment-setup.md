@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/recipes/backup-collections/multi-environment-setup.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/recipes/backup-collections/multi-environment-setup.md"
 description: "Configure different backup strategies for development and production environments. Development environment."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Setting Up Backups for Multiple Environments

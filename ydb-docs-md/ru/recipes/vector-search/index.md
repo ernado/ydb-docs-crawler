@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/recipes/vector-search/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/recipes/vector-search/index.md"
 description: "Этот раздел содержит рецепты работы с векторными индексами. Содержание: Векторный индекс — быстрый старт. Векторный индекс с загрузкой внешнего набора данных."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Рецепты работы с векторными индексами

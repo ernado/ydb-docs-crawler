@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/kafka-api/examples.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/kafka-api/examples.md"
 description: "This example shows a code snippet for reading data from a topic via Kafka API without a consumer group (Manual Partition Assignment)."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Kafka API usage examples

@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/embedded-ui/interconnect-overview.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/embedded-ui/interconnect-overview.md"
 description: "Обзор соединений узлов кластера друг с другом. Доступен по адресу: http://<ендпоинт>:8765/actors/interconnect/overview. Показывает для каждого другого узла:"
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Interconnect Overview

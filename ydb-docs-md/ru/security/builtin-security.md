@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/security/builtin-security.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/security/builtin-security.md"
 description: "Начальная настройка безопасности выполняется автоматически при первом запуске кластера YDB."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Начальная настройка безопасности кластера

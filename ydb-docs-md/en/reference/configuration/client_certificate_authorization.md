@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/configuration/client_certificate_authorization.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/configuration/client_certificate_authorization.md"
 description: "The client_certificate_authorization section configures authentication of database nodes within the YDB cluster using client certificates. This ensures that ser"
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # client_certificate_authorization

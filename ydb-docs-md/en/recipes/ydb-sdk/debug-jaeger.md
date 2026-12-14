@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/recipes/ydb-sdk/debug-jaeger.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/recipes/ydb-sdk/debug-jaeger.md"
 description: "Below are examples of code for enabling tracing in Jaeger in different YDB SDKs. C++. Go. Java. Python. C#. JavaScript. Rust. PHP. Python."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Enabling tracing in Jaeger

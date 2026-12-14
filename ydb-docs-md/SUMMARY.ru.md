@@ -572,6 +572,7 @@
       - [Protobuf (Value)](ru/reference/ydb-sdk/data-formats/format-protobuf.md)
       - [Apache Arrow](ru/reference/ydb-sdk/data-formats/format-arrow.md)
     - [Работа с топиками](ru/reference/ydb-sdk/topic.md)
+      - [Метрики топиков с OpenTelemetry](ru/reference/ydb-sdk/observability/metrics/opentelemetry.md)
     - [Работа с узлами координации](ru/reference/ydb-sdk/coordination.md)
     - [Обработка ошибок в API](ru/reference/ydb-sdk/error_handling.md)
       - [Статусы завершения сервера YDB](ru/reference/ydb-sdk/ydb-status-codes.md)
@@ -751,6 +752,7 @@
   - Примеры диагностики
     - [Перегруженный шард](ru/troubleshooting/examples/schemas/overloaded-shard-simple-case.md)
   - [Расхождение времени между клиентскими хостами и кластером](ru/troubleshooting/client-clock-skew.md)
+  - [Диагностика клиентов топиков по метрикам SDK](ru/troubleshooting/topic-sdk-metrics.md)
 - [Вопросы и ответы](ru/faq/index.md)
   - [Общие вопросы](ru/faq/common.md)
   - [SDK](ru/faq/sdk.md)

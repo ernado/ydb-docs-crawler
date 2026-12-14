@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/integrations/gui/datagrip.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/integrations/gui/datagrip.md"
 description: "DataGrip is a powerful cross-platform tool for relational and NoSQL databases."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Connecting to YDB with DataGrip

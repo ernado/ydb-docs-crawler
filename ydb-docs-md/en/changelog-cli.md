@@ -6,17 +6,48 @@ version: "v26.1"
 lang: "en"
 source_path: "en/core/changelog-cli.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/changelog-cli.md"
-description: "Version 2.31.0. Released on April 20, 2026. To update to version 2.31.0, select the Downloads section. Features."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+description: "Version 2.36.0. Released on November 26, 2026. To update to version 2.36.0, select the Downloads section. Features."
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # YDB CLI changelog
+
+## Version 2.36.0 {#2-36-0}
+
+Released on November 26, 2026. To update to version **2.36.0**, select the [Downloads](downloads/ydb-cli.md) section.
+
+### Features
+
+- Extended the [`ydb admin cluster bridge` commands](reference/ydb-cli/commands/bridge/index.md).
+
+  - The new [`rollback` command](reference/ydb-cli/commands/bridge/rollback.md) starts rolling back the conversion of an ordinary cluster to bridge mode. Track progress in the `list piles` view.
+  - The [`list` command](reference/ydb-cli/commands/bridge/list.md#views) now has `piles`, `databases`, and `groups` views for monitoring synchronization.
+  - The new [`set-database-mode` command](reference/ydb-cli/commands/bridge/set-database-mode.md) switches a database between bridged and ordinary storage. For serverless databases, the change applies to the entire shared database.
+  - The new [`provision-pile` command](reference/ydb-cli/commands/bridge/provision-pile.md) prepares storage for a new pile in a running cluster.
+  - The new [`destroy-pile` command](reference/ydb-cli/commands/bridge/destroy-pile.md) deletes a disconnected pile's storage and data.
+
+- ***(Requires server v26.3.1.25+)*** The [`ydb export s3`](reference/ydb-cli/export-import/export-s3.md) and [`ydb export nfs`](reference/ydb-cli/export-import/export-nfs.md) commands now skip objects marked with `__omit_backup = "true"`. The [`ydb tools dump` command](reference/ydb-cli/export-import/tools-dump.md) honors the attribute for tables and changefeeds.
+
+- ***(Requires server v26.3+)*** ***(Experimental)*** Added Apache Parquet table exports with `--file-format parquet` to the [`ydb export s3` command](reference/ydb-cli/export-import/export-s3.md). The [`enable_export_in_parquet` feature flag](reference/configuration/feature_flags.md#configuration) must be enabled on the source server. The flag is disabled by default. Restoring a Parquet backup with the [`import s3` command](reference/ydb-cli/export-import/import-s3.md) requires v26.4+ with `enable_import_in_parquet` enabled on the destination server. This format is incompatible with YDB backup encryption.
+
+### Improvements
+
+- The [`ydb scheme rmdir --recursive` command](reference/ydb-cli/commands/dir.md#rmdir) now removes objects in parallel by default. Use the `--in-flight` option to limit the number of concurrent removals.
+- The [`ydb tools dump` command](reference/ydb-cli/export-import/tools-dump.md) now dumps column-oriented tables faster. It also uses less server memory on compatible servers.
+- The [`ydb operation get` command](reference/ydb-cli/operation-get.md) now displays available details for failed operations and still exits with a nonzero status.
+- Cluster administration commands that allow omitting the [connection database](reference/ydb-cli/connect.md#connection) now reject tenant paths. Use a root domain such as `/Root` for `--database`, or connect without a database.
+
+### Bug fixes
+
+- [Workload imports](reference/ydb-cli/commands/workload/index.md) now skip database post-import actions when saving data to files with `--file-output-path`.
+- Fixed a crash when searching the documentation in [interactive AI mode](reference/ydb-cli/interactive-cli-ai.md#usage).
+- ***(Requires server v26.3.1.25+)*** The source server excludes asynchronous replication changefeeds during [S3 export](reference/ydb-cli/export-import/export-s3.md), and the destination server excludes them during [S3 restore](reference/ydb-cli/export-import/import-s3.md).
 
 ## Version 2.31.0 {#2-31-0}
 
 Released on April 20, 2026. To update to version **2.31.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features
+### Features {#features1}
 
 - Added the `--stats` option to the `ydb workload * run` [commands](reference/ydb-cli/commands/workload/index.md), enabling extended execution statistics collection (e.g., `--stats profile`).
 
@@ -24,7 +55,7 @@ Released on April 20, 2026. To update to version **2.31.0**, select the [Downloa
 
 Released on April 7, 2026. To update to version **2.30.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features1}
+### Features {#features2}
 
 - Added the `ydb config completion` command to generate shell completion scripts for bash and zsh.
 - Added the `ydb export nfs` and `ydb import nfs` commands, allowing users to create and restore backups directly to/from a shared NFS directory mounted on every host in the cluster.
@@ -32,7 +63,7 @@ Released on April 7, 2026. To update to version **2.30.0**, select the [Download
 - Added the `--tx-mode` option to the `ydb workload * run` [commands](reference/ydb-cli/commands/workload/index.md), which allows setting the transaction mode (e.g., `no-tx`, `serializable-rw`, `snapshot-rw`).
 - Added support for the new [compaction](concepts/glossary.md#compaction) operation in the `ydb operation` [subcommands](reference/ydb-cli/operation-list.md).
 
-### Improvements
+### Improvements {#improvements1}
 
 - When a [profile](reference/ydb-cli/profile/index.md) is explicitly specified with the `-p`/`--profile` option, the active profile is no longer used: all options are taken only from the specified profile, environment variables, and command line. This avoids confusion when the chosen profile was unexpectedly supplemented with settings from the active profile.
 
@@ -40,7 +71,7 @@ Released on April 7, 2026. To update to version **2.30.0**, select the [Download
 
 Released on February 11, 2026. To update to version **2.29.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features2}
+### Features {#features3}
 
 - Enhancements to the `ydb` [interactive mode](reference/ydb-cli/interactive-cli.md):
 
@@ -64,12 +95,12 @@ Released on February 11, 2026. To update to version **2.29.0**, select the [Down
 
 - Replaced the deprecated "Keep in memory" field with the "Cache mode" field in the column families description of the `ydb scheme describe` [command](reference/ydb-cli/commands/scheme-describe.md).
 
-### Improvements {#improvements1}
+### Improvements {#improvements2}
 
 - Improved the `ydb init` and `ydb config profile` [commands](reference/ydb-cli/profile/index.md) with interactive menus.
 - Improved progress bars: consistent MiB/GiB units, stable speed display, and a dual progress bar for the `ydb import file` [command](reference/ydb-cli/export-import/import-file.md) showing both in-progress and confirmed bytes.
 
-### Bug fixes
+### Bug fixes {#bug-fixes1}
 
 - Fixed an out-of-memory issue in the `ydb workload query run` [command](reference/ydb-cli/commands/workload/index.md) for queries with large result sets.
 - Fixed static credentials parsing to avoid using a [profile](reference/ydb-cli/profile/index.md) password when the username comes from another source.
@@ -78,7 +109,7 @@ Released on February 11, 2026. To update to version **2.29.0**, select the [Down
 
 Released on December 19, 2025. To update to version **2.28.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features3}
+### Features {#features4}
 
 - Added `snapshot-ro` and `snapshot-rw` transaction modes to the `--tx-mode` option of the `ydb table query execute` [command](reference/ydb-cli/table-query-execute.md).
 
@@ -98,7 +129,7 @@ Released on December 19, 2025. To update to version **2.28.0**, select the [Down
   - Added the `--no-sanitize` option, which disables sanitization and preserves sensitive data in the output.
   - Added the `--output` option to specify the path to the output `.tar.bz2` file.
 
-### Bug fixes {#bug-fixes1}
+### Bug fixes {#bug-fixes2}
 
 - Fixed a bug where the `ydb tools restore` [command](reference/ydb-cli/export-import/tools-restore.md) could crash with a `mutex lock failure (Invalid argument)` error due to an internal race condition.
 - Fixed restoration of views containing named expressions and views that access secondary indexes in the `ydb tools restore` [command](reference/ydb-cli/export-import/tools-restore.md).
@@ -107,7 +138,7 @@ Released on December 19, 2025. To update to version **2.28.0**, select the [Down
 
 Released on October 30, 2025. To update to version **2.27.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features4}
+### Features {#features5}
 
 - Added the `--exclude` option to the `ydb import s3` [command](reference/ydb-cli/export-import/import-s3.md), allowing schema objects to be excluded from the import if their names match a pattern.
 - Added [transfer](concepts/transfer.md) objects support to the `ydb tools dump` [command](reference/ydb-cli/export-import/tools-dump.md) and `ydb tools restore` [command](reference/ydb-cli/export-import/tools-restore.md).
@@ -116,7 +147,7 @@ Released on October 30, 2025. To update to version **2.27.0**, select the [Downl
 - The `ydb workload vector` [commands](reference/ydb-cli/commands/workload/index.md) now support `build-index` and `drop-index` subcommands.
 - ***(Requires server v26.1+)*** Added the `ydb admin cluster state fetch` command to collect information about cluster nodes' state and metrics.
 
-### Bug fixes {#bug-fixes2}
+### Bug fixes {#bug-fixes3}
 
 - Fixed a bug where the `ydb debug ping` command crashed on any error.
 
@@ -124,7 +155,7 @@ Released on October 30, 2025. To update to version **2.27.0**, select the [Downl
 
 Released on September 25, 2025. To update to version **2.26.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features5}
+### Features {#features6}
 
 - Added the `--no-merge` and `--no-cache` options to the `ydb monitoring healthcheck` [command](reference/ydb-cli/commands/monitoring-healthcheck.md).
 - Added query compilation time statistics to the `ydb workload * run` [commands](reference/ydb-cli/commands/workload/index.md).
@@ -135,7 +166,7 @@ Released on September 25, 2025. To update to version **2.26.0**, select the [Dow
 
 Released on September 1, 2025. To update to version **2.25.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features6}
+### Features {#features7}
 
 - Added final execute statistics to the `ydb workload * run` [commands](reference/ydb-cli/commands/workload/index.md).
 - Added the `--start-offset` option to the `ydb topic read` [command](reference/ydb-cli/topic-read.md), which specifies a starting position for reading from the selected partition.
@@ -143,7 +174,7 @@ Released on September 1, 2025. To update to version **2.25.0**, select the [Down
 - ***(Requires server v25.3+)*** Added support for encryption features in the `ydb export s3` and `ydb import s3` [commands](reference/ydb-cli/export-import/export-s3.md).
 - ***(Requires server v25.3+)*** ***(Experimental)*** Added the `ydb admin cluster bridge` commands to manage a cluster in the bridge mode: `list`, `switchover`, `failover`, `takedown`, `rejoin`.
 
-### Improvements {#improvements2}
+### Improvements {#improvements3}
 
 - User and password authentication options are now parsed independently, allowing them to be sourced from different priority levels. For example, the username can be specified via the `--user` option while the password is retrieved from the `YDB_PASSWORD` environment variable.
 - Changed the default logging level from `EMERGENCY` to `WARN` for commands that support multiple verbosity levels.
@@ -152,7 +183,7 @@ Released on September 1, 2025. To update to version **2.25.0**, select the [Down
 
 - Removed the `--float-mode` option from the `ydb workload tpch run` and `ydb workload tpcds run` [commands](reference/ydb-cli/commands/workload/index.md). Float mode is now inferred automatically from the table schema created during the `init` phase.
 
-### Bug fixes {#bug-fixes3}
+### Bug fixes {#bug-fixes4}
 
 - Fixed a bug where the `ydb import file csv` [command](reference/ydb-cli/export-import/import-file.md) with the `--newline-delimited` option could get stuck when processing input with invalid data.
 - Fixed an issue with the progress bar display in the `ydb workload clickbench import files` [command](reference/ydb-cli/workload-click-bench.md): incorrect percentage values and excessive line breaks caused duplicate progress lines.
@@ -163,7 +194,7 @@ Released on September 1, 2025. To update to version **2.25.0**, select the [Down
 
 Released on July 28, 2025. To update to version **2.24.1**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Bug fixes {#bug-fixes4}
+### Bug fixes {#bug-fixes5}
 
 - Fixed a bug where the `ydb tools dump` [command](reference/ydb-cli/export-import/tools-dump.md#schema-objects) silently skipped schema objects of unsupported types and created empty directories for them in the destination folder on the file system.
 
@@ -171,16 +202,16 @@ Released on July 28, 2025. To update to version **2.24.1**, select the [Download
 
 Released on July 23, 2025. To update to version **2.24.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features7}
+### Features {#features8}
 
 - Added the ability for the `ydb workload tpch` and `ydb workload tpcds` [commands](reference/ydb-cli/commands/workload/index.md) to use a fractional value for the `--scale` option, specifying a percentage of the full benchmark's data size and workload.
 - Added the `ydb workload tpcc check` command to check TPC-C data consistency.
 
-### Improvements {#improvements3}
+### Improvements {#improvements4}
 
 - Changed the default storage type in `ydb workload * init` [commands](reference/ydb-cli/commands/workload/index.md) to `column` (from `row`), and the default datetime mode to `datetime32` (from `datetime64`).
 
-### Bug fixes {#bug-fixes5}
+### Bug fixes {#bug-fixes6}
 
 - Fixed an issue where the `ydb import file csv` [command](reference/ydb-cli/export-import/import-file.md) could get stuck during execution.
 
@@ -188,13 +219,13 @@ Released on July 23, 2025. To update to version **2.24.0**, select the [Download
 
 Released on July 16, 2025. To update to version **2.23.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features8}
+### Features {#features9}
 
 - Added the `ydb workload tpcc` command to run a TPC-C benchmark.
 - Added the `ydb workload vector select` command to benchmark vector index performance and recall.
 - Added the `ydb tools infer csv` command to generate a `CREATE TABLE` SQL query from a CSV data file.
 
-### Improvements {#improvements4}
+### Improvements {#improvements5}
 
 - Enhanced processing of special values (`null`, `/dev/null`, `stdout`, `cout`, `console`, `stderr`, and `cerr`) for the `--output` option in the `ydb workload * run` [commands](reference/ydb-cli/commands/workload/index.md).
 
@@ -207,7 +238,7 @@ Released on July 16, 2025. To update to version **2.23.0**, select the [Download
   - Added table column names completion.
   - Added schema caching.
 
-### Bug fixes {#bug-fixes6}
+### Bug fixes {#bug-fixes7}
 
 - Fixed an issue where the `ydb tools restore` [command](reference/ydb-cli/export-import/tools-restore.md) was not working on Windows.
 
@@ -215,7 +246,7 @@ Released on July 16, 2025. To update to version **2.23.0**, select the [Download
 
 Released on June 17, 2025. To update to version **2.22.1**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Bug fixes {#bug-fixes7}
+### Bug fixes {#bug-fixes8}
 
 - Fixed an issue where the certificate was not read from a file if the path to the file was specified in the [profile](reference/ydb-cli/profile/index.md) with the `ca-file` field.
 - Fixed an issue where the `ydb workload query import` and `ydb workload clickbench import files` [commands](reference/ydb-cli/workload-click-bench.md) displayed number of rows instead of number of bytes in progress state.
@@ -224,7 +255,7 @@ Released on June 17, 2025. To update to version **2.22.1**, select the [Download
 
 Released on June 4, 2025. To update to version **2.22.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features9}
+### Features {#features10}
 
 - Added scheme object names completion in interactive mode.
 - Enhanced the capabilities of the `ydb workload query` command: added `ydb workload query init`, `ydb workload query import`, and `ydb workload query clean` commands, and modified the `ydb workload query run` command. Using these commands, you can initialize tables, populate them with data, perform load testing, and clean up the data afterwards.
@@ -235,7 +266,7 @@ Released on June 4, 2025. To update to version **2.22.0**, select the [Downloads
 
 - Removed the `--executor` option from the `ydb workload * run` [commands](reference/ydb-cli/commands/workload/index.md). The `generic` executor is now always used.
 
-### Bug fixes {#bug-fixes8}
+### Bug fixes {#bug-fixes9}
 
 - Fixed an issue where the `ydb workload * clean` [commands](reference/ydb-cli/commands/workload/index.md) were deleting all contents from the target directory, instead of just the tables created by the init command.
 
@@ -243,7 +274,7 @@ Released on June 4, 2025. To update to version **2.22.0**, select the [Downloads
 
 Released on May 22, 2025. To update to version **2.21.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features10}
+### Features {#features11}
 
 - Added the `--no-discovery` [global option](reference/ydb-cli/commands/global-options.md), which allows skipping discovery and connecting to a user-provided endpoint directly.
 
@@ -271,7 +302,7 @@ Released on May 22, 2025. To update to version **2.21.0**, select the [Downloads
   - Added the `--percentile` option to specify custom latency percentiles.
   - Enhanced the output with additional gRPC ping measurements.
 
-### Bug fixes {#bug-fixes9}
+### Bug fixes {#bug-fixes10}
 
 - The `ydb operation get` [command](reference/ydb-cli/operation-get.md) now properly handles running operations.
 
@@ -291,7 +322,7 @@ Released on May 22, 2025. To update to version **2.21.0**, select the [Downloads
 
 Released on March 5, 2025. To update to version **2.20.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features11}
+### Features {#features12}
 
 - Added [topics](concepts/datamodel/topic.md) support in the `ydb tools dump` and `ydb tools restore` [commands](reference/ydb-cli/export-import/tools-dump.md). In this release, only topic settings are retained; messages are not included in the backup.
 
@@ -319,7 +350,7 @@ Released on March 5, 2025. To update to version **2.20.0**, select the [Download
 
 - ***(Requires server v25.1+)*** ***(Experimental)*** Added the `--dedicated-storage-section` and `--dedicated-cluster-section` options to the `ydb admin cluster config fetch` command, allowing cluster and storage config sections to be fetched separately.
 
-### Bug fixes {#bug-fixes10}
+### Bug fixes {#bug-fixes11}
 
 - Fixed a bug where the `ydb auth get-token` command attempted to authenticate twice: once while listing endpoints and again while executing the actual token request.
 - Fixed a bug where the `ydb import file csv` command was saving progress even if a batch upload had failed.
@@ -330,7 +361,7 @@ Released on March 5, 2025. To update to version **2.20.0**, select the [Download
 
 Released on February 5, 2025. To update to version **2.19.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features12}
+### Features {#features13}
 
 - Added [changefeeds](concepts/cdc.md) support in the `ydb tools dump` and `ydb tools restore` [commands](reference/ydb-cli/export-import/tools-dump.md).
 - Added `CREATE TABLE` text suggestion on schema error during the `ydb import file csv` [command](reference/ydb-cli/export-import/import-file.md).
@@ -343,7 +374,7 @@ Released on February 5, 2025. To update to version **2.19.0**, select the [Downl
 - ***(Requires server v25.1+)*** ***(Experimental)*** Added new options for the `ydb admin storage fetch` command: `--dedicated-storage-section` and `--dedicated-cluster-section`.
 - ***(Requires server v25.1+)*** ***(Experimental)*** Added new options for the `ydb admin storage replace` command: `--filename`, `--dedicated-cluster-yaml`, `--dedicated-storage-yaml`, `--enable-dedicated-storage-section` and `--disable-dedicated-storage-section`.
 
-### Bug fixes {#bug-fixes11}
+### Bug fixes {#bug-fixes12}
 
 - Fixed a bug where the arm64 YDB CLI binary was downloading the amd64 binary to replace itself during the `ydb update` [command](reference/ydb-cli/commands/service.md). To update already installed binaries to the latest arm64 version, YDB CLI should be reinstalled.
 - Fixed the return code of the `ydb workload run` [command](reference/ydb-cli/commands/workload/index.md).
@@ -354,7 +385,7 @@ Released on February 5, 2025. To update to version **2.19.0**, select the [Downl
 
 Released on December 24, 2024. To update to version **2.18.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features13}
+### Features {#features14}
 
 - Added support for [views](concepts/datamodel/view.md) in local backups: `ydb tools dump` and `ydb tools restore`. Views are backed up as `CREATE VIEW` queries saved in the `create_view.sql` files, which can be executed to recreate the original views.
 - Added new options to the `ydb workload topic run` [command](reference/ydb-cli/workload-topic.md#run-write): `--tx-commit-interval` and `--tx-commit-messages`, allowing you to specify the interval between transaction commits in milliseconds or in the number of messages written, respectively.
@@ -368,7 +399,7 @@ Released on December 24, 2024. To update to version **2.18.0**, select the [Down
 
 - Replaced the `--query-settings` option with `--query-prefix` in the `ydb workload * run` command.
 
-### Bug fixes {#bug-fixes12}
+### Bug fixes {#bug-fixes13}
 
 - Fixed a bug where the `ydb workload * run` command could crash in `--dry-run` mode.
 - Fixed a bug in the `ydb import file csv` where multiple columns with escaped quotes in the same row were parsed incorrectly.
@@ -377,7 +408,7 @@ Released on December 24, 2024. To update to version **2.18.0**, select the [Down
 
 Released on December 4, 2024. To update to version **2.17.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features14}
+### Features {#features15}
 
 - ***(Requires server v25.1+)*** ***(Experimental)*** Added the `ydb debug ping` command for performance and connectivity debugging.
 
@@ -385,7 +416,7 @@ Released on December 4, 2024. To update to version **2.17.0**, select the [Downl
 
 - Improved performance of parallel [importing data from the file system](reference/ydb-cli/export-import/tools-restore.md) using the `ydb tools restore` command.
 
-### Bug fixes {#bug-fixes13}
+### Bug fixes {#bug-fixes14}
 
 - Fixed a bug in the table schema created by the `ydb workload tpch` command where the `partsupp` table contained an incorrect list of key columns.
 - Resolved an issue where the `ydb tools restore` command failed with the error "Too much data" if the maximum value of the `--upload-batchbytes` option was set to 16 MB.
@@ -394,7 +425,7 @@ Released on December 4, 2024. To update to version **2.17.0**, select the [Downl
 
 Released on November 26, 2024. To update to version **2.16.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features15}
+### Features {#features16}
 
 - Improved throughput of the `ydb import file csv` command by up to 3 times.
 - Added support for running the [stock benchmark](reference/ydb-cli/commands/workload/stock.md) with [column-oriented tables](concepts/datamodel/table.md#column-oriented-tables).
@@ -410,7 +441,7 @@ Released on November 26, 2024. To update to version **2.16.0**, select the [Down
 
 - Changed the default value of the `ydb topic write` command's `--codec` option to `RAW`.
 
-### Bug fixes {#bug-fixes14}
+### Bug fixes {#bug-fixes15}
 
 - Fixed the progress bar in the `ydb workload import` command.
 - Resolved an issue where restoring from a backup using the `--import-data` option could fail if the table's partitioning had changed.
@@ -419,7 +450,7 @@ Released on November 26, 2024. To update to version **2.16.0**, select the [Down
 
 Released on June 24, 2024. To update to version **2.10.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features16}
+### Features {#features17}
 
 - Added the `ydb sql` command that runs over QueryService and can execute any DML/DDL command.
 
@@ -443,7 +474,7 @@ Released on June 24, 2024. To update to version **2.10.0**, select the [Download
   - The `--path` option was moved to a specific workload level. For example: `ydb workload tpch --path some/tables/path init ...`.
   - The `--store=s3` option was changed to `--store=external-s3` in the `init` subcommand.
 
-### Bug fixes {#bug-fixes15}
+### Bug fixes {#bug-fixes16}
 
 - Fixed colors in the `PrettyTable` format
 
@@ -451,7 +482,7 @@ Released on June 24, 2024. To update to version **2.10.0**, select the [Download
 
 Released on April 25, 2024. To update to version **2.9.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features17}
+### Features {#features18}
 
 - Improved query logical plan tables: added colors, more information, fixed some bugs.
 - The verbose option `-v` is supported for the `ydb workload` commands to provide debug information.
@@ -460,7 +491,7 @@ Released on April 25, 2024. To update to version **2.9.0**, select the [Download
 - Added the `--use-virtual-addressing` option for S3 import/export, allowing the switch to [virtual hosting of buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html) for the S3 path layout.
 - Improved the `ydb scheme ls` command performance due to listing directories in parallel.
 
-### Bug fixes {#bug-fixes16}
+### Bug fixes {#bug-fixes17}
 
 - Resolved an issue where extra characters were truncated during line transfers in CLI tables.
 - Fixed invalid memory access in `tools restore`.
@@ -472,7 +503,7 @@ Released on April 25, 2024. To update to version **2.9.0**, select the [Download
 
 Released on January 12, 2024. To update to version **2.8.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features18}
+### Features {#features19}
 
 - Added new `ydb admin config` and `ydb admin volatile-config` commands for cluster configuration management.
 - Added support for loading PostgreSQL-compatible data types by [ydb import file csv|tsv|json](reference/ydb-cli/export-import/import-file.md) command. Only for row-oriented tables.
@@ -483,7 +514,7 @@ Released on January 12, 2024. To update to version **2.8.0**, select the [Downlo
 - ***(Experimental)*** Added the `generic` request type to the [ydb table query execute](reference/ydb-cli/table-query-execute.md) command, allowing to perform [DDL](https://en.wikipedia.org/wiki/Data_Definition_Language) and [DML](https://en.wikipedia.org/wiki/Data_Manipulation_Language) operations, return with arbitrarily-sized results and support for [MVCC](concepts/query_execution/mvcc.md). The command uses an experimental API, compatibility is not guaranteed.
 - ***(Experimental)*** In the `ydb table query explain` command, the `--collect-diagnostics` option has been added to collect query diagnostics and save it to a file. The command uses an experimental API, compatibility is not guaranteed.
 
-### Bug fixes {#bug-fixes17}
+### Bug fixes {#bug-fixes18}
 
 - Fixed an error displaying tables in `pretty` format with [Unicode](https://en.wikipedia.org/wiki/Unicode) characters.
 - Fixed an error substituting the wrong primary key in the command `ydb tools pg-convert`.
@@ -492,7 +523,7 @@ Released on January 12, 2024. To update to version **2.8.0**, select the [Downlo
 
 Released on October 23, 2023. To update to version **2.7.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features19}
+### Features {#features20}
 
 - Added the `ydb tools pg-convert` command, which prepares a dump obtained by the [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) utility for loading into the YDB postgres-compatible layer.
 - Added the `ydb workload query` load testing command, which loads the database with [script execution queries](reference/ydb-cli/yql.md) in multiple threads.
@@ -505,7 +536,7 @@ Released on October 23, 2023. To update to version **2.7.0**, select the [Downlo
 - Added the options `--only-table-in-tx` and `--only-topic-in-tx` in the command [ydb workload transfer topic-to-table run](reference/ydb-cli/workload-transfer.md#run), specifying restrictions on the types of queries in a single transaction.
 - Added new columns `Select time` and `Upsert time` in the statistics table in the command [ydb workload transfer topic-to-table run](reference/ydb-cli/workload-transfer.md#run).
 
-### Bug fixes {#bug-fixes18}
+### Bug fixes {#bug-fixes19}
 
 - Fixed an error when loading an empty JSON list by commands: [ydb table query execute](reference/ydb-cli/table-query-execute.md), [ydb scripting yql](reference/ydb-cli/scripting-yql.md) and [ydb yql](reference/ydb-cli/yql.md).
 
@@ -513,7 +544,7 @@ Released on October 23, 2023. To update to version **2.7.0**, select the [Downlo
 
 Released on September 7, 2023. To update to version **2.6.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features20}
+### Features {#features21}
 
 - Added `--path` option to [ydb workload tpch run](reference/ydb-cli/workload-tpch.md#run), which contains the path to the directory with tables created by the [ydb workload tpch init](reference/ydb-cli/workload-tpch.md#init) command.
 - Added [ydb workload transfer topic-to-table run](reference/ydb-cli/workload-transfer.md) command, which loads the database with read requests from topics and write requests to the table.
@@ -527,7 +558,7 @@ Released on September 7, 2023. To update to version **2.6.0**, select the [Downl
 - The default values for the `--seconds` and `--warmup` options in the [ydb workload topic run write|read|full](reference/ydb-cli/workload-topic.md#run-write) commands have been increased to 60 seconds and 5 seconds, respectively.
 - Changed the default value for the `--supported-codecs` option to `RAW` in the [ydb topic create](reference/ydb-cli/topic-create.md) and [ydb topic consumer add](reference/ydb-cli/topic-consumer-add.md) commands.
 
-### Bug fixes {#bug-fixes19}
+### Bug fixes {#bug-fixes20}
 
 - Fixed string loss when loading with the [ydb import file json](reference/ydb-cli/export-import/import-file.md) command.
 - Fixed ignored statistics during the warm-up of commands [ydb workload topic run write|read|full](reference/ydb-cli/workload-topic.md#run-write).
@@ -541,7 +572,7 @@ Released on September 7, 2023. To update to version **2.6.0**, select the [Downl
 
 Released on June 20, 2023. To update to version **2.5.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features21}
+### Features {#features22}
 
 - For the `ydb import file` command, a parameter [--timeout](reference/ydb-cli/export-import/import-file.md#optional) has been added that specifies the time within which the operation should be performed on the server.
 - Added a progress bar in commands [ydb scheme rmdir --recursive](reference/ydb-cli/commands/dir.md#rmdir) and [ydb import file](reference/ydb-cli/export-import/import-file.md).
@@ -559,7 +590,7 @@ Released on June 20, 2023. To update to version **2.5.0**, select the [Downloads
 
 Released on May 24, 2023. To update to version **2.4.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features22}
+### Features {#features23}
 
 - Added the ability to upload multiple files in parallel with the command [ydb import file](reference/ydb-cli/export-import/import-file.md#multiple-files).
 - Added support for deleting column tables for the command [ydb scheme rmdir --recursive](reference/ydb-cli/commands/dir.md#rmdir).
@@ -569,7 +600,7 @@ Released on May 24, 2023. To update to version **2.4.0**, select the [Downloads]
 
 Release date: May 1, 2023. To update to version **2.3.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features23}
+### Features {#features24}
 
 - Added the interactive mode of query execution. To switch to the interactive mode, run [ydb yql](reference/ydb-cli/yql.md) without arguments. This mode is experimental: backward compatibility is not guaranteed yet.
 - Added the [ydb index rename](reference/ydb-cli/commands/secondary_index.md#rename) command for [atomic replacement](dev/secondary-indexes.md#atomic-index-replacement) or renaming of a secondary index.
@@ -580,7 +611,7 @@ Release date: May 1, 2023. To update to version **2.3.0**, select the [Downloads
 - Added the [--columns](reference/ydb-cli/export-import/import-file.md#optional) option for the `ydb import file csv|tsv` command. Use it as an alternative to the file header when specifying a column list.
 - Added the [--newline-delimited](reference/ydb-cli/export-import/import-file.md#optional) option for the `ydb import file csv|tsv` command. Use it to make sure that your data is newline-free. This option streamlines import by reading data from several file sections in parallel.
 
-### Bug fixes {#bug-fixes20}
+### Bug fixes {#bug-fixes21}
 
 - Fixed the bug that resulted in excessive memory and CPU utilization when executing the `ydb import file` command.
 
@@ -588,7 +619,7 @@ Release date: May 1, 2023. To update to version **2.3.0**, select the [Downloads
 
 Release date: March 3, 2023. To update to version **2.2.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features24}
+### Features {#features25}
 
 - Fixed the error that didn't allow specifying supported compression algorithms when adding a topic consumer.
 - Added support for streaming YQL scripts and queries based on options [transferred via `stdin`](reference/ydb-cli/parameterized-queries-cli.md).
@@ -602,7 +633,7 @@ Release date: March 3, 2023. To update to version **2.2.0**, select the [Downloa
 
 Release date: December 30, 2022. To update to version **2.1.1**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Improvements {#improvements5}
+### Improvements {#improvements6}
 
 - Added support for the `--stats` option of the [ydb scheme describe](reference/ydb-cli/commands/scheme-describe.md) command for column-oriented tables.
 - Added support for Parquet files to enable their import with the [ydb import](reference/ydb-cli/export-import/import-file.md) command.
@@ -612,7 +643,7 @@ Release date: December 30, 2022. To update to version **2.1.1**, select the [Dow
 
 Release date: November 18, 2022. To update to version **2.1.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features25}
+### Features {#features26}
 
 - You can now [create a profile non-interactively](reference/ydb-cli/profile/create.md#cmdline).
 - Added the [ydb config profile update](reference/ydb-cli/profile/create.md#update) and [ydb config profile replace](reference/ydb-cli/profile/create.md#replace) commands to update and replace profiles, respectively.
@@ -622,7 +653,7 @@ Release date: November 18, 2022. To update to version **2.1.0**, select the [Dow
 - Added support for AWS profiles in the [ydb export s3](reference/ydb-cli/export-import/auth-s3.md#auth) command.
 - You can now create profiles using `stdin`. For example, you can pass the [YC CLI](https://yandex.cloud/docs/cli/) `yc ydb database get information` command output to the `ydb config profile create` command input.
 
-### Bug fixes {#bug-fixes21}
+### Bug fixes {#bug-fixes22}
 
 - Fixed the error when request results were output in JSON-array format incorrectly if they included multiple server responses.
 - Fixed the error that disabled profile updates so that an incorrect profile was used.
@@ -631,7 +662,7 @@ Release date: November 18, 2022. To update to version **2.1.0**, select the [Dow
 
 Release date: September 20, 2022. To update to version **2.0.0**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features26}
+### Features {#features27}
 
 - Added the ability to work with topics:
 
@@ -661,7 +692,7 @@ Release date: September 20, 2022. To update to version **2.0.0**, select the [Do
 
 - Added the ability to import data in JSON format from a file or stdin (see the `ydb import file json` command).
 
-### Improvements {#improvements6}
+### Improvements {#improvements7}
 
 - Improved command processing. Improved the accuracy of user input parsing and validation.
 
@@ -669,7 +700,7 @@ Release date: September 20, 2022. To update to version **2.0.0**, select the [Do
 
 Release date: June 25, 2022. To update to version **1.9.1**, select the [Downloads](downloads/ydb-cli.md) section.
 
-### Features {#features27}
+### Features {#features28}
 
 - Added the ability to compress data when exporting it to S3-compatible storage (see the `--compression` option of the [ydb export s3](reference/ydb-cli/export-import/export-s3.md) command).
 - Added the ability to manage new YDB CLI version availability auto checks (see the `--disable-checks` and `--enable-checks` options of the [ydb version](reference/ydb-cli/version.md) command).

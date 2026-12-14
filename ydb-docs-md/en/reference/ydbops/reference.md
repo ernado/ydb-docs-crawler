@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/ydbops/reference.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydbops/reference.md"
 description: "ydbops options Database Connection Options. DB connection options are described in Connecting to and authenticating with a database. Service Options."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # YDBOps Reference Sheet

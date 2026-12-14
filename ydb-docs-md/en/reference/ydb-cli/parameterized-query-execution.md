@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/ydb-cli/parameterized-query-execution.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/parameterized-query-execution.md"
 description: "Overview. YDB CLI can execute parameterized queries. To use parameters, you need to declare them using the YQL DECLARE command in your query text."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Running parameterized queries

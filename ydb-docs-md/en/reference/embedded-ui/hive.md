@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/embedded-ui/hive.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/embedded-ui/hive.md"
 description: "The Hive web-viewer provides an interface for working with Hive. Hive can be shared by a cluster or be tenant."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Hive web-viewer

@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/builtins/codegen.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/codegen.md"
 description: "When running calculations, you can generate the code including S-expressions nodes. This uses a mechanism for packing the code in the resource. After building t"
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Functions for code generation
@@ -85,7 +85,7 @@ SELECT FormatCode(ListCode(
     AtomCode("bar")));
 -- (
 -- (return '('"foo" '"bar"))
--- );
+-- )
 
 SELECT FormatCode(ListCode(AsList(
     AtomCode("foo"),

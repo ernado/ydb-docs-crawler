@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/analyst/limitations.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/analyst/limitations.md"
 description: "This section collects important features of YDB that must be considered when designing applications and writing queries. For each feature, the current behavior"
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Limitations

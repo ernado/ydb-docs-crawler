@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/downloads/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/downloads/index.md"
 description: "В этом разделе представлены инструкции по загрузке различных сборок YDB и связанных инструментов: Сервер YDB ( ydbd ): YDB Open-Source Database."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Загрузки YDB

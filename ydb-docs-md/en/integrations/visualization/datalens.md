@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/integrations/visualization/datalens.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/integrations/visualization/datalens.md"
 description: "DataLens is an open-source business intelligence (BI) and data visualization tool that enables users to analyze and display data from various sources, including"
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # DataLens

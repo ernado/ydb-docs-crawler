@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/devops/observability/alerting.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/devops/observability/alerting.md"
 description: "Alerting is a mechanism for automatic notifications that informs administrators or DevOps engineers about events that require their attention or intervention."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Alerting

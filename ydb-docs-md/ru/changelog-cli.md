@@ -6,17 +6,48 @@ version: "v26.1"
 lang: "ru"
 source_path: "ru/core/changelog-cli.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/changelog-cli.md"
-description: "Версия 2.31.0. Дата выхода 20 апреля 2026. Для обновления до версии 2.31.0 перейдите в раздел Загрузки. Функциональность."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+description: "Версия 2.36.0. Дата выхода 26 ноября 2026. Для обновления до версии 2.36.0 перейдите в раздел Загрузки. Функциональность."
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Список изменений YDB CLI
+
+## Версия 2.36.0 {#2-36-0}
+
+Дата выхода 26 ноября 2026. Для обновления до версии **2.36.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
+
+### Функциональность {#funkcionalnost}
+
+- Расширена функциональность [команд `ydb admin cluster bridge`](reference/ydb-cli/commands/bridge/index.md).
+
+  - Новая команда [`rollback`](reference/ydb-cli/commands/bridge/rollback.md) запускает откат преобразования обычного кластера в кластер в режиме bridge. Ход отката показывает `list piles`.
+  - В команду [`list`](reference/ydb-cli/commands/bridge/list.md#views) добавлены представления `piles`, `databases` и `groups` для отслеживания синхронизации.
+  - Новая команда [`set-database-mode`](reference/ydb-cli/commands/bridge/set-database-mode.md) переключает хранилище базы данных между режимом bridge и обычным режимом. В случае serverless-базы изменение применяется ко всей коммунальной базе.
+  - Новая команда [`provision-pile`](reference/ydb-cli/commands/bridge/provision-pile.md) подготавливает хранилище для нового pile в работающем кластере.
+  - Новая команда [`destroy-pile`](reference/ydb-cli/commands/bridge/destroy-pile.md) удаляет хранилище и данные отключённого pile.
+
+- ***(Требуется сервер v26.3.1.25+)*** [Команды `ydb export s3`](reference/ydb-cli/export-import/export-s3.md) и [`ydb export nfs`](reference/ydb-cli/export-import/export-nfs.md) теперь пропускают объекты с атрибутом `__omit_backup = "true"`. [Команда `ydb tools dump`](reference/ydb-cli/export-import/tools-dump.md) учитывает этот атрибут для таблиц и потоков изменений.
+
+- ***(Требуется сервер v26.3+)*** ***(Экспериментально)*** В [команду `ydb export s3`](reference/ydb-cli/export-import/export-s3.md) добавлен экспорт данных таблиц в формате Apache Parquet с опцией `--file-format parquet`. На исходном сервере должен быть включён [флаг `enable_export_in_parquet`](reference/configuration/feature_flags.md#configuration), который по умолчанию выключен. Восстановление копии в формате Parquet [командой `import s3`](reference/ydb-cli/export-import/import-s3.md) требует сервера назначения v26.4+ с включённым флагом `enable_import_in_parquet`. Формат несовместим с шифрованием резервных копий средствами YDB.
+
+### Улучшения {#uluchsheniya}
+
+- [Команда `ydb scheme rmdir --recursive`](reference/ydb-cli/commands/dir.md#rmdir) теперь по умолчанию удаляет объекты параллельно. Опция `--in-flight` ограничивает число одновременных удалений.
+- [Команда `ydb tools dump`](reference/ydb-cli/export-import/tools-dump.md) теперь быстрее выгружает колоночные таблицы. На совместимых серверах выгрузка также потребляет меньше памяти.
+- [Команда `ydb operation get`](reference/ydb-cli/operation-get.md) теперь показывает доступные сведения о завершившихся с ошибкой операциях и по-прежнему возвращает ненулевой код завершения.
+- Команды администрирования кластера, допускающие [подключение без базы данных](reference/ydb-cli/connect.md#connection), теперь отклоняют пути к базам данных внутри домена. Укажите в `--database` корневой домен, например `/Root`, или подключитесь без базы данных.
+
+### Исправления ошибок {#ispravleniya-oshibok}
+
+- При сохранении данных в файлы с опцией `--file-output-path` команды [импорта для нагрузочных тестов](reference/ydb-cli/commands/workload/index.md) теперь пропускают завершающие операции в базе данных.
+- Исправлено падение при поиске по документации в [интерактивном AI-режиме](reference/ydb-cli/interactive-cli-ai.md#usage).
+- ***(Требуется сервер v26.3.1.25+)*** Исходный сервер исключает потоки изменений асинхронной репликации при [экспорте в S3](reference/ydb-cli/export-import/export-s3.md), а сервер назначения исключает их при [восстановлении из S3](reference/ydb-cli/export-import/import-s3.md).
 
 ## Версия 2.31.0 {#2-31-0}
 
 Дата выхода 20 апреля 2026. Для обновления до версии **2.31.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost}
+### Функциональность {#funkcionalnost1}
 
 - Добавлена опция `--stats` в [команды](reference/ydb-cli/commands/workload/index.md) `ydb workload * run`, позволяющая включить сбор расширенной статистики выполнения (например, `--stats profile`).
 
@@ -24,7 +55,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 7 апреля 2026. Для обновления до версии **2.30.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost1}
+### Функциональность {#funkcionalnost2}
 
 - Добавлена команда `ydb config completion` для генерации скриптов автодополнения команд для bash и zsh.
 - Добавлены команды `ydb export nfs` и `ydb import nfs`, позволяющие создавать и восстанавливать резервные копии непосредственно в/из общей NFS-директории, примонтированной на каждом хосте кластера.
@@ -32,7 +63,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 - Добавлена опция `--tx-mode` в [команды](reference/ydb-cli/commands/workload/index.md) `ydb workload * run`, позволяющая задать режим транзакции (например, `no-tx`, `serializable-rw`, `snapshot-rw`).
 - Добавлена поддержка новой операции [компакшна](concepts/glossary.md#compaction) в [подкомандах](reference/ydb-cli/operation-list.md) `ydb operation`.
 
-### Улучшения {#uluchsheniya}
+### Улучшения {#uluchsheniya1}
 
 - При явном указании [профиля](reference/ydb-cli/profile/index.md) с помощью опции `-p`/`--profile` активный профиль больше не используется: все параметры берутся только из указанного профиля, переменных окружения и командной строки. Это устраняет путаницу, когда выбранный профиль неожиданно дополнялся настройками из активного профиля.
 
@@ -40,7 +71,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 11 февраля 2026. Для обновления до версии **2.29.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost2}
+### Функциональность {#funkcionalnost3}
 
 - Улучшения [интерактивного режима](reference/ydb-cli/interactive-cli.md) `ydb`:
 
@@ -64,12 +95,12 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 - В описании семейств столбцов [команды](reference/ydb-cli/commands/scheme-describe.md) `ydb scheme describe` устаревшее поле "Keep in memory" заменено на "Cache mode".
 
-### Улучшения {#uluchsheniya1}
+### Улучшения {#uluchsheniya2}
 
 - Улучшены [команды](reference/ydb-cli/profile/index.md) `ydb init` и `ydb config profile` с добавлением интерактивных меню.
 - Улучшены прогресс-бары: единообразные единицы MiB/GiB, стабильное отображение скорости, двойной прогресс-бар для [команды](reference/ydb-cli/export-import/import-file.md) `ydb import file`, показывающий как отправленные, так и подтверждённые байты.
 
-### Исправления ошибок {#ispravleniya-oshibok}
+### Исправления ошибок {#ispravleniya-oshibok1}
 
 - Исправлена ошибка Out Of Memory в [команде](reference/ydb-cli/commands/workload/index.md) `ydb workload query run` при выполнении запросов с большими наборами результатов.
 - Исправлен разбор параметров аутентификации по логину и паролю: пароль из [профиля](reference/ydb-cli/profile/index.md) больше не используется, если имя пользователя получено из другого источника.
@@ -78,7 +109,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 19 декабря 2025. Для обновления до версии **2.28.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost3}
+### Функциональность {#funkcionalnost4}
 
 - Добавлены режимы транзакций `snapshot-ro` и `snapshot-rw` в опцию `--tx-mode` [команды](reference/ydb-cli/table-query-execute.md) `ydb table query execute`.
 
@@ -98,7 +129,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
   - Добавлена опция `--no-sanitize`, отключающая санитизацию и сохраняющая чувствительные данные в выводе.
   - Добавлена опция `--output` для указания пути к выходному файлу `.tar.bz2`.
 
-### Исправления ошибок {#ispravleniya-oshibok1}
+### Исправления ошибок {#ispravleniya-oshibok2}
 
 - Исправлена ошибка, при которой [команда](reference/ydb-cli/export-import/tools-restore.md) `ydb tools restore` могла аварийно завершаться с ошибкой `mutex lock failure (Invalid argument)` из-за внутреннего состояния гонки.
 - Исправлено восстановление представлений (views), содержащих именованные выражения, и представлений, обращающихся к вторичным индексам, в [команде](reference/ydb-cli/export-import/tools-restore.md) `ydb tools restore`.
@@ -107,7 +138,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 30 октября 2025. Для обновления до версии **2.27.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost4}
+### Функциональность {#funkcionalnost5}
 
 - Добавлена опция `--exclude` в [команду](reference/ydb-cli/export-import/import-s3.md) `ydb import s3`, позволяющая исключать схемные объекты из импорта по шаблону имени.
 - Добавлена поддержка объектов типа [трансфер](concepts/transfer.md) при выполнении [команды](reference/ydb-cli/export-import/tools-dump.md) `ydb tools dump` и [команды](reference/ydb-cli/export-import/tools-restore.md) `ydb tools restore`.
@@ -116,7 +147,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 - В [командах](reference/ydb-cli/commands/workload/index.md) `ydb workload vector` добавлены подкоманды `build-index` и `drop-index`.
 - ***(Требуется сервер v26.1+)*** Добавлена команда `ydb admin cluster state fetch` для сбора информации о состоянии узлов кластера и метриках.
 
-### Исправления ошибок {#ispravleniya-oshibok2}
+### Исправления ошибок {#ispravleniya-oshibok3}
 
 - Исправлена ошибка, из-за которой команда `ydb debug ping` аварийно завершалась.
 
@@ -124,7 +155,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 25 сентября 2025. Для обновления до версии **2.26.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost5}
+### Функциональность {#funkcionalnost6}
 
 - Добавлены опции `--no-merge` и `--no-cache` в [команду](reference/ydb-cli/commands/monitoring-healthcheck.md) `ydb monitoring healthcheck`.
 - Добавлена статистика времени компиляции запроса в [команды](reference/ydb-cli/commands/workload/index.md) `ydb workload * run`.
@@ -135,7 +166,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 1 сентября 2025. Для обновления до версии **2.25.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost6}
+### Функциональность {#funkcionalnost7}
 
 - Добавлена финальная статистика выполнения в [команды](reference/ydb-cli/commands/workload/index.md) `ydb workload * run`.
 - Добавлена опция `--start-offset` в [команду](reference/ydb-cli/topic-read.md) `ydb topic read`, которая задаёт начальную позицию для чтения из выбранной партиции.
@@ -143,7 +174,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 - ***(Требуется сервер v25.3+)*** Добавлена поддержка функций шифрования в [командах](reference/ydb-cli/export-import/export-s3.md) `ydb export s3` и `ydb import s3`.
 - ***(Требуется сервер v25.3+)*** ***(Экспериментально)*** Добавлены [команды](reference/ydb-cli/commands/bridge/index.md) `ydb admin cluster bridge` для управления кластером в [режиме bridge](concepts/bridge.md): `list`, `switchover`, `failover`, `takedown`, `rejoin`.
 
-### Улучшения {#uluchsheniya2}
+### Улучшения {#uluchsheniya3}
 
 - Опции аутентификации по имени пользователя и паролю теперь обрабатываются независимо, что позволяет получать их из разных источников приоритета. Например, имя пользователя можно указать с помощью опции `--user`, а пароль получить из переменной окружения `YDB_PASSWORD`.
 - Изменён уровень логирования по умолчанию с `EMERGENCY` на `WARN` для команд, поддерживающих несколько уровней логирования.
@@ -152,7 +183,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 - Удалена опция `--float-mode` из [команд](reference/ydb-cli/commands/workload/index.md) `ydb workload tpch run` и `ydb workload tpcds run`. Режим работы с вещественными числами теперь определяется автоматически из схемы таблицы, созданной во время фазы `init`.
 
-### Исправления ошибок {#ispravleniya-oshibok3}
+### Исправления ошибок {#ispravleniya-oshibok4}
 
 - Исправлена ошибка, при которой [команда](reference/ydb-cli/export-import/import-file.md) `ydb import file csv` с опцией `--newline-delimited` могла зависать при некорректных входных данных.
 - Исправлена ошибка с отображением прогресс-бара в [команде](reference/ydb-cli/workload-click-bench.md) `ydb workload clickbench import files` — неправильное процентное значение и избыточные переносы строк, приводящие к дублированию строк прогресса.
@@ -163,7 +194,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 28 июля 2025. Для обновления до версии **2.24.1** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Исправления ошибок {#ispravleniya-oshibok4}
+### Исправления ошибок {#ispravleniya-oshibok5}
 
 - Исправлена ошибка, при которой [команда](reference/ydb-cli/export-import/tools-dump.md#schema-objects) `ydb tools dump` без уведомления пропускала объекты схемы неподдерживаемых типов и создавала для них пустые директории в целевой папке на файловой системе.
 
@@ -171,16 +202,16 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 23 июля 2025. Для обновления до версии **2.24.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost7}
+### Функциональность {#funkcionalnost8}
 
 - Добавлена возможность для [команд](reference/ydb-cli/commands/workload/index.md) `ydb workload tpch` и `ydb workload tpcds` использовать опцию `--scale` c дробным значением, что позволяет задавать долю от полного объёма данных и нагрузки бенчмарка.
 - Добавлена команда `ydb workload tpcc check` для проверки целостности данных TPC-C.
 
-### Улучшения {#uluchsheniya3}
+### Улучшения {#uluchsheniya4}
 
 - Тип хранения по умолчанию [в командах](reference/ydb-cli/commands/workload/index.md) `ydb workload * init` изменён на `column` (было `row`), а режим работы с датой и временем по умолчанию — на `datetime32` (было `datetime64`).
 
-### Исправления ошибок {#ispravleniya-oshibok5}
+### Исправления ошибок {#ispravleniya-oshibok6}
 
 - Исправлена проблема, из-за которой [команда](reference/ydb-cli/export-import/import-file.md) `ydb import file csv` могла зависать.
 
@@ -188,13 +219,13 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 16 июля 2025. Для обновления до версии **2.23.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost8}
+### Функциональность {#funkcionalnost9}
 
 - Добавлена команда `ydb workload tpcc` для проведения нагрузочного тестирования TPC-C.
 - Добавлена команда `ydb workload vector select` для тестирования производительности и полноты векторного индекса.
 - Добавлена команда `ydb tools infer csv` для генерации SQL-запроса `CREATE TABLE` на основе CSV-файла с данными.
 
-### Улучшения {#uluchsheniya4}
+### Улучшения {#uluchsheniya5}
 
 - Расширена обработка специальных значений (`null`, `/dev/null`, `stdout`, `cout`, `console`, `stderr`, `cerr`) для опции `--output` в [командах](reference/ydb-cli/commands/workload/index.md) `ydb workload * run`.
 
@@ -207,7 +238,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
   - Добавлено автодополнение имён столбцов таблицы.
   - Добавлено кеширование схемы таблиц.
 
-### Исправления ошибок {#ispravleniya-oshibok6}
+### Исправления ошибок {#ispravleniya-oshibok7}
 
 - Исправлена ошибка, из-за которой [команда](reference/ydb-cli/export-import/tools-restore.md) `ydb tools restore` не работала на Windows.
 
@@ -215,7 +246,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 17 июня 2025. Для обновления до версии **2.22.1** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Исправления ошибок {#ispravleniya-oshibok7}
+### Исправления ошибок {#ispravleniya-oshibok8}
 
 - Исправлена ошибка, из-за которой сертификат не читался из файла, если путь к файлу указан в [профиле](reference/ydb-cli/profile/index.md) в поле `ca-file`.
 - Исправлена ошибка, из-за которой [команды](reference/ydb-cli/workload-click-bench.md) `ydb workload query import` и `ydb workload clickbench import files` в состоянии отображали количество строк вместо количества байт.
@@ -224,7 +255,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 4 июня 2025. Для обновления до версии **2.22.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost9}
+### Функциональность {#funkcionalnost10}
 
 - Добавлено автодополнение имён схемных объектов в интерактивном режиме.
 - Расширены возможности [команды](reference/ydb-cli/workload-query.md) `ydb workload query`: добавлены команды `ydb workload query init`, `ydb workload query import` и `ydb workload query clean` и изменена команда `ydb workload query run`. Пользуясь ими можно инициализировать таблицы, заполнить их данными, провести нагрузочное тестирование и очистить данные за собой.
@@ -235,7 +266,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 - Из команд [`ydb workload * run`](reference/ydb-cli/commands/workload/index.md) удалена опция `--executor`. Теперь всегда используется исполнитель `generic`.
 
-### Исправления ошибок {#ispravleniya-oshibok8}
+### Исправления ошибок {#ispravleniya-oshibok9}
 
 - Исправлена ошибка, из-за которой команды [`ydb workload * clean`](reference/ydb-cli/commands/workload/index.md) удаляли все содержимое целевой директории, а не только таблицы, созданные командой init.
 
@@ -243,7 +274,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 22 мая 2024. Для обновления до версии **2.21.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost10}
+### Функциональность {#funkcionalnost11}
 
 - Добавлен [глобальный параметр](reference/ydb-cli/commands/global-options.md) `--no-discovery`, позволяющий пропустить процесс discovery и подключиться напрямую к указанному пользователем эндпоинту.
 
@@ -271,7 +302,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
   - Добавлена опция `--percentile` для указания пользовательских процентилей задержки.
   - Вывод команды расширен дополнительными измерениями GRPC ping.
 
-### Исправления ошибок {#ispravleniya-oshibok9}
+### Исправления ошибок {#ispravleniya-oshibok10}
 
 - [Команда](reference/ydb-cli/operation-get.md) `ydb operation get` теперь корректно отображает операции, которые ещё находятся в процессе выполнения.
 
@@ -291,7 +322,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 5 марта 2024. Для обновления до версии **2.20.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost11}
+### Функциональность {#funkcionalnost12}
 
 - Добавлена поддержка [топиков](concepts/datamodel/topic.md) при выполнении [команд](reference/ydb-cli/export-import/tools-dump.md) `ydb tools dump` и `ydb tools restore`.
 
@@ -319,7 +350,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 - ***(Требуется сервер v25.1+)*** ***(Экспериментально)*** Для команды `ydb admin cluster config fetch` добавлены новые опции `--dedicated-storage-section` и `--dedicated-cluster-section`, позволяющие получать части конфигурации для кластера и хранилища отдельно.
 
-### Исправления ошибок {#ispravleniya-oshibok10}
+### Исправления ошибок {#ispravleniya-oshibok11}
 
 - Исправлена ошибка, из-за которой дважды отправлялся запрос аутентификации в команде `ydb auth get-token` при получении списка эндпойнтов (Discovery запрос) и при фактическом выполнении запроса на получение токена.
 - Исправлена ошибка в команде `ydb import file csv`, при которой прогресс импорта сохранялся даже если отправка пакета данных завершилась ошибкой.
@@ -330,7 +361,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 5 февраля 2025. Для обновления до версии **2.19.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost12}
+### Функциональность {#funkcionalnost13}
 
 - Добавлена поддержка [потоков изменений (changefeeds)](concepts/glossary.md#changefeed) при выполнении [команд](reference/ydb-cli/export-import/tools-dump.md) `ydb tools dump` и `ydb tools restore`.
 - Добавлена рекомендация с текстом `CREATE TABLE` при схемной ошибке во время выполнения [команды](reference/ydb-cli/export-import/import-file.md) `ydb import file csv`.
@@ -343,7 +374,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 - ***(Требуется сервер v25.1+)*** ***(Экспериментально)*** Для команды `ydb admin storage fetch` добавлены новые опции: `--dedicated-storage-section` и `--dedicated-cluster-section`.
 - ***(Требуется сервер v25.1+)*** ***(Экспериментально)*** Для команды `ydb admin storage replace` добавлены новые опции: `--filename`, `--dedicated-cluster-yaml`, `--dedicated-storage-yaml`, `--enable-dedicated-storage-section` и `--disable-dedicated-storage-section`.
 
-### Исправления ошибок {#ispravleniya-oshibok11}
+### Исправления ошибок {#ispravleniya-oshibok12}
 
 - Исправлена ошибка, из-за которой [команда](reference/ydb-cli/commands/service.md) `ydb update` в arm64-версии исполняемого файла YDB CLI скачивала и заменяла себя исполняемым файлом amd64-версии. Чтобы обновить ранее установленный YDB CLI до последней arm64-версии (а не amd64), его нужно переустановить.
 - [Команда](reference/ydb-cli/commands/workload/index.md) `ydb workload run` теперь возвращает корректный код возврата.
@@ -354,7 +385,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 24 декабря 2024. Для обновления до версии **2.18.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost13}
+### Функциональность {#funkcionalnost14}
 
 - Добавлена поддержка [представлений (VIEW)](concepts/datamodel/view.md) при выполнении операций резервного копирования `ydb tools dump` и восстановления `ydb tools restore`. Представления сохраняются в файл "create_view.sql" в виде запросов `CREATE VIEW`, которые будут выполнены для восстановления.
 - В [команду](reference/ydb-cli/workload-topic.md#run-write) `ydb workload topic run` добавлены опции `--tx-commit-interval` и `--tx-commit-messages`, которые задают интервал между коммитами транзакций в миллисекундах и в количестве записанных сообщений соответственно.
@@ -368,7 +399,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 - В команде `ydb workload * run` параметр `--query-settings` заменен на `--query-prefix`.
 
-### Исправления ошибок {#ispravleniya-oshibok12}
+### Исправления ошибок {#ispravleniya-oshibok13}
 
 - Исправлена ошибка, из-за которой команда `ydb workload * run` в режиме `--dry-run` могла приводить к сбою.
 - Исправлена ошибка в `ydb import file csv`, из-за которой несколько столбцов с экранированными кавычками в одной строке обрабатывались неправильно.
@@ -377,7 +408,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 4 декабря 2024. Для обновления до версии **2.17.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost14}
+### Функциональность {#funkcionalnost15}
 
 - ***(Требуется сервер v25.1+)*** ***(Экспериментально)*** Добавлена команда `ydb debug ping` для проверки производительности и связанности.
 
@@ -385,7 +416,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 - Улучшена производительность [параллельного восстановления из файловой системы](reference/ydb-cli/export-import/tools-restore.md) с помощью команды `ydb tools restore`.
 
-### Исправления ошибок {#ispravleniya-oshibok13}
+### Исправления ошибок {#ispravleniya-oshibok14}
 
 - Исправлена ошибка в схеме таблиц, созданных командой `ydb workload tpch`, из-за которой таблица `partsupp` содержала неверный список ключевых столбцов.
 - Исправлена ошибка, из-за которой команда `ydb tools restore` завершалась с ошибкой `Too much data`, если было установлено максимальное значение параметра `--upload-batchbytes` (16MB).
@@ -394,7 +425,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 26 ноября 2024. Для обновления до версии **2.16.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost15}
+### Функциональность {#funkcionalnost16}
 
 - Увеличена пропускная способность команды `ydb import file csv` примерно в 3 раза.
 - Добавлена поддержка [stock-нагрузки](reference/ydb-cli/commands/workload/stock.md) для [колоночных таблиц](concepts/datamodel/table.md#column-oriented-tables).
@@ -410,7 +441,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 - В команде `ydb topic write` для опции `--codec` значение по умолчанию изменено на `RAW`.
 
-### Исправления ошибок {#ispravleniya-oshibok14}
+### Исправления ошибок {#ispravleniya-oshibok15}
 
 - Исправлен progress bar для команды `ydb workload import`.
 - Устранена ошибка восстановления из резервной копии с использованием опции `--import-data`, возникавшая при изменении партиционирования таблицы.
@@ -419,7 +450,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 24 июня 2024. Для обновления до версии **2.10.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost16}
+### Функциональность {#funkcionalnost17}
 
 - Добавлена команда `ydb sql`, работающая поверх QueryService, позволяющая выполнять любые DML/DDL команды.
 
@@ -443,7 +474,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
   - Опция `--path` перемещена на уровень конкретного типа нагрузки. Например: `ydb workload tpch --path some/tables/path init ...`.
   - Значение опции `--store=s3` переименовано в `--store=external-s3` в подкоманде `init`.
 
-### Исправления ошибок {#ispravleniya-oshibok15}
+### Исправления ошибок {#ispravleniya-oshibok16}
 
 - Исправлена работа с цветовыми схемами в формате `PrettyTable`
 
@@ -451,7 +482,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 25 апреля 2024. Для обновления до версии **2.9.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost17}
+### Функциональность {#funkcionalnost18}
 
 - Улучшены таблицы с логическими планами запросов: стали информативнее, добавлены цвета, исправлены некоторые ошибки.
 - Для команды `ydb workload` поддержана опция `-v`, включающая вывод отладочной информации.
@@ -460,7 +491,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 - Добавлена опция `--use-virtual-addressing` для импорта/экспорта s3, позволяющая переключить режим [virtual hosting of buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html) для схемы путей s3.
 - Улучшена производительность команды `ydb scheme ls` параллельным запуском листингов директорий.
 
-### Исправления ошибок {#ispravleniya-oshibok16}
+### Исправления ошибок {#ispravleniya-oshibok17}
 
 - Исправлено обрезание лишних символов при переносе строк в таблицах CLI
 - Исправлена ошибка обращения к памяти в команде `tools restore`.
@@ -472,7 +503,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 12 января 2024. Для обновления до версии **2.8.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost18}
+### Функциональность {#funkcionalnost19}
 
 - Добавлены команды управления конфигурациями кластера [ydb admin config](reference/ydb-cli/configs.md) и [ydb admin volatile-config](reference/ydb-cli/configs.md).
 - Добавлена поддержка загрузки PostgreSQL-совместимых типов командой [ydb import file csv|tsv|json](reference/ydb-cli/export-import/import-file.md). Только для строковых таблиц.
@@ -483,7 +514,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 - ***(Experimental)*** Добавлен тип запросов `generic` в команде [ydb table query execute](reference/ydb-cli/table-query-execute.md), позволяющий выполнять [DDL](https://ru.wikipedia.org/wiki/Data_Definition_Language) и [DML](https://ru.wikipedia.org/wiki/Data_Manipulation_Language) операции, с результатами произвольного размера и c поддержкой [MVCC](concepts/query_execution/mvcc.md). Команда использует экспериментальное API, совместимость не гарантируется.
 - ***(Experimental)*** В команде `ydb table query explain` добавлена опция `--collect-diagnostics` для сбора диагностики запроса и сохранения её в файл. Команда использует экспериментальное API, совместимость не гарантируется.
 
-### Исправления ошибок {#ispravleniya-oshibok17}
+### Исправления ошибок {#ispravleniya-oshibok18}
 
 - Исправлена ошибка вывода таблиц в `pretty` формате с [Unicode](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) символами.
 - Исправлена ошибка подстановки неправильного первичного ключа в команде `ydb tools pg-convert`.
@@ -492,7 +523,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 23 октября 2023. Для обновления до версии **2.7.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost19}
+### Функциональность {#funkcionalnost20}
 
 - Добавлена команда `ydb tools pg-convert`, выполняющая подготовку дампа, полученного утилитой [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html), к загрузке в postgres-совместимую прослойку YDB.
 - Добавлена команда нагрузочного тестирования `ydb workload query`, которая нагружает базу [запросами выполнения скрипта](reference/ydb-cli/yql.md) в несколько потоков.
@@ -505,7 +536,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 - Добавлены опции `--only-table-in-tx` и `--only-topic-in-tx` в команде [ydb workload transfer topic-to-table run](reference/ydb-cli/workload-transfer.md#run), задающие ограничения на виды запросов в одной транзакции.
 - Добавлены новые колонки `Select time` и `Upsert time` в таблице статистики в команде [ydb workload transfer topic-to-table run](reference/ydb-cli/workload-transfer.md#run).
 
-### Исправления ошибок {#ispravleniya-oshibok18}
+### Исправления ошибок {#ispravleniya-oshibok19}
 
 - Исправлена ошибка при загрузке пустого JSON списка командами [ydb table query execute](reference/ydb-cli/table-query-execute.md), [ydb scripting yql](reference/ydb-cli/scripting-yql.md) и [ydb yql](reference/ydb-cli/yql.md).
 
@@ -513,7 +544,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 7 сентября 2023. Для обновления до версии **2.6.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost20}
+### Функциональность {#funkcionalnost21}
 
 - В [ydb workload tpch run](reference/ydb-cli/workload-tpch.md#run) добавлена опция `--path`, содержащая путь до директории с таблицами, созданными командой [ydb workload tpch init](reference/ydb-cli/workload-tpch.md#init).
 - Добавлена команда [ydb workload transfer topic-to-table](reference/ydb-cli/workload-transfer.md), которая нагружает базу запросами на чтение из топиков и запись в таблицу.
@@ -527,7 +558,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 - Увеличены значения по умолчанию для опций `--seconds` и `--warmup` в командах [ydb workload topic run write|read|full](reference/ydb-cli/workload-topic.md#run-write) до 60 секунд и 5 секунд соответственно.
 - Изменено значение по умолчанию для опции `--supported-codecs` на `RAW` в командах [ydb topic create](reference/ydb-cli/topic-create.md) и [ydb topic consumer add](reference/ydb-cli/topic-consumer-add.md).
 
-### Исправления ошибок {#ispravleniya-oshibok19}
+### Исправления ошибок {#ispravleniya-oshibok20}
 
 - Исправлена потеря строк при загрузке командой [ydb import file json](reference/ydb-cli/export-import/import-file.md).
 - Исправлен неучет статистики во время прогрева команд [ydb workload topic run write|read|full](reference/ydb-cli/workload-topic.md#run-write).
@@ -541,7 +572,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 20 июня 2023. Для обновления до версии **2.5.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost21}
+### Функциональность {#funkcionalnost22}
 
 - Для команды `ydb import file` добавлен параметр [--timeout](reference/ydb-cli/export-import/import-file.md#optional), задающий время, в течение которого должна быть выполнена операция на сервере.
 - Добавлен индикатор прогресса в командах [ydb scheme rmdir --recursive](reference/ydb-cli/commands/dir.md#rmdir) и [ydb import file](reference/ydb-cli/export-import/import-file.md).
@@ -559,7 +590,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 24 мая 2023. Для обновления до версии **2.4.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost22}
+### Функциональность {#funkcionalnost23}
 
 - Добавлена возможность загрузки нескольких файлов командой [ydb import file](reference/ydb-cli/export-import/import-file.md).
 - Добавлена поддержка удаления колоночных таблиц для команды [ydb scheme rmdir --recursive](reference/ydb-cli/commands/dir.md#rmdir).
@@ -569,7 +600,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 1 мая 2023. Для обновления до версии **2.3.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost23}
+### Функциональность {#funkcionalnost24}
 
 - Добавлен интерактивный режим выполнения запросов. Для перехода в интерактивный режим выполните команду [ydb yql](reference/ydb-cli/yql.md) без аргументов. Режим экспериментальный, обратная совместимость пока не гарантируется.
 - Добавлена команда [ydb index rename](reference/ydb-cli/commands/secondary_index.md#rename) для [атомарной замены](dev/secondary-indexes.md#atomic-index-replacement) или переименования вторичного индекса.
@@ -580,7 +611,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 - Для команды `ydb import file csv|tsv` добавлен параметр [--columns](reference/ydb-cli/export-import/import-file.md#optional), с помощью которого можно указать список колонок вместо заголовка в файле.
 - Для команды `ydb import file csv|tsv` добавлен параметр [--newline-delimited](reference/ydb-cli/export-import/import-file.md#optional), который подтверждает отсутствие символа переноса строки в данных. Использование этого параметра ускоряет импорт за счет параллельного чтения из нескольких секций файла.
 
-### Исправления ошибок {#ispravleniya-oshibok20}
+### Исправления ошибок {#ispravleniya-oshibok21}
 
 - Исправлена ошибка, которая приводила к повышенному потреблению памяти и процессора при выполнении команды `ydb import file`.
 
@@ -588,7 +619,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 3 марта 2023. Для обновления до версии **2.2.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost24}
+### Функциональность {#funkcionalnost25}
 
 - Исправлена ошибка, когда невозможно было указать поддерживаемые алгоритмы сжатия при добавлении читателя топика.
 - Добавлена поддержка потокового выполнения YQL-скриптов и запросов на основе параметров, [передаваемых через `stdin`](reference/ydb-cli/parameterized-queries-cli.md).
@@ -602,7 +633,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 30 декабря 2022. Для обновления до версии **2.1.1** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Улучшения {#uluchsheniya5}
+### Улучшения {#uluchsheniya6}
 
 - Добавлена поддержка параметра `--stats` команды [ydb scheme describe](reference/ydb-cli/commands/scheme-describe.md) для колоночных таблиц.
 - Добавлена поддержка файлов в формате Parquet для импорта командой [ydb import](reference/ydb-cli/export-import/import-file.md).
@@ -612,7 +643,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 18 ноября 2022. Для обновления до версии **2.1.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost25}
+### Функциональность {#funkcionalnost26}
 
 - Добавлена возможность [неинтерактивного создания профиля](reference/ydb-cli/profile/create.md#cmdline).
 - Добавлены команды [ydb config profile update](reference/ydb-cli/profile/create.md#update) и [ydb config profile replace](reference/ydb-cli/profile/create.md#replace) для изменения и замены профилей.
@@ -622,7 +653,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 - Добавлена поддержка профилей AWS в команде [ydb export s3](reference/ydb-cli/export-import/auth-s3.md#auth).
 - Добавлена возможность создания профиля используя `stdin`. Например, можно передать вывод команды [YC CLI](https://cloud.yandex.ru/docs/cli/) `yc ydb database get information` на вход команде `ydb config profile create`.
 
-### Исправления ошибок {#ispravleniya-oshibok21}
+### Исправления ошибок {#ispravleniya-oshibok22}
 
 - Исправлена ошибка, когда некорректно выводился результат запроса в формате JSON-array, если он состоял из нескольких ответов сервера.
 - Исправлена ошибка, приводящая к невозможности изменить профиль, используя при этом некорректный профиль.
@@ -631,7 +662,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 20 сентября 2022. Для обновления до версии **2.0.0** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost26}
+### Функциональность {#funkcionalnost27}
 
 - Добавлена возможность работы с топиками:
 
@@ -661,7 +692,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 - Добавлена возможность импорта данных в формате JSON из файла или стандартного потока ввода (см. команду `ydb import file json`).
 
-### Улучшения {#uluchsheniya6}
+### Улучшения {#uluchsheniya7}
 
 - Улучшен процессинг команд. Парсинг и валидация пользовательского ввода теперь более точные.
 
@@ -669,7 +700,7 @@ revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
 
 Дата выхода 25 июня 2022. Для обновления до версии **1.9.1** перейдите в раздел [Загрузки](downloads/ydb-cli.md).
 
-### Функциональность {#funkcionalnost27}
+### Функциональность {#funkcionalnost28}
 
 - Добавлена возможность сжатия данных при экспорте в S3-совместимое хранилище (см. параметр `--compression` команды [ydb export s3](reference/ydb-cli/export-import/export-s3.md)).
 - Добавлена возможность управления автоматической проверкой доступности новой версии YDB CLI (см. параметры `--disable-checks` и `--enable-checks` команды [ydb version](reference/ydb-cli/version.md)).

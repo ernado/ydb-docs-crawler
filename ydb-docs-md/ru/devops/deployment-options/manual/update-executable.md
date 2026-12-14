@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/devops/deployment-options/manual/update-executable.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/devops/deployment-options/manual/update-executable.md"
 description: "YDB распределенная система, поддерживающая плавное обновление (rolling restart) без даунтайма и деградации производительности. Важно."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Обновление исполняемого файла YDB
@@ -27,7 +27,7 @@ YDB распределенная система, поддерживающая п
 Процесс остановки и запуска описан на странице [Безопасные рестарт и выключение узлов](../../../maintenance/manual/node_restarting.md).  
  Узлы YDB следует обновлять последовательно по одному, после каждого шага контролировать состояние кластера через [YDB Monitoring](../../../reference/embedded-ui/ydb-monitoring.md) - на вкладке `Storage` не должно быть пулов в состоянии `Degraded` (как на примере ниже). В противном случае обновление необходимо остановить.
 
-![Monitoring_storage_state](https://ydb.tech/docs/docs-assets/ydb-platform--ydb/rev/a8ef95aef28b9f50c3e866074a0651b60c26db8c/ru/reference/embedded-ui/_assets/monitoring_storage_state.png)
+![Monitoring_storage_state](https://ydb.tech/docs/docs-assets/ydb-platform--ydb/rev/780761e5730f9426e80edd01d9e643ba5ba3c423/ru/reference/embedded-ui/_assets/monitoring_storage_state.png)
 
 ## Проверка результата обновления {#upgrade_check}
 

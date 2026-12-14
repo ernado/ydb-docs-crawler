@@ -4,15 +4,15 @@
   "languages": [
     {
       "lang": "en",
-      "revision": "a8ef95aef28b9f50c3e866074a0651b60c26db8c",
-      "page_count": 728,
+      "revision": "780761e5730f9426e80edd01d9e643ba5ba3c423",
+      "page_count": 727,
       "toc": "toc.en.json",
       "summary": "SUMMARY.en.md"
     },
     {
       "lang": "ru",
-      "revision": "a8ef95aef28b9f50c3e866074a0651b60c26db8c",
-      "page_count": 738,
+      "revision": "780761e5730f9426e80edd01d9e643ba5ba3c423",
+      "page_count": 739,
       "toc": "toc.ru.json",
       "summary": "SUMMARY.ru.md"
     }
@@ -189,10 +189,10 @@
       "url": "https://ydb.tech/docs/en/changelog-cli?version=v26.1",
       "file": "en/changelog-cli.md",
       "title": "YDB CLI changelog",
-      "description": " Version 2.31.0. Released on April 20, 2026. To update to version 2.31.0, select the Downloads section. Features.",
+      "description": " Version 2.36.0. Released on November 26, 2026. To update to version 2.36.0, select the Downloads section. Features.",
       "source_path": "en/core/changelog-cli.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/changelog-cli.md",
-      "bytes": 49877,
+      "bytes": 53400,
       "lang": "en"
     },
     {
@@ -2601,7 +2601,7 @@
       "description": " YDB CLI ( ydb ) is a command-line utility for working with YDB databases. It is distributed under the Apache 2.0 license. Tip.",
       "source_path": "en/core/downloads/ydb-cli.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/downloads/ydb-cli.md",
-      "bytes": 19833,
+      "bytes": 20656,
       "lang": "en"
     },
     {
@@ -6429,7 +6429,7 @@
       "description": "When running calculations, you can generate the code including S-expressions nodes. This uses a mechanism for packing the code in the resource. After building t",
       "source_path": "en/core/yql/reference/builtins/codegen.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/codegen.md",
-      "bytes": 6584,
+      "bytes": 6583,
       "lang": "en"
     },
     {
@@ -6451,7 +6451,7 @@
       "description": "JSON is a lightweight data-interchange format. In YQL, it's represented by the Json type. Unlike relational tables, JSON can store data with no schema defined. ",
       "source_path": "en/core/yql/reference/builtins/json.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/json.md",
-      "bytes": 38832,
+      "bytes": 38838,
       "lang": "en"
     },
     {
@@ -6793,17 +6793,6 @@
       "source_path": "en/core/yql/reference/syntax/alter_table/rename.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/alter_table/rename.md",
       "bytes": 1566,
-      "lang": "en"
-    },
-    {
-      "doc_path": "en/yql/reference/syntax/alter_table/secondary_index",
-      "url": "https://ydb.tech/docs/en/yql/reference/syntax/alter_table/secondary_index?version=v26.1",
-      "file": "en/yql/reference/syntax/alter_table/secondary_index.md",
-      "title": "Adding, removing, and renaming a index",
-      "description": " Adding an index. ADD INDEX — adds an index with the specified name and type for a given set of columns. Grammar:",
-      "source_path": "en/core/yql/reference/syntax/alter_table/indexes.md",
-      "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/alter_table/indexes.md",
-      "bytes": 8169,
       "lang": "en"
     },
     {
@@ -7683,7 +7672,7 @@
       "description": " SHOW CREATE returns a query required to recreate the structure of the specified object: a table or view. The returned query may contain multiple DDL statements.",
       "source_path": "en/core/yql/reference/syntax/show_create.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/show_create.md",
-      "bytes": 4244,
+      "bytes": 4236,
       "lang": "en"
     },
     {
@@ -8197,10 +8186,10 @@
       "url": "https://ydb.tech/docs/ru/changelog-cli?version=v26.1",
       "file": "ru/changelog-cli.md",
       "title": "Список изменений YDB CLI",
-      "description": " Версия 2.31.0. Дата выхода 20 апреля 2026. Для обновления до версии 2.31.0 перейдите в раздел Загрузки. Функциональность.",
+      "description": " Версия 2.36.0. Дата выхода 26 ноября 2026. Для обновления до версии 2.36.0 перейдите в раздел Загрузки. Функциональность.",
       "source_path": "ru/core/changelog-cli.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/changelog-cli.md",
-      "bytes": 76497,
+      "bytes": 81904,
       "lang": "ru"
     },
     {
@@ -8211,7 +8200,7 @@
       "description": " Версия 26.1 Версия 26.1.1.ent.3. Дата выхода: 3 августа 2026.",
       "source_path": "ru/core/changelog-enterprise.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/changelog-enterprise.md",
-      "bytes": 112161,
+      "bytes": 112159,
       "lang": "ru"
     },
     {
@@ -8222,7 +8211,7 @@
       "description": " Версия 26.1 Версия 26.1.1.22. Дата выхода: 27 июля 2026. Исправления ошибок.",
       "source_path": "ru/core/changelog-server.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/changelog-server.md",
-      "bytes": 145000,
+      "bytes": 144998,
       "lang": "ru"
     },
     {
@@ -10004,7 +9993,7 @@
       "description": " YDB предоставляет DSL конфигурации кластера для более гибкого управления применением настроек к узлам кластера. Селекторы.",
       "source_path": "ru/core/devops/configuration-management/configuration-v1/dynamic-config-selectors.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/devops/configuration-management/configuration-v1/dynamic-config-selectors.md",
-      "bytes": 15291,
+      "bytes": 15293,
       "lang": "ru"
     },
     {
@@ -10125,7 +10114,7 @@
       "description": " YDB предоставляет DSL конфигурации кластера для более гибкого управления применением настроек к узлам кластера. Селекторы.",
       "source_path": "ru/core/devops/configuration-management/configuration-v2/dynamic-config-selectors.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/devops/configuration-management/configuration-v2/dynamic-config-selectors.md",
-      "bytes": 15291,
+      "bytes": 15293,
       "lang": "ru"
     },
     {
@@ -10422,7 +10411,7 @@
       "description": " Важно. Данная функциональность находится в режиме \"Experimental\".",
       "source_path": "ru/core/devops/deployment-options/manual/federated-queries/connector-deployment.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/devops/deployment-options/manual/federated-queries/connector-deployment.md",
-      "bytes": 17936,
+      "bytes": 17934,
       "lang": "ru"
     },
     {
@@ -10642,7 +10631,7 @@
       "description": " YDB CLI ( ydb ) — утилита командной строки для работы с базами данных YDB. Распространяется под лицензией Apache 2.0. Совет.",
       "source_path": "ru/core/downloads/ydb-cli.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/downloads/ydb-cli.md",
-      "bytes": 22999,
+      "bytes": 23942,
       "lang": "ru"
     },
     {
@@ -12853,7 +12842,7 @@
       "description": " Примечание. Подробно трассировка описана на сайте opentelemetry в разделе observability primer.",
       "source_path": "ru/core/reference/observability/tracing/setup.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/observability/tracing/setup.md",
-      "bytes": 23645,
+      "bytes": 23641,
       "lang": "ru"
     },
     {
@@ -14012,6 +14001,17 @@
       "lang": "ru"
     },
     {
+      "doc_path": "ru/reference/ydb-sdk/observability/metrics/opentelemetry",
+      "url": "https://ydb.tech/docs/ru/reference/ydb-sdk/observability/metrics/opentelemetry?version=v26.1",
+      "file": "ru/reference/ydb-sdk/observability/metrics/opentelemetry.md",
+      "title": "Метрики с OpenTelemetry",
+      "description": "YDB SDK инструментируют операции Query Service и клиентов топиков метриками OpenTelemetry, позволяя наблюдать состояние клиента — длительность и количество опер",
+      "source_path": "ru/core/reference/ydb-sdk/observability/metrics/opentelemetry.md",
+      "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-sdk/observability/metrics/opentelemetry.md",
+      "bytes": 36333,
+      "lang": "ru"
+    },
+    {
       "doc_path": "ru/reference/ydb-sdk/overview-grpc-api",
       "url": "https://ydb.tech/docs/ru/reference/ydb-sdk/overview-grpc-api?version=v26.1",
       "file": "ru/reference/ydb-sdk/overview-grpc-api.md",
@@ -14217,7 +14217,7 @@
       "description": " В данном разделе описана диагностика проблем, которые могут возникнуть с базами данных YDB и приложениями, работающими с этими базами данных.",
       "source_path": "ru/core/troubleshooting/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/troubleshooting/index.md",
-      "bytes": 1193,
+      "bytes": 1300,
       "lang": "ru"
     },
     {
@@ -14485,6 +14485,17 @@
       "lang": "ru"
     },
     {
+      "doc_path": "ru/troubleshooting/topic-sdk-metrics",
+      "url": "https://ydb.tech/docs/ru/troubleshooting/topic-sdk-metrics?version=v26.1",
+      "file": "ru/troubleshooting/topic-sdk-metrics.md",
+      "title": "Диагностика клиентов топиков по метрикам SDK",
+      "description": "В этой статье описаны типовые сценарии поиска причин задержек чтения, записи и подтверждения сообщений по метрикам топиков YDB SDK. Имена метрик в сценариях ука",
+      "source_path": "ru/core/troubleshooting/topic-sdk-metrics.md",
+      "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/troubleshooting/topic-sdk-metrics.md",
+      "bytes": 11555,
+      "lang": "ru"
+    },
+    {
       "doc_path": "ru/yql/query_plans",
       "url": "https://ydb.tech/docs/ru/yql/query_plans?version=v26.1",
       "file": "ru/yql/query_plans.md",
@@ -14580,7 +14591,7 @@
       "description": " ListCreate.",
       "source_path": "ru/core/yql/reference/builtins/list.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/list.md",
-      "bytes": 31519,
+      "bytes": 31523,
       "lang": "ru"
     },
     {
@@ -14900,17 +14911,6 @@
       "source_path": "ru/core/yql/reference/syntax/alter_table/rename.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/alter_table/rename.md",
       "bytes": 2310,
-      "lang": "ru"
-    },
-    {
-      "doc_path": "ru/yql/reference/syntax/alter_table/secondary_index",
-      "url": "https://ydb.tech/docs/ru/yql/reference/syntax/alter_table/secondary_index?version=v26.1",
-      "file": "ru/yql/reference/syntax/alter_table/secondary_index.md",
-      "title": "Добавление, удаление и переименование индекса",
-      "description": " Добавление индекса. ADD INDEX — добавляет индекс с указанным именем и типом для заданного набора колонок в строковых таблицах. Грамматика:",
-      "source_path": "ru/core/yql/reference/syntax/alter_table/indexes.md",
-      "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/alter_table/indexes.md",
-      "bytes": 11775,
       "lang": "ru"
     },
     {
@@ -15504,7 +15504,7 @@
       "description": " Определение. Переопределение настроек. Синтаксис. PRAGMA x.y = \"z\"; или PRAGMA x.y(\"z\", \"z2\", \"z3\");: x — (опционально) категория настройки.",
       "source_path": "ru/core/yql/reference/syntax/pragma.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/pragma.md",
-      "bytes": 19692,
+      "bytes": 19695,
       "lang": "ru"
     },
     {
@@ -15790,7 +15790,7 @@
       "description": "SHOW CREATE возвращает запрос, возможно состоящий из нескольких DDL-выражений, необходимых для воссоздания структуры выбранного объекта: таблицы или представлен",
       "source_path": "ru/core/yql/reference/syntax/show_create.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/show_create.md",
-      "bytes": 5454,
+      "bytes": 5447,
       "lang": "ru"
     },
     {
@@ -15900,7 +15900,7 @@
       "description": " Типы данных, допускающие значение NULL.",
       "source_path": "ru/core/yql/reference/types/optional.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/types/optional.md",
-      "bytes": 9403,
+      "bytes": 9405,
       "lang": "ru"
     },
     {
@@ -16043,7 +16043,7 @@
       "description": " Набор обёрток вокруг функций из библиотеки libm, а также утилит Яндекс. Константы Список функций. Math::Pi() -> Double. Math::E() -> Double.",
       "source_path": "ru/core/yql/reference/udf/list/math.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/udf/list/math.md",
-      "bytes": 7691,
+      "bytes": 7693,
       "lang": "ru"
     },
     {
@@ -16197,6 +16197,30 @@
   ],
   "broken_links": [
     {
+      "file": "en/changelog-cli.md",
+      "link": "reference/ydb-cli/commands/bridge/rollback.md"
+    },
+    {
+      "file": "en/changelog-cli.md",
+      "link": "reference/ydb-cli/commands/bridge/set-database-mode.md"
+    },
+    {
+      "file": "en/changelog-cli.md",
+      "link": "reference/ydb-cli/commands/bridge/provision-pile.md"
+    },
+    {
+      "file": "en/changelog-cli.md",
+      "link": "reference/ydb-cli/commands/bridge/destroy-pile.md"
+    },
+    {
+      "file": "en/changelog-cli.md",
+      "link": "reference/ydb-cli/export-import/export-nfs.md"
+    },
+    {
+      "file": "en/changelog-cli.md",
+      "link": "reference/ydb-cli/interactive-cli-ai.md#usage"
+    },
+    {
       "file": "en/changelog-enterprise.md",
       "link": "concepts/topic.md"
     },
@@ -16223,6 +16247,30 @@
     {
       "file": "en/reference/ydb-sdk/topic.md",
       "link": "../../concepts/topic.md#message-codec"
+    },
+    {
+      "file": "ru/changelog-cli.md",
+      "link": "reference/ydb-cli/commands/bridge/rollback.md"
+    },
+    {
+      "file": "ru/changelog-cli.md",
+      "link": "reference/ydb-cli/commands/bridge/set-database-mode.md"
+    },
+    {
+      "file": "ru/changelog-cli.md",
+      "link": "reference/ydb-cli/commands/bridge/provision-pile.md"
+    },
+    {
+      "file": "ru/changelog-cli.md",
+      "link": "reference/ydb-cli/commands/bridge/destroy-pile.md"
+    },
+    {
+      "file": "ru/changelog-cli.md",
+      "link": "reference/ydb-cli/export-import/export-nfs.md"
+    },
+    {
+      "file": "ru/changelog-cli.md",
+      "link": "reference/ydb-cli/interactive-cli-ai.md#usage"
     },
     {
       "file": "ru/contributor/documentation/cli-command-documentation.md",

@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/syntax/pragma.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/pragma.md"
 description: "Определение. Переопределение настроек. Синтаксис. PRAGMA x.y = \"z\"; или PRAGMA x.y(\"z\", \"z2\", \"z3\");: x — (опционально) категория настройки."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # PRAGMA
@@ -336,7 +336,7 @@ SELECT * FROM test;
 | --- | --- |
 | on | Cтоимостный оптимизатор выключен для текущего запроса |
 | off | Cтоимостный оптимизатор выключен для текущего запроса |
-| auto | Cтоимостный оптимизатор работает в соотвествии с текущем уровнем [CostBasedOptimizationLevel](pragma.md#costbasedoptimizationlevel) |
+| auto | Стоимостный оптимизатор работает в соответствии с текущим уровнем [CostBasedOptimizationLevel](pragma.md#costbasedoptimizationlevel) |
 
 ### `ydb.CostBasedOptimizationLevel` {#costbasedoptimizationlevel}
 

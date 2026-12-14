@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/index.md"
 description: "This documentation section contains reference information about various aspects of YDB, including: YQL - Overview. Using the embedded web UI. Integrations YDB."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # YDB reference

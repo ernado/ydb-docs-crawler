@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/recipes/ydb-sdk/debug-logs.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/recipes/ydb-sdk/debug-logs.md"
 description: "# Enabling logging. Below are examples of code that enables logging in different YDB SDKs. Go. Java. PHP. Python. Native SDK. database/sql."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # en/recipes/ydb-sdk/debug-logs

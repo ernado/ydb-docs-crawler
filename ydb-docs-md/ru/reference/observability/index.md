@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/observability/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/observability/index.md"
 description: "В этом разделе документации YDB рассматриваются различные темы, связанные с наблюдаемостью (observability), которые не зависят от выбранного метода развёртывани"
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Справка по наблюдаемости YDB

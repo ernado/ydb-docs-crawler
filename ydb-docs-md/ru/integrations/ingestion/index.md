@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/integrations/ingestion/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/integrations/ingestion/index.md"
 description: "Система поставки Инструкция. FluentBit. Инструкция. LogStash. Инструкция. Kafka Connect Sink. Инструкция. Потоковая поставка данных Система поставки Инструкция."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Поставка данных

@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/contributor/load-actors-stop.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/contributor/load-actors-stop.md"
 description: "Using this command, you can stop either entire load or only the specified part of it. Actor parameters Parameter Description. Tag."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Stop

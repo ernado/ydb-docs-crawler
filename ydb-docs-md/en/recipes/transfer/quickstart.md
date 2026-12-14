@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/recipes/transfer/quickstart.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/recipes/transfer/quickstart.md"
 description: "This guide helps you get started with transfer in YDB using a basic example. This guide covers the following steps for working with transfers:"
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # Transfer — quick start

@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/syntax/show_create.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/show_create.md"
 description: "SHOW CREATE returns a query required to recreate the structure of the specified object: a table or view. The returned query may contain multiple DDL statements."
-revision: "a8ef95aef28b9f50c3e866074a0651b60c26db8c"
+revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ---
 
 # SHOW CREATE
@@ -41,7 +41,7 @@ The command always returns **exactly one row** with three columns:
 
   - For tables: the main [CREATE TABLE](create_table/index.md) statement (with the path relative to the database root), plus any additional statements describing the current configuration, such as:
 
-    - [ALTER TABLE ... ALTER INDEX](alter_table/secondary_index.md#alter-index) — for index partitioning settings.
+    - [ALTER TABLE ... ALTER INDEX](alter_table/indexes.md#alter-index) — for index partitioning settings.
     - [ALTER TABLE ... ADD CHANGEFEED](alter_table/changefeed.md) — for adding a changefeed.
     - `ALTER SEQUENCE` — for restoring a `Sequence` state for `Serial` columns.
 
