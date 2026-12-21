@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/ydb-cli/export-import/tools-restore.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/export-import/tools-restore.md"
 description: "Cluster."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Importing data from the file system
@@ -48,9 +48,6 @@ A [cluster configuration](../../../devops/configuration-management/configuration
 The `admin database restore` command restores the database from a backup on the file system. The backup must have been previously exported with the `admin database dump` command or prepared manually as described in the [File structure of an export](file-structure.md) article:
 
 > [!WARNING]
-> Currently, this command does not restore column table data (such data is not included in the backup). To import data into column tables, you can use [external data sources](../../../concepts/datamodel/external_data_source.md). For more information, see [Reading Data from an External Table Pointing to S3 (Object Storage)](../../../concepts/query_execution/federated_query/s3/external_table.md).
-
-> [!WARNING]
 > Currently, this command does not restore [secrets](../../../concepts/datamodel/secrets.md) (this data is not included in the backup). You must [create](../../../yql/reference/syntax/create-secret.md) secrets manually during restore before restoring objects that use them, such as [data transfers](../../../concepts/transfer.md).
 
 ```bash
@@ -81,9 +78,6 @@ Restoring database schema objects follows the same process described in [Schema 
 ## Schema objets {#schema-objects}
 
 The `tools restore` command creates the items of the database schema in the database, and populates them with the data previously exported there with the `tools dump` command or prepared manually as per the rules from the [File structure of an export](file-structure.md) article:
-
-> [!WARNING]
-> Currently, this command does not restore column table data (such data is not included in the backup). To import data into column tables, you can use [external data sources](../../../concepts/datamodel/external_data_source.md). For more information, see [Reading Data from an External Table Pointing to S3 (Object Storage)](../../../concepts/query_execution/federated_query/s3/external_table.md).
 
 > [!WARNING]
 > Currently, this command does not restore [secrets](../../../concepts/datamodel/secrets.md) (this data is not included in the backup). You must [create](../../../yql/reference/syntax/create-secret.md) secrets manually during restore before restoring objects that use them, such as [data transfers](../../../concepts/transfer.md).

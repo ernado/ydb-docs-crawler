@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/recipes/ydb-sdk/debug-otel.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/recipes/ydb-sdk/debug-otel.md"
 description: "YDB SDK instrument Query Service operations with OpenTelemetry spans, providing distributed tracing from the application code to each gRPC call to YDB. The span"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Tracing with OpenTelemetry

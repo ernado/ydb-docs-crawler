@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/dev/primary-key/column-oriented.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/dev/primary-key/column-oriented.md"
 description: "Unlike row-oriented YDB tables, column-oriented tables are partitioned by designated partitioning keys. Within each partition, data is distributed based on the"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Choosing keys for maximum column-oriented table performance

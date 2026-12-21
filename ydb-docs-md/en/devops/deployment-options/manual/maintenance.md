@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/devops/deployment-options/manual/maintenance.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/devops/deployment-options/manual/maintenance.md"
 description: "Cluster maintenance. The ydbops utility uses CMS to perform cluster maintenance without losing availability. You can also use CMS directly through the gRPC API."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # en/devops/deployment-options/manual/maintenance

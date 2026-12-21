@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/integrations/ingestion/fluent-bit.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/integrations/ingestion/fluent-bit.md"
 description: "В разделе представлена реализация интеграции между YDB и инструментом захвата логов FluentBit с целью сохранения данных логов в YDB для последующего просмотра и"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Сбор логов с помощью FluentBit

@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/builtins/window.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/window.md"
 description: "The syntax for calling window functions is detailed in a separate article. Aggregate functions. All aggregate functions can also be used as window functions."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # List of window functions in YQL
@@ -95,7 +95,7 @@ item  odd  lag1
 */
 ```
 
-## FIRST_VALUE / LAST_VALUE {#first_value-/-last_value}
+## FIRST_VALUE / LAST_VALUE {#first-last-value}
 
 Access values from the first and last rows (using the `ORDER BY` clause for the window) of the [window frame](../syntax/select/window.md#frame). The only argument is the expression that you need to access.
 
@@ -231,7 +231,7 @@ FROM my_table
 WINDOW w AS (ORDER BY key);
 ```
 
-## SessionState() {#session-state}
+## SessionState {#session-state}
 
 A non-standard window function `SessionState()` (without arguments) lets you get the session calculation status from [SessionWindow](../syntax/select/group-by.md#session-window) for the current row.  
  It's allowed only if `SessionWindow()` is present in the `PARTITION BY` section in the window definition.

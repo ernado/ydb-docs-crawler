@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/configuration/tli_config.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/configuration/tli_config.md"
 description: "Секция tli_config содержит параметры диагностики инвалидации блокировок транзакций (Transaction Lock Invalidation, TLI)."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # tli_config

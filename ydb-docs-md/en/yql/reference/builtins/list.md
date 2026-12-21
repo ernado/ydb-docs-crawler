@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/builtins/list.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/list.md"
 description: "ListCreate."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Functions for lists
@@ -228,7 +228,12 @@ Returns `true` for a list of Boolean values, if:
 - `ListAny`: At least one element is `true`.
 - `ListAll`: All elements are `true`.
 
-Otherwise, it returns false.
+Otherwise, it returns `false`.
+
+Results on an empty list:
+
+- `ListAny` returns `false`;
+- `ListAll` returns `true`.
 
 ## ListHas
 
@@ -301,13 +306,13 @@ Arguments:
 
 1. Start
 2. End
-3. Step (optional, 1 by default)
+3. Step (optional): one day for `Date`, `TzDate`, `Date32`, and `TzDate32`; one second for `Datetime`, `TzDatetime`, `Datetime64`, and `TzDatetime64`; one microsecond for timestamp and interval types; `1` for numeric types.
 
 Specifics:
 
 - The end is not included, i.e. `ListFromRange(1,3) == AsList(1,2)`.
 - The type for the resulting elements is selected as the broadest from the argument types. For example, `ListFromRange(1, 2, 0.5)` results in a `Double` list.
-- If the start and the end is one of the date representing type, the step has to be `Interval`.
+- For temporal bounds, the step must have type `Interval`, or `Interval64` for extended temporal types (`Date32`, `Datetime64`, `Timestamp64`, `Interval64`, and their time-zone variants).
 - The list is "lazy", but if it's used incorrectly, it can still consume a lot of RAM.
 - If the step is positive and the end is less than or equal to the start, the result list is empty.
 - If the step is negative and the end is greater than or equal to the start, the result list is empty.

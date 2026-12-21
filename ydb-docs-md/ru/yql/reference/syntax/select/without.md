@@ -6,18 +6,19 @@ version: "v26.1"
 lang: "ru"
 source_path: "ru/core/yql/reference/syntax/select/without.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/select/without.md"
-description: "Исключение столбцов из результата запроса SELECT *. Примеры. SELECT * WITHOUT foo, bar FROM my_table;"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+description: "Исключение столбцов из результата запроса SELECT *. С модификатором IF EXISTS не выдается ошибки для отсутствующих столбцов. Примеры."
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # WITHOUT
 
-Исключение столбцов из результата запроса `SELECT *`.
+Исключение столбцов из результата запроса `SELECT *`. С модификатором `IF EXISTS` не выдается ошибки для отсутствующих столбцов.
 
 ## Примеры {#primery}
 
 ```yql
 SELECT * WITHOUT foo, bar FROM my_table;
+SELECT * WITHOUT IF EXISTS foo, bar FROM my_table;
 ```
 
 ```yql

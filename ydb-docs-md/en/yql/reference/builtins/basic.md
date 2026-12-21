@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/builtins/basic.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/basic.md"
 description: "Below are the general-purpose functions. For specialized functions, there are separate articles: aggregate functions, window functions, and functions for lists,"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Basic built-in functions
@@ -46,11 +46,34 @@ SELECT NVL(
 
 All three examples above are equivalent.
 
+## NullIf
+
+Returns NULL if both arguments are equal; otherwise, returns the first argument.
+
+### Signature
+
+```yql
+NullIf(T, U)->T?
+```
+
+Here, `T` and `U` denote comparable native types; the optional-result signatures above do not describe PostgreSQL types or the untyped `NULL` type.
+
+In this version, the arguments must be non-optional values whose comparison returns `Bool`. Arguments of optional types or `NULL` are not supported.
+
+This function is available since version [YQL 2025.04](https://github.com/ydb-platform/ydb/blob/7402b1bc5fce2db81cb0d8a2248dfa0fdf7c6751/yql/essentials/docs/en/changelog/2025.04.md).
+
+### Examples {#examples1}
+
+```yql
+SELECT NullIf(1,2); -- 1
+SELECT NullIf(1,1); -- NULL
+```
+
 ## LENGTH
 
 Returns the length of the string in bytes. This function is also available under the `LEN` name .
 
-### Examples {#examples1}
+### Examples {#examples2}
 
 ```yql
 SELECT LENGTH("foo");
@@ -81,7 +104,7 @@ Optional arguments:
 Indexing starts from zero. If the specified position and length are beyond the string, returns an empty string.  
  If the input string is optional, the result is also optional.
 
-### Examples {#examples2}
+### Examples {#examples3}
 
 ```yql
 SELECT SUBSTRING("abcdefg", 3, 1); -- d
@@ -93,6 +116,27 @@ SELECT SUBSTRING("abcdefg", 3); -- defg
 
 ```yql
 SELECT SUBSTRING("abcdefg", NULL, 3); -- abc
+```
+
+## Concat
+
+Concatenate one or more strings.
+
+### Signature {#signature1}
+
+```yql
+Concat((String|Utf8)[?], ...)->(String|Utf8)[?]
+```
+
+This function is available since version [YQL 2025.04](https://github.com/ydb-platform/ydb/blob/7402b1bc5fce2db81cb0d8a2248dfa0fdf7c6751/yql/essentials/docs/en/changelog/2025.04.md).  
+ If at least one input string is of type `Optional`, then the result is also of type `Optional`.  
+ If all input strings are of type `Utf8`, then the result is also of type `Utf8`; otherwise, it is `String`.  
+ If at least one input string is `NULL`, then the result is also `NULL`.
+
+### Examples {#examples4}
+
+```yql
+SELECT Concat("abc", "de", "f"); -- "abcdef"
 ```
 
 ## FIND
@@ -110,7 +154,7 @@ Optional arguments:
 
 Returns the first substring position found or `NULL` (meaning that the desired substring hasn't been found starting from the specified position).
 
-### Examples {#examples3}
+### Examples {#examples5}
 
 ```yql
 SELECT FIND("abcdefg_abcdefg", "abc"); -- 0
@@ -139,7 +183,7 @@ Optional arguments:
 
 Returns the first substring position found or `NULL` (meaning that the desired substring hasn't been found starting from the specified position).
 
-### Examples {#examples4}
+### Examples {#examples6}
 
 ```yql
 SELECT RFIND("abcdefg_abcdefg", "bcd"); -- 9
@@ -164,7 +208,7 @@ Required arguments:
 
 The arguments can be of the `String` or `Utf8` type and can be optional.
 
-### Examples {#examples5}
+### Examples {#examples7}
 
 ```yql
 SELECT StartsWith("abc_efg", "abc") AND EndsWith("abc_efg", "efg"); -- true
@@ -190,7 +234,7 @@ It's a simplified alternative for [CASE WHEN ... THEN ... ELSE ... END](../synta
 
 You may omit the `else_expression` argument. In this case, if the condition is false (`condition_expression` returned `false`), an empty value is returned with the type corresponding to `then_expression` and allowing for `NULL`. Hence, the result will have an [optional data type](../types/optional.md).
 
-### Examples {#examples6}
+### Examples {#examples8}
 
 ```yql
 SELECT
@@ -210,7 +254,7 @@ Arguments:
 
 If one of the arguments is `Double`, the result is`Double`, otherwise, it's `Float`. If one of the arguments is `Optional`, then the result is `Optional`.
 
-### Examples {#examples7}
+### Examples {#examples9}
 
 ```yql
 SELECT
@@ -251,7 +295,7 @@ Use cases:
 - `SELECT RANDOM(some_column), RANDOM(some_column) FROM table;`: Different random numbers for each row of the table, but two identical numbers within the same row.
 - `SELECT RANDOM(some_column), RANDOM(some_column + 1) FROM table;` or `SELECT RANDOM(some_column), RANDOM(other_column) FROM table;`: Two columns, with different numbers in both.
 
-### Examples {#examples8}
+### Examples {#examples10}
 
 ```yql
 SELECT
@@ -280,13 +324,49 @@ SELECT
 FROM my_table;
 ```
 
+## Udf
+
+Builds a `Callable` given a function name and optional `external user types`, `RunConfig` and `TypeConfig`.
+
+- `Udf(Foo::Bar)` — Function `Foo::Bar` without additional parameters.
+- `Udf(Foo::Bar)(1, 2, 'abc')` — Call udf `Foo::Bar`.
+- `Udf(Foo::Bar, Int32, @@{"device":"AHCI"}@@ as TypeConfig)(1, 2, 'abc')` — Call udf `Foo::Bar` with additional type `Int32` and specified `TypeConfig`.
+- `Udf(Foo::Bar, "1e9+7" as RunConfig)(1, 'extended' As Precision)` — Call udf `Foo::Bar` with specified `RunConfig` and named parameters.
+- `Udf(Foo::Bar, $parent as Depends)(1)` — Call udf `Foo::Bar` with specified computation dependency on specified node - since version [YQL 2025.03](https://github.com/ydb-platform/ydb/blob/7402b1bc5fce2db81cb0d8a2248dfa0fdf7c6751/yql/essentials/docs/en/changelog/2025.03.md).
+
+### Signatures {#signatures1}
+
+```yql
+Udf(Module::Function[, T1, T2, ..., T_N][, V1 as TypeConfig][,V2 as RunConfig][, D as Depends])
+```
+
+The first argument must name a function as `Module::Function`. The result is a UDF descriptor used to call that function, rather than a first-class `Callable` value. To pass it to a higher-order function, wrap the call in a lambda, for example `ListMap(["aaa"], ($s) -> ($match($s)))`, where `$match = Udf(Re2::Match, AsTuple("a+", NULL) AS RunConfig)`.
+
+Where `T1`, `T2`, etc. are additional (`external`) user types.
+
+### Examples {#examples11}
+
+```yql
+$IsoParser = Udf(DateTime2::ParseIso8601);
+SELECT $IsoParser("2022-01-01");
+```
+
+```yql
+SELECT Udf(Unicode::IsUtf)("2022-01-01")
+```
+
+```yql
+$match = Udf(Re2::Match, AsTuple("a+", NULL) AS RunConfig);
+SELECT $match("aaa"); -- true
+```
+
 ## CurrentUtc... {#current-utc}
 
 `CurrentUtcDate()`, `CurrentUtcDatetime()` and `CurrentUtcTimestamp()`: Getting the current date and/or time in UTC. The result data type is specified at the end of the function name.
 
 The arguments are optional and work same as [RANDOM](basic.md#random).
 
-### Examples {#examples9}
+### Examples {#examples12}
 
 ```yql
 SELECT CurrentUtcDate();
@@ -302,7 +382,7 @@ SELECT CurrentUtcTimestamp(TableRow()) FROM my_table;
 
 The arguments that follow are optional and work same as [RANDOM](basic.md#random).
 
-### Examples {#examples10}
+### Examples {#examples13}
 
 ```yql
 SELECT CurrentTzDate("Europe/Moscow");
@@ -323,7 +403,7 @@ Arguments:
 
 Result type: `TzDate`/`TzDatetime`/`TzTimestamp`, depending on the input data type.
 
-### Examples {#examples11}
+### Examples {#examples14}
 
 ```yql
 SELECT AddTimezone(Datetime("2018-02-01T12:00:00Z"), "Europe/Moscow");
@@ -339,7 +419,7 @@ Arguments:
 
 Result type: `Date`/`Datetime`/`Timestamp`, depending on the input data type.
 
-### Examples {#examples12}
+### Examples {#examples15}
 
 ```yql
 SELECT RemoveTimezone(TzDatetime("2018-02-01T12:00:00,Europe/Moscow"));
@@ -349,10 +429,20 @@ SELECT RemoveTimezone(TzDatetime("2018-02-01T12:00:00,Europe/Moscow"));
 
 `Version()` returns a string describing the current version of the node processing the request. In some cases, such as during rolling upgrades, it might return different strings depending on which node processes the request. It does not accept any arguments.
 
-### Examples {#examples13}
+### Examples {#examples16}
 
 ```yql
 SELECT Version();
+```
+
+## CurrentLanguageVersion {#current-language-version}
+
+`CurrentLanguageVersion()` returns a string describing the current version of the language selected for the current request if it is defined, or an empty string.
+
+### Examples {#examples17}
+
+```yql
+SELECT CurrentLanguageVersion();
 ```
 
 ## MAX_OF, MIN_OF, GREATEST, and LEAST {#max-min}
@@ -363,7 +453,7 @@ The argument types must be mutually castable and accept `NULL`.
 
 `GREATEST` is a synonym for `MAX_OF` and `LEAST` is a synonym for `MIN_OF`.
 
-### Examples {#examples14}
+### Examples {#examples18}
 
 ```yql
 SELECT MIN_OF(1, 2, 3);
@@ -388,7 +478,7 @@ Specifics:
 - `AsDict` and `AsDictStrict` expect `Tuple` of two elements as arguments (key and value, respectively). If the keys repeat, only the value for the first key remains in the dictionary.
 - `AsSet` and `AsSetStrict` expect keys as arguments.
 
-### Examples {#examples15}
+### Examples {#examples19}
 
 ```yql
 SELECT
@@ -422,7 +512,7 @@ In every case, you can use an insignificant trailing comma. For a tuple with one
 
 For nested lists, use [AsList](basic.md#as-container), for nested dictionaries, use [AsDict](basic.md#as-container), for nested sets, use [AsSet](basic.md#as-container), for nested tuples, use [AsTuple](basic.md#as-container), for nested structures, use [AsStruct](basic.md#as-container).
 
-### Examples {#examples16}
+### Examples {#examples20}
 
 ```yql
 $name = "computed " || "member name";
@@ -548,7 +638,7 @@ SELECT
 
 Processes the possible values of a variant over a structure or tuple using the provided handler functions for each field/element of the variant.
 
-### Signature
+### Signature {#signature2}
 
 ```yql
 Visit(Variant<key1: K1, key2: K2, ...>, K1->R AS key1, K2->R AS key2, ...)->R
@@ -586,7 +676,7 @@ SELECT
 
 Returns the value of a homogeneous variant (i.e., a variant containing fields/elements of the same type).
 
-### Signature {#signature1}
+### Signature {#signature3}
 
 ```yql
 VariantItem(Variant<key1: K, key2: K, ...>{Flags:AutoMap})->K
@@ -609,7 +699,7 @@ SELECT
 
 Returns an active field (active index) of a variant over a struct (tuple).
 
-### Signature {#signature2}
+### Signature {#signature4}
 
 ```yql
 Way(Variant<key1: K1, key2: K2, ...>{Flags:AutoMap})->Utf8
@@ -630,7 +720,7 @@ SELECT Way($vrs); -- "a"
 Creates a homogeneous variant instance (i.e. containing fields/elements of the same type), where the variant index or field can be set dynamically. If the index or field name does not exist, `NULL` will be returned.  
  The inverse function is [VariantItem](basic.md#variantitem).
 
-### Signature {#signature3}
+### Signature {#signature5}
 
 ```yql
 DynamicVariant(item:T,index:Uint32?,Variant<T, T, ...>)->Optional<Variant<T, T, ...>>
@@ -724,7 +814,9 @@ Arguments:
 2. Ensure uses a Boolean predicate that is checked for being `true`. The other functions use the data type that can be obtained using the [relevant functions](types.md), or a string literal with a [text description of the type](../types/type_string.md).
 3. An optional string with an error comment to be included in the overall error message when the query is complete. The data itself can't be used for type checks, since the data check is performed at query validation (or can be an arbitrary expression in the case of Ensure).
 
-### Examples {#examples17}
+Ensure is not guaranteed to evaluate, if the program's result does not depend on its return value. In particular, you should not use singular types as the first argument to Ensure such as `Null`,`Void`,`EmptyList`,`EmptyDict` or empty `Struct`/`Tuple`.
+
+### Examples {#examples21}
 
 ```yql
 SELECT Ensure(
@@ -750,30 +842,124 @@ SELECT EnsureConvertibleTo(
 ) AS value FROM my_table;
 ```
 
-## EvaluateExpr, EvaluateAtom {#evaluate_expr_atom}
+## WithSideEffects, WithSideEffectsMode {#side_effects}
 
-Evaluate an expression before the start of the main calculation and input its result to the query as a literal (constant). In many contexts, where only a constant would be expected in standard SQL (for example, in table names, in the number of rows in [LIMIT](../syntax/select/limit_offset.md), and so on), this functionality is implicitly enabled automatically.
-
-EvaluateExpr can be used where the grammar already expects an expression. For example, you can use it to:
-
-- Round the current time to days, weeks, or months and insert it into the query to ensure correct query caching, although usually when [functions are used to get the current time](basic.md#current-utc), query caching is completely disabled.
-- Run a heavy calculation with a small result once per query instead of once per job.
-
-The only argument for both functions is the expression for calculation and substitution.
-
-Restrictions:
-
-- The expression must not trigger MapReduce operations.
-- This functionality is fully locked in YQL over YDB.
-
-### Examples {#examples18}
+### Signature {#signature6}
 
 ```yql
-$now = CurrentUtcDate();
-SELECT EvaluateExpr(
-    DateTime::MakeDate(DateTime::StartOfWeek($now)
-    )
-);
+WithSideEffects(T)->T
+WithSideEffectsMode(T, mode:string)->T
+```
+
+The functions are available since version [YQL 2025.04](https://github.com/ydb-platform/ydb/blob/7402b1bc5fce2db81cb0d8a2248dfa0fdf7c6751/yql/essentials/docs/en/changelog/2025.04.md).  
+ The `WithSideEffects` or `WithSideEffectsMode` function returns its first argument. The function is a requirement for the optimizer and marks the inner expression (usually a UDF call) as containing side effects.
+
+A side effect is:
+
+- An effect of one function call on another other than through passing data in arguments – for example, through some global state;
+- Observable behavior outside YQL during query execution – for example, reading/writing data in external systems.
+
+A side effect is not:
+
+- UDF counters and logs exposed by the ABI. In other words, optimizations are allowed that will change the values ​​of these counters or log entries at the expense of a different number of UDF calls;
+- Query execution error.
+
+For evaluations reached during query execution, the optimizer should not remove the evaluation of such an expression, and generally should not change the number of its evaluations, if it depends, for example, on each row of a table.
+
+This annotation does not force an unused named expression to be evaluated: SQL translation may discard it. If the call must run, consume its result in an evaluated part of the query, for example with `SELECT WithSideEffects($write())`, where `$write` is your function with a side effect.
+
+In Table Service, the `mode` argument must be a string literal. Query Service also accepts an expression evaluable during query compilation. A non-literal argument uses `EvaluateAtom`, which Table Service does not support even when the expression is constant.
+
+Possible values ​​of mode:
+
+- `General` - all kinds of side effects are allowed, common subexpression removal is not possible;
+- `SemilatticeRT` - only idempotent and commutative side effects are allowed, and the expression result can be evaluated once and reused, which allows common subexpression removal;
+- `None` - no side effects are allowed outside the expression.
+
+The `WithSideEffects` function is a shorthand for calling the `WithSideEffectsMode` function with mode equal to `General`.
+
+A typical example of a `General` side effect is to perform an `UPDATE` to another system, and return the number of records changed as the expression result.  
+ A typical example of a `SemilatticeRT` side effect is to perform an `UPSERT` to a table with no non-key columns (which is an idempotent and commutative action), and return the number of records sent as the expression result.
+
+### Example {#example9}
+
+```yql
+SELECT WithSideEffects(MyModule::Func(...)) FROM table
+```
+
+## ToDynamicLinear
+
+### Signature {#signature7}
+
+```yql
+ToDynamicLinear(Linear<T>)->DynamicLinear<T>
+```
+
+This function is available since version [YQL 2025.04](https://github.com/ydb-platform/ydb/blob/7402b1bc5fce2db81cb0d8a2248dfa0fdf7c6751/yql/essentials/docs/en/changelog/2025.04.md).  
+ The `ToDynamicLinear` function converts a value from a static [linear](../types/linear.md) type to a dynamic type.
+
+## FromDynamicLinear
+
+### Signature {#signature8}
+
+```yql
+FromDynamicLinear(DynamicLinear<T>)->Linear<T>
+```
+
+This function is available since version [YQL 2025.04](https://github.com/ydb-platform/ydb/blob/7402b1bc5fce2db81cb0d8a2248dfa0fdf7c6751/yql/essentials/docs/en/changelog/2025.04.md).  
+ The `FromDynamicLinear` function converts a value from a dynamic [linear](../types/linear.md) type to a static type.
+
+## LinearDestroy
+
+### Signature {#signature9}
+
+```yql
+LinearDestroy(T, [Linear<U1>...])->T
+```
+
+This function is available since version [YQL 2025.05](https://github.com/ydb-platform/ydb/blob/7402b1bc5fce2db81cb0d8a2248dfa0fdf7c6751/yql/essentials/docs/en/changelog/2025.05.md).  
+ The function returns its first argument, consuming zero or more values ​​of the [linear](../types/linear.md) types listed after the first argument.
+
+## Block
+
+To use linear values, check the [language version selected by the server](../types/linear.md). Use at least the version required by the function you call.
+
+### Signature {#signature10}
+
+```yql
+Block(lambda((dependsOnArgument)->T))->T
+```
+
+This function was introduced upstream in [YQL 2025.04](https://github.com/ydb-platform/ydb/blob/7402b1bc5fce2db81cb0d8a2248dfa0fdf7c6751/yql/essentials/docs/en/changelog/2025.04.md).  
+ In this YDB branch, `Block` also works with the default selected language version.
+
+The `Block` function evaluates a lambda with one argument (whose type is unspecified, as it should only be used as a dependent node) and returns its output value.  
+ Dependent nodes are those used to control the evaluation of nondeterministic functions such as [Random](basic.md#random) or functions that produce values ​​of [linear](../types/linear.md) types.
+
+### Example {#example10}
+
+```yql
+SELECT Block(($arg)->{
+    $dict = ToMutDict({'key1':123}, $arg); -- use a dependent node when creating a linear value
+    $dict = MutDictInsert($dict, 'key2', 456);
+    return FromMutDict($dict);
+}); -- {'key1':123, 'key2': 456}
+```
+
+## EvaluateExpr, EvaluateAtom {#evaluate_expr_atom}
+
+`EvaluateExpr` evaluates an expression during query compilation and substitutes the result as a literal. Constant expressions are supported in both Query Service and Table Service. For example, you can precompute a value for a filter or a row limit.
+
+The only argument must be evaluable during compilation: it cannot depend on column values of the current row or parameters declared with `DECLARE`. Supplying the parameter at execution time does not make its value available during compilation. This restriction applies to both APIs.
+
+`EvaluateAtom` evaluates names, such as a table name in a [named expression](../syntax/expressions.md#named-nodes). Dynamic name support depends on the API: use Query Service; Table Service does not support `EvaluateAtom`.
+
+For a table name in Query Service, SQL adds `EvaluateAtom` implicitly: use `$t = "review" || "_table"; SELECT * FROM $t;` for an existing table `review_table`. Do not wrap `$t` in an explicit `EvaluateAtom` call in this position. Parameters declared with `DECLARE` are unavailable during this compilation step.
+
+### Examples {#examples22}
+
+```yql
+SELECT EvaluateExpr(2 + 2) AS value; -- 4
 ```
 
 ## Literals of primitive types {#data-type-literals}
@@ -803,7 +989,7 @@ For the Decimal parametric data type, two additional arguments are specified:
 - Total number of decimal places (up to 35, inclusive).
 - Number of places after the decimal point (out of the total number, meaning it can't be larger than the previous argument).
 
-### Examples {#examples19}
+### Examples {#examples23}
 
 ```yql
 SELECT
@@ -835,7 +1021,7 @@ SELECT
 
 Conversion of [primitive data types](../types/primitive.md) to a string with their binary representation and back. Numbers are represented in the [little endian](https://en.wikipedia.org/wiki/Endianness#Little-endian) format.
 
-### Examples {#examples20}
+### Examples {#examples24}
 
 ```yql
 SELECT
@@ -856,7 +1042,7 @@ Arguments:
 1. String: `String` or `Utf8`.
 2. Index: `Uint32`.
 
-### Examples {#examples21}
+### Examples {#examples25}
 
 ```yql
 SELECT
@@ -871,16 +1057,24 @@ SELECT
 
 Arguments:
 
-1. An unsigned number that's subject to the operation. TestBit is also implemented for strings.
+1. An unsigned number that's subject to the operation. `TestBit` is also implemented for strings (see the description below).
 2. Number of the bit.
 
-TestBit returns `true/false`. The other functions return a copy of their first argument with the corresponding conversion.
+`TestBit` returns `true/false`. The other functions return a copy of their first argument with the corresponding conversion.
 
-### Examples {#examples22}
+`TestBit` works the following way for the string argument:
+
+1. For the second argument (the number of the bit) the corresponding byte **from the beginning of the string** is chosen.
+2. Next, the bit within that byte is selected. Bytes and bits are numbered from 0; bits are counted from the least significant bit.
+
+For string input, validate that the bit index is less than `2^35`: the byte offset `index >> 3` is converted to `Uint32`, so larger indexes wrap around instead of reliably identifying a bit outside the string.
+
+### Examples {#examples26}
 
 ```yql
 SELECT
     TestBit(1u, 0), -- true
+    TestBit('a\x10', 12), -- true (second byte, bit index 4, counting from 0)
     SetBit(8u, 0); -- 9
 ```
 
@@ -888,7 +1082,7 @@ SELECT
 
 The absolute value of the number.
 
-### Examples {#examples23}
+### Examples {#examples27}
 
 ```yql
 SELECT Abs(-123); -- 123
@@ -900,7 +1094,7 @@ SELECT Abs(-123); -- 123
 
 The reverse operation is [Unwrap](basic.md#optional-ops).
 
-### Examples {#examples24}
+### Examples {#examples28}
 
 ```yql
 SELECT
@@ -920,7 +1114,7 @@ Arguments:
 
 Reverse operation is [Just](basic.md#optional-ops).
 
-### Examples {#examples25}
+### Examples {#examples29}
 
 ```yql
 $value = Just("value");
@@ -932,7 +1126,7 @@ SELECT Unwrap($value, "Unexpected NULL for $value");
 
 `Nothing()`: Create an empty value for the specified [Optional](../types/optional.md) data type.
 
-### Examples {#examples26}
+### Examples {#examples30}
 
 ```yql
 SELECT
@@ -950,7 +1144,7 @@ Arguments:
 1. Type.
 2. Lambda function.
 
-### Examples {#examples27}
+### Examples {#examples31}
 
 ```yql
 $lambda = ($x) -> {
@@ -971,7 +1165,7 @@ SELECT $callables.0(10), $callables.1(true);
 
 `Unpickle()` is the inverse operation (deserialization), where with the first argument being the data type of the result and the second argument is the string with the result of `Pickle()` or `StablePickle()`.
 
-### Examples {#examples28}
+### Examples {#examples32}
 
 ```yql
 SELECT *
@@ -995,7 +1189,7 @@ Arguments:
 
 Result: a structure or tuple with the same number and naming of items as in the first argument, and with item data types determined by lambda results.
 
-### Examples {#examples29}
+### Examples {#examples33}
 
 ```yql
 SELECT *
@@ -1014,7 +1208,7 @@ Merges structures or tuples element-by-element. All arguments (one or more) must
  The result will be a structure or tuple, respectively.  
  Each item of the result is a tuple comprised of items taken from arguments.
 
-### Examples {#examples30}
+### Examples {#examples34}
 
 ```yql
 $one = <|k1:1, k2:2.0|>;
@@ -1067,7 +1261,7 @@ Arguments:
 The resulting factory can be used as the second parameter of the function [AGGREGATE_BY](aggregation.md#aggregate-by).  
  If the aggregate function is applied to two columns instead of one, as, for example, [MIN_BY](aggregation.md#max-min-by), then in [AGGREGATE_BY](aggregation.md#aggregate-by), the first argument passes a `Tuple` of two values. See more details in the description of the applicable aggregate function.
 
-### Examples {#examples31}
+### Examples {#examples35}
 
 ```yql
 $factory = AggregationFactory("MIN");
@@ -1085,7 +1279,7 @@ Arguments:
 1. Aggregation factory.
 2. A lambda function with one argument that converts an input item.
 
-### Examples {#examples32}
+### Examples {#examples36}
 
 ```yql
 $f = AggregationFactory("sum");
@@ -1105,7 +1299,7 @@ Arguments:
 1. Aggregation factory.
 2. A lambda function with one argument that converts the result.
 
-### Examples {#examples33}
+### Examples {#examples37}
 
 ```yql
 $f = AggregationFactory("sum");
@@ -1122,7 +1316,7 @@ Arguments:
 
 1. Aggregation factory.
 
-### Examples {#examples34}
+### Examples {#examples38}
 
 ```yql
 $i = AggregationFactory("AGGREGATE_LIST_DISTINCT");

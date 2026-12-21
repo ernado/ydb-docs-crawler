@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/dev/resource-consumption-management.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/dev/resource-consumption-management.md"
 description: "Пулы ресурсов позволяют изолировать ресурсы баз данных между выполняемыми запросами или же настраивать стратегии распределения ресурсов в случае переподписки (з"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Workload Manager — управление потреблением ресурсов
@@ -20,7 +20,9 @@ revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 2. Аналитики, которые выполняют ad hoc запросы.
 
 > [!WARNING]
-> Представленная функциональность для управления потреблением ресурсами находится в стадии Preview.
+> **Экспериментальная функциональность**
+>
+> Функциональность находится в разработке и по умолчанию выключена флагом [`enable_resource_pools`](../reference/configuration/feature_flags.md). Её поведение может измениться без сохранения обратной совместимости, а сама функциональность может так и не стать общедоступной. Включение флага может привести к ошибкам, нестабильной работе кластера или невозможности сменить версию YDB. Не включайте флаг в production-кластерах. [Подробнее](../reference/configuration/feature_flags.md#experimental).
 
 ## Создание пула ресурсов {#sozdanie-pula-resursov}
 
@@ -69,7 +71,7 @@ Issues:
 
 ### Распределение ресурсов в соответствии с RESOURCES_WEIGHT {#resources_weight}
 
-![resource_pools](https://ydb.tech/docs/docs-assets/ydb-platform--ydb/rev/780761e5730f9426e80edd01d9e643ba5ba3c423/ru/_assets/resources_weight.png)
+![resource_pools](https://ydb.tech/docs/docs-assets/ydb-platform--ydb/rev/628a039b250b8d43945fdb2f0dc5d8d3a757f1df/ru/_assets/resources_weight.png)
 
 Параметр `RESOURCES_WEIGHT` начинает работать только в случае переподписки и при наличии более одного пула ресурсов в системе. В текущей реализации `RESOURCES_WEIGHT` влияет только на распределение ресурсов `vCPU`. Когда в пуле ресурсов появляются запросы, он начинает участвовать в распределении ресурсов. Для этого в пулах происходит перерасчёт лимитов согласно алгоритму [Max-min fairness](https://en.wikipedia.org/wiki/Max-min_fairness). Само перераспределение ресурсов выполняется на каждом вычислительном узле индивидуально, как показано на рисунке выше.
 

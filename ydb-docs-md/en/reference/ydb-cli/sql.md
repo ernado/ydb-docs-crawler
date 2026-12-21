@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/ydb-cli/sql.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/sql.md"
 description: "You can use the ydb sql subcommand to execute an SQL query. The query can be of any type (DDL, DML, etc.) and can consist of several subqueries. The ydb sql sub"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Query execution
@@ -47,6 +47,12 @@ ydb sql --help
 ### Working with parameterized queries {#parameterized-query}
 
 For a detailed description with examples on how to use parameterized queries, see [Running parameterized queries](parameterized-query-execution.md).
+
+## Running a DDL script from a file {#schema-scripts}
+
+A file containing DDL statements can fail before script execution starts. With default settings, `ydb sql -f` rejects the entire file with a `Table name conflict` error if it contains a `CREATE TABLE` statement for an existing table with a different schema. Statements before and after the conflict do not create any tables. The existing table keeps its schema and data.
+
+Before rerunning the script, inspect affected tables with [`scheme describe`](commands/scheme-describe.md). Remove the creation statement for any table you need to preserve. To create the required tables, use [`CREATE TABLE IF NOT EXISTS`](../../yql/reference/syntax/create_table/index.md). If a name is already in use, verify the existing table's schema. `IF NOT EXISTS` skips creation without changing the schema.
 
 ## Examples
 

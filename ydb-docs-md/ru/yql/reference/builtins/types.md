@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/builtins/types.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/types.md"
 description: "Помимо обычных функций, которые работают с конкретными значениями (типа FIND, COALESCE), YQL поддерживает функции для работами с типами."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Функции для работы с типами данных
@@ -275,7 +275,7 @@ SELECT FormatType(CallableType(
 )); -- Callable<(String,[Int64?])->Double>
 ```
 
-## GenericType, UnitType и VoidType {#generictype}
+## GenericType, UnitType, VoidType, NullType, EmptyListType, EmptyDictType {#generictype}
 
 ### Сигнатура {#signatura14}
 
@@ -283,6 +283,9 @@ SELECT FormatType(CallableType(
 GenericType()->тип
 UnitType()->тип
 VoidType()->тип
+NullType()->тип
+EmptyListType()->тип
+EmptyDictType()->тип
 ```
 
 Возвращают одноименные [специальные типы данных](../types/special.md). Аргументов нет, так как они не параметризуются.
@@ -293,9 +296,29 @@ VoidType()->тип
 SELECT FormatType(VoidType()); -- Void
 ```
 
-## OptionalItemType, ListItemType и StreamItemType {#optionalitemtype}
+## LinearType, DynamicLinearType {#lineartype}
+
+Для работы с линейными значениями проверьте [версию языка, выбранную сервером](../types/linear.md). Используйте версию не ниже указанной для вызываемой функции.
 
 ### Сигнатура {#signatura15}
+
+```yql
+LinearType(Type)->линейный тип, параметризуемый заданным типом
+```
+
+Функции доступны начиная с версии [YQL 2025.04](https://github.com/ydb-platform/ydb/blob/7402b1bc5fce2db81cb0d8a2248dfa0fdf7c6751/yql/essentials/docs/ru/changelog/2025.04.md).  
+ Возвращает [линейный](../types/linear.md) тип.
+
+### Примеры {#primery14}
+
+```yql
+SELECT FormatType(LinearType(ResourceType("Foo"))); -- Linear<Resource<'Foo'>>
+SELECT FormatType(DynamicLinearType(ResourceType("Foo"))); -- DynamicLinear<Resource<'Foo'>>
+```
+
+## OptionalItemType, ListItemType и StreamItemType {#optionalitemtype}
+
+### Сигнатура {#signatura16}
 
 ```yql
 OptionalItemType(OptionalType)->тип элемента опционального типа
@@ -307,7 +330,7 @@ StreamItemType(StreamType)->тип элемента потокового тип�
 
 Если этим функциям передается хендл типа, то выполняют действие, обратное [OptionalTypeHandle](types.md#optionaltypehandle), [ListTypeHandle](types.md#list-stream-typehandle) и [StreamTypeHandle](types.md#list-stream-typehandle) - возвращают хендл типа элемента по хендлу типа соответствующего контейнера.
 
-### Примеры {#primery14}
+### Примеры {#primery15}
 
 ```yql
 SELECT FormatType(ListItemType(
@@ -321,9 +344,37 @@ SELECT FormatType(ListItemType(
 )); -- Int32
 ```
 
+## LinearItemType
+
+### Сигнатура {#signatura17}
+
+```yql
+LinearItemType(LinearType)->тип параметра линейного типа
+LinearItemType(DynamicLinearType)->тип параметра линейного типа
+```
+
+Функции доступны начиная с версии [YQL 2025.04](https://github.com/ydb-platform/ydb/blob/7402b1bc5fce2db81cb0d8a2248dfa0fdf7c6751/yql/essentials/docs/ru/changelog/2025.04.md).  
+ Если этим функциям передается тип, то они выполняют действие, обратное [LinearType](types.md#lineartype) или [DynamicLinearType](types.md#lineartype) — возвращают тип параметра линейного типа.
+
+Если этим функциям передается хендл типа, то выполняют действие, обратное [LinearTypeHandle](types.md#lineartypehandle) или [DynamicLinearTypeHandle](types.md#lineartypehandle) — возвращают хендл типа параметра по хендлу линейного типа.
+
+### Примеры {#primery16}
+
+```yql
+SELECT FormatType(LinearItemType(
+  ParseType("Linear<Int32>")
+)); -- Int32
+```
+
+```yql
+SELECT FormatType(LinearItemType(
+  ParseTypeHandle("Linear<Int32>")
+)); -- Int32
+```
+
 ## DictKeyType и DictPayloadType {#dictkeytype}
 
-### Сигнатура {#signatura16}
+### Сигнатура {#signatura18}
 
 ```yql
 DictKetType(DictType)->тип ключа словаря
@@ -332,7 +383,7 @@ DictPayloadType(DictType)->тип значения словаря
 
 Возвращают тип ключа или значения по типу словаря.
 
-### Примеры {#primery15}
+### Примеры {#primery17}
 
 ```yql
 SELECT FormatType(DictKeyType(
@@ -342,7 +393,7 @@ SELECT FormatType(DictKeyType(
 
 ## TupleElementType
 
-### Сигнатура {#signatura17}
+### Сигнатура {#signatura19}
 
 ```yql
 TupleElementType(TupleType, String)->тип элемента кортежа
@@ -350,7 +401,7 @@ TupleElementType(TupleType, String)->тип элемента кортежа
 
 Возвращает тип элемента кортежа по типу кортежа и индексу элемента (индекс с нуля).
 
-### Примеры {#primery16}
+### Примеры {#primery18}
 
 ```yql
 SELECT FormatType(TupleElementType(
@@ -360,7 +411,7 @@ SELECT FormatType(TupleElementType(
 
 ## StructMemberType
 
-### Сигнатура {#signatura18}
+### Сигнатура {#signatura20}
 
 ```yql
 StructMemberType(StructType, String)->тип элемента структуры
@@ -368,7 +419,7 @@ StructMemberType(StructType, String)->тип элемента структуры
 
 Возвращает тип элемента структуры по типу структуры и имени элемента.
 
-### Примеры {#primery17}
+### Примеры {#primery19}
 
 ```yql
 SELECT FormatType(StructMemberType(
@@ -378,7 +429,7 @@ SELECT FormatType(StructMemberType(
 
 ## CallableResultType и CallableArgumentType {#callableresulttype}
 
-### Сигнатура {#signatura19}
+### Сигнатура {#signatura21}
 
 ```yql
 CallableResultType(CallableType)->тип результата вызываемого значения
@@ -387,7 +438,7 @@ CallableArgumentType(CallableType, Uint32)->тип аругмента вызыв
 
 `CallableResultType` возвращает тип результата по типу вызываемого значения, а `CallableArgumentType` — тип аргумента по типу вызываемого значения и его индексу (индекс с нуля).
 
-### Примеры {#primery18}
+### Примеры {#primery20}
 
 ```yql
 $callable_type = ParseType("(String,Bool)->Double");
@@ -402,7 +453,7 @@ FormatType(CallableArgumentType(
 
 ## VariantUnderlyingType
 
-### Сигнатура {#signatura20}
+### Сигнатура {#signatura22}
 
 ```yql
 VariantUnderlyingType(VariantType)->низлежащий тип варианта
@@ -412,7 +463,7 @@ VariantUnderlyingType(VariantType)->низлежащий тип варианта
 
 Если этой функции передается хендл типа, то она выполняет действие, обратное [VariantTypeHandle](types.md#varianttypehandle) — возвращает хендл низлежащего типа по хендлу типа варианта.
 
-### Примеры {#primery19}
+### Примеры {#primery21}
 
 ```yql
 SELECT FormatType(VariantUnderlyingType(
@@ -440,13 +491,13 @@ FormatType(VariantUnderlyingType(
 
 Получение хендла типа из типа, переданного в аргумент.
 
-#### Сигнатура {#signatura21}
+#### Сигнатура {#signatura23}
 
 ```yql
 TypeHandle(Type)->хэндл типа
 ```
 
-#### Примеры {#primery20}
+#### Примеры {#primery22}
 
 ```yql
 SELECT FormatType(TypeHandle(TypeOf("foo")));  -- String
@@ -454,7 +505,7 @@ SELECT FormatType(TypeHandle(TypeOf("foo")));  -- String
 
 ### EvaluateType
 
-#### Сигнатура {#signatura22}
+#### Сигнатура {#signatura24}
 
 ```yql
 EvaluateType(TypeHandle)->тип
@@ -462,7 +513,7 @@ EvaluateType(TypeHandle)->тип
 
 Получение типа из хендла типа, переданного в аргумент. Функция вычисляется до начала основного расчета, как и [EvaluateExpr](basic.md#evaluate_expr_atom).
 
-#### Примеры {#primery21}
+#### Примеры {#primery23}
 
 ```yql
 SELECT FormatType(EvaluateType(TypeHandle(TypeOf("foo"))));  -- String
@@ -470,7 +521,7 @@ SELECT FormatType(EvaluateType(TypeHandle(TypeOf("foo"))));  -- String
 
 ### ParseTypeHandle
 
-#### Сигнатура {#signatura23}
+#### Сигнатура {#signatura25}
 
 ```yql
 ParseTypeHandle(String)->хэндл типа
@@ -478,7 +529,7 @@ ParseTypeHandle(String)->хэндл типа
 
 Построение хендла типа по строке с его описанием. [Документация по её формату](../types/type_string.md).
 
-#### Примеры {#primery22}
+#### Примеры {#primery24}
 
 ```yql
 SELECT FormatType(ParseTypeHandle("List<Int32>"));  -- List<int32>
@@ -486,7 +537,7 @@ SELECT FormatType(ParseTypeHandle("List<Int32>"));  -- List<int32>
 
 ### TypeKind
 
-#### Сигнатура {#signatura24}
+#### Сигнатура {#signatura26}
 
 ```yql
 TypeKind(TypeHandle)->String
@@ -494,7 +545,7 @@ TypeKind(TypeHandle)->String
 
 Получение названия верхнего уровня типа из хендла типа, переданного в аргумент.
 
-#### Примеры {#primery23}
+#### Примеры {#primery25}
 
 ```yql
 SELECT TypeKind(TypeHandle(TypeOf("foo")));  -- Data
@@ -503,7 +554,7 @@ SELECT TypeKind(ParseTypeHandle("List<Int32>"));  -- List
 
 ### DataTypeComponents
 
-#### Сигнатура {#signatura25}
+#### Сигнатура {#signatura27}
 
 ```yql
 DataTypeComponents(DataTypeHandle)->List<String>
@@ -511,7 +562,7 @@ DataTypeComponents(DataTypeHandle)->List<String>
 
 Получение названия и параметров [примитивного типа данных](../types/primitive.md) из хендла примитивного типа, переданного в аргумент. Обратная функция - [DataTypeHandle](types.md#datatypehandle).
 
-#### Примеры {#primery24}
+#### Примеры {#primery26}
 
 ```yql
 SELECT DataTypeComponents(TypeHandle(TypeOf("foo")));  -- ["String"]
@@ -520,7 +571,7 @@ SELECT DataTypeComponents(ParseTypeHandle("Decimal(4,1)"));  -- ["Decimal", "4",
 
 ### DataTypeHandle
 
-#### Сигнатура {#signatura26}
+#### Сигнатура {#signatura28}
 
 ```yql
 DataTypeHandle(List<String>)->хэндл примитивного типа данных
@@ -528,7 +579,7 @@ DataTypeHandle(List<String>)->хэндл примитивного типа да�
 
 Построение хендла [примитивного типа данных](../types/primitive.md) из его названия и параметров, переданных списком в аргумент. Обратная функция - [DataTypeComponents](types.md#datatypecomponents).
 
-#### Примеры {#primery25}
+#### Примеры {#primery27}
 
 ```yql
 SELECT FormatType(DataTypeHandle(
@@ -542,7 +593,7 @@ SELECT FormatType(DataTypeHandle(
 
 ### OptionalTypeHandle
 
-#### Сигнатура {#signatura27}
+#### Сигнатура {#signatura29}
 
 ```yql
 OptionalTypeHandle(TypeHandle)->хэндл опционального типа
@@ -550,7 +601,7 @@ OptionalTypeHandle(TypeHandle)->хэндл опционального типа
 
 Добавляет в переданный хендл типа возможность содержать `NULL`.
 
-#### Примеры {#primery26}
+#### Примеры {#primery28}
 
 ```yql
 SELECT FormatType(OptionalTypeHandle(
@@ -560,7 +611,7 @@ SELECT FormatType(OptionalTypeHandle(
 
 ### PgTypeName
 
-#### Сигнатура {#signatura28}
+#### Сигнатура {#signatura30}
 
 ```yql
 PgTypeName(PgTypeHandle)->String
@@ -568,7 +619,7 @@ PgTypeName(PgTypeHandle)->String
 
 Получение имени PostgreSQL типа из хендла типа, переданного в аргумент. Обратная функция - [PgTypeHandle](types.md#pgtypehandle).
 
-#### Примеры {#primery27}
+#### Примеры {#primery29}
 
 ```yql
 SELECT PgTypeName(ParseTypeHandle("pgint4")); -- int4
@@ -576,7 +627,7 @@ SELECT PgTypeName(ParseTypeHandle("pgint4")); -- int4
 
 ### PgTypeHandle
 
-#### Сигнатура {#signatura29}
+#### Сигнатура {#signatura31}
 
 ```yql
 PgTypeHandle(String)->хендл типа
@@ -584,7 +635,7 @@ PgTypeHandle(String)->хендл типа
 
 Построение хендла типа по имени PostgreSQL типа, переданного в аргумент. Обратная функция - [PgTypeName](types.md#pgtypename).
 
-#### Примеры {#primery28}
+#### Примеры {#primery30}
 
 ```yql
 SELECT FormatType(PgTypeHandle("int4")); -- pgint4
@@ -592,7 +643,7 @@ SELECT FormatType(PgTypeHandle("int4")); -- pgint4
 
 ### ListTypeHandle и StreamTypeHandle {#list-stream-typehandle}
 
-#### Сигнатура {#signatura30}
+#### Сигнатура {#signatura32}
 
 ```yql
 ListTypeHandle(TypeHandle)->хэндл списочного типа
@@ -601,7 +652,7 @@ StreamTypeHandle(TypeHandle)->хэндл потокового типа
 
 Строит хендл типа списка или потока по переданному хендлу типа элемента.
 
-#### Примеры {#primery29}
+#### Примеры {#primery31}
 
 ```yql
 SELECT FormatType(ListTypeHandle(
@@ -609,9 +660,9 @@ SELECT FormatType(ListTypeHandle(
 )); -- List<Bool>
 ```
 
-### EmptyListTypeHandle и EmptyDictTypeHandle {#emptylisttypehandle-i-emptydicttypehandle}
+### EmptyListTypeHandle и EmptyDictTypeHandle {#empty-list-dict-type-handle}
 
-#### Сигнатура {#signatura31}
+#### Сигнатура {#signatura33}
 
 ```yql
 EmptyListTypeHandle()->хэндл типа пустого списка
@@ -620,7 +671,7 @@ EmptyDictTypeHandle()->хэндл типа пустого словаря
 
 Строит хендл типа пустого списка или словаря.
 
-#### Примеры {#primery30}
+#### Примеры {#primery32}
 
 ```yql
 SELECT FormatType(EmptyListTypeHandle()); -- EmptyList
@@ -628,7 +679,7 @@ SELECT FormatType(EmptyListTypeHandle()); -- EmptyList
 
 ### TupleTypeComponents
 
-#### Сигнатура {#signatura32}
+#### Сигнатура {#signatura34}
 
 ```yql
 TupleTypeComponents(TupleTypeHandle)->List<TypeHandle>
@@ -636,7 +687,7 @@ TupleTypeComponents(TupleTypeHandle)->List<TypeHandle>
 
 Получение списка хендлов типов элементов из хендла типа кортежа, переданного в аргумент. Обратная функция - [TupleTypeHandle](types.md#tupletypehandle).
 
-#### Примеры {#primery31}
+#### Примеры {#primery33}
 
 ```yql
 SELECT ListMap(
@@ -651,7 +702,7 @@ SELECT ListMap(
 
 ### TupleTypeHandle
 
-#### Сигнатура {#signatura33}
+#### Сигнатура {#signatura35}
 
 ```yql
 TupleTypeHandle(List<TypeHandle>)->хэндл типа кортежа
@@ -659,7 +710,7 @@ TupleTypeHandle(List<TypeHandle>)->хэндл типа кортежа
 
 Построение хендла типа кортежа из хендлов типов элементов, переданных списком в аргумент. Обратная функция - [TupleTypeComponents](types.md#tupletypecomponents).
 
-#### Примеры {#primery32}
+#### Примеры {#primery34}
 
 ```yql
 SELECT FormatType(
@@ -674,7 +725,7 @@ SELECT FormatType(
 
 ### StructTypeComponents
 
-#### Сигнатура {#signatura34}
+#### Сигнатура {#signatura36}
 
 ```yql
 StructTypeComponents(StructTypeHandle)->List<Struct<Name:String, Type:TypeHandle>>
@@ -682,7 +733,7 @@ StructTypeComponents(StructTypeHandle)->List<Struct<Name:String, Type:TypeHandle
 
 Получение списка хендлов типов элементов и их имен из хендла типа структуры, переданного в аргумент. Обратная функция - [StructTypeHandle](types.md#structtypehandle).
 
-#### Примеры {#primery33}
+#### Примеры {#primery35}
 
 ```yql
 SELECT ListMap(
@@ -700,7 +751,7 @@ SELECT ListMap(
 
 ### StructTypeHandle
 
-#### Сигнатура {#signatura35}
+#### Сигнатура {#signatura37}
 
 ```yql
 StructTypeHandle(List<Struct<Name:String, Type:TypeHandle>>)->хэндл типа структуры
@@ -708,7 +759,7 @@ StructTypeHandle(List<Struct<Name:String, Type:TypeHandle>>)->хэндл тип�
 
 Построение хендла типа структуры из хендлов типов элементов и имен, переданных списком в аргумент. Обратная функция - [StructTypeComponents](types.md#structtypecomponents).
 
-#### Примеры {#primery34}
+#### Примеры {#primery36}
 
 ```yql
 SELECT FormatType(
@@ -723,7 +774,7 @@ SELECT FormatType(
 
 ### DictTypeComponents
 
-#### Сигнатура {#signatura36}
+#### Сигнатура {#signatura38}
 
 ```yql
 DictTypeComponents(DictTypeHandle)->Struct<Key:TypeHandle, Payload:TypeHandle>
@@ -731,7 +782,7 @@ DictTypeComponents(DictTypeHandle)->Struct<Key:TypeHandle, Payload:TypeHandle>
 
 Получение хендла типа-ключа и хендла типа-значения - из хендла типа словаря, переданного в аргумент. Обратная функция - [DictTypeHandle](types.md#dicttypehandle).
 
-#### Примеры {#primery35}
+#### Примеры {#primery37}
 
 ```yql
 $d = DictTypeComponents(ParseTypeHandle("Dict<Int32,String>"));
@@ -743,7 +794,7 @@ SELECT
 
 ### DictTypeHandle
 
-#### Сигнатура {#signatura37}
+#### Сигнатура {#signatura39}
 
 ```yql
 DictTypeHandle(TypeHandle, TypeHandle)->хэндл типа словаря
@@ -751,7 +802,7 @@ DictTypeHandle(TypeHandle, TypeHandle)->хэндл типа словаря
 
 Построение хендла типа словаря из хендла типа-ключа и хендла типа-значения, переданных в аргументы. Обратная функция - [DictTypeComponents](types.md#dicttypecomponents).
 
-#### Примеры {#primery36}
+#### Примеры {#primery38}
 
 ```yql
 SELECT FormatType(
@@ -764,7 +815,7 @@ SELECT FormatType(
 
 ### ResourceTypeTag
 
-#### Сигнатура {#signatura38}
+#### Сигнатура {#signatura40}
 
 ```yql
 ResourceTypeTag(ResourceTypeHandle)->String
@@ -772,7 +823,7 @@ ResourceTypeTag(ResourceTypeHandle)->String
 
 Получение тега из хендла типа ресурса, переданного в аргумент. Обратная функция - [ResourceTypeHandle](types.md#resourcetypehandle).
 
-#### Примеры {#primery37}
+#### Примеры {#primery39}
 
 ```yql
 SELECT ResourceTypeTag(ParseTypeHandle("Resource<foo>")); -- foo
@@ -780,7 +831,7 @@ SELECT ResourceTypeTag(ParseTypeHandle("Resource<foo>")); -- foo
 
 ### ResourceTypeHandle
 
-#### Сигнатура {#signatura39}
+#### Сигнатура {#signatura41}
 
 ```yql
 ResourceTypeHandle(String)->хэндл типа ресурса
@@ -788,7 +839,7 @@ ResourceTypeHandle(String)->хэндл типа ресурса
 
 Построение хендла типа ресурса по значению тега, переданного в аргумент. Обратная функция - [ResourceTypeTag](types.md#resourcetypetag).
 
-#### Примеры {#primery38}
+#### Примеры {#primery40}
 
 ```yql
 SELECT FormatType(ResourceTypeHandle("foo")); -- Resource<'foo'>
@@ -796,7 +847,7 @@ SELECT FormatType(ResourceTypeHandle("foo")); -- Resource<'foo'>
 
 ### TaggedTypeComponents
 
-#### Сигнатура {#signatura40}
+#### Сигнатура {#signatura42}
 
 ```yql
 TaggedTypeComponents(TaggedTypeHandle)->Struct<Base:TypeHandle, Tag:String>
@@ -804,7 +855,7 @@ TaggedTypeComponents(TaggedTypeHandle)->Struct<Base:TypeHandle, Tag:String>
 
 Получение тега и базового типа из хендла декорированного типа, переданного в аргумент. Обратная функция - [TaggedTypeHandle](types.md#taggedtypehandle).
 
-#### Примеры {#primery39}
+#### Примеры {#primery41}
 
 ```yql
 $t = TaggedTypeComponents(ParseTypeHandle("Tagged<Int32,foo>"));
@@ -814,7 +865,7 @@ SELECT FormatType($t.Base), $t.Tag; -- Int32, foo
 
 ### TaggedTypeHandle
 
-#### Сигнатура {#signatura41}
+#### Сигнатура {#signatura43}
 
 ```yql
 TaggedTypeHandle(TypeHandle, String)->хэндл декорированного типа
@@ -822,7 +873,7 @@ TaggedTypeHandle(TypeHandle, String)->хэндл декорированного 
 
 Построение хендла декорированного типа по хендлу базового типа и имени тега, переданных в аргументах. Обратная функция - [TaggedTypeComponents](types.md#taggedtypecomponents).
 
-#### Примеры {#primery40}
+#### Примеры {#primery42}
 
 ```yql
 SELECT FormatType(TaggedTypeHandle(
@@ -832,7 +883,7 @@ SELECT FormatType(TaggedTypeHandle(
 
 ### VariantTypeHandle
 
-#### Сигнатура {#signatura42}
+#### Сигнатура {#signatura44}
 
 ```yql
 VariantTypeHandle(StructTypeHandle)->хэндл типа варианта над структурой
@@ -841,7 +892,7 @@ VariantTypeHandle(TupleTypeHandle)->хэндл типа варианта над 
 
 Построение хендла типа варианта по хендлу низлежащего типа, переданного в аргумент. Обратная функция - [VariantUnderlyingType](types.md#variantunderlyingtype).
 
-#### Примеры {#primery41}
+#### Примеры {#primery43}
 
 ```yql
 SELECT FormatType(VariantTypeHandle(
@@ -849,9 +900,9 @@ SELECT FormatType(VariantTypeHandle(
 )); -- Variant<Int32, String>
 ```
 
-### VoidTypeHandle и NullTypeHandle {#voidtypehandle-i-nulltypehandle}
+### VoidTypeHandle и NullTypeHandle {#void-null-type-handle}
 
-#### Сигнатура {#signatura43}
+#### Сигнатура {#signatura45}
 
 ```yql
 VoidTypeHandle()->хэндл типа Void
@@ -860,7 +911,7 @@ NullTypeHandle()->хэндл типа Null
 
 Построение хендла типов Void и Null соответственно.
 
-#### Примеры {#primery42}
+#### Примеры {#primery44}
 
 ```yql
 SELECT FormatType(VoidTypeHandle()); -- Void
@@ -869,7 +920,7 @@ SELECT FormatType(NullTypeHandle()); -- Null
 
 ### CallableTypeComponents
 
-#### Сигнатура {#signatura44}
+#### Сигнатура {#signatura46}
 
 ```yql
 CallableTypeComponents(CallableTypeHandle)->
@@ -886,7 +937,7 @@ Struct<
 
 Получение описания хендла типа вызываемого значения, переданного в аргумент. Обратная функция - [CallableTypeHandle](types.md#callabletypehandle).
 
-#### Примеры {#primery43}
+#### Примеры {#primery45}
 
 ```yql
 $formatArgument = ($x) -> {
@@ -918,7 +969,7 @@ SELECT $formatCallable(
 
 ### CallableArgument
 
-#### Сигнатура {#signatura45}
+#### Сигнатура {#signatura47}
 
 ```yql
 CallableArgument(TypeHandle, [String, [List<String>]])->Struct<Flags:List<String>,Name:String,Type:TypeHandle>
@@ -932,7 +983,7 @@ CallableArgument(TypeHandle, [String, [List<String>]])->Struct<Flags:List<String
 
 ### CallableTypeHandle
 
-#### Сигнатура {#signatura46}
+#### Сигнатура {#signatura48}
 
 ```yql
 CallableTypeHandle(TypeHandle, List<Struct<Flags:List<String>,Name:String,Type:TypeHandle>>, [Uint32, [String]])->хэндл типа вызываемого значения
@@ -947,7 +998,7 @@ CallableTypeHandle(TypeHandle, List<Struct<Flags:List<String>,Name:String,Type:T
 
 Обратная функция - [CallableTypeComponents](types.md#callabletypecomponents).
 
-#### Примеры {#primery44}
+#### Примеры {#primery46}
 
 ```yql
 SELECT FormatType(
@@ -964,7 +1015,7 @@ SELECT FormatType(
 
 ### LambdaArgumentsCount
 
-#### Сигнатура {#signatura47}
+#### Сигнатура {#signatura49}
 
 ```yql
 LambdaArgumentsCount(LambdaFunction)->Uint32
@@ -972,7 +1023,7 @@ LambdaArgumentsCount(LambdaFunction)->Uint32
 
 Получение количества аргументов в лямбда-функции.
 
-#### Примеры {#primery45}
+#### Примеры {#primery47}
 
 ```yql
 SELECT LambdaArgumentsCount(($x, $y)->($x+$y))
@@ -981,7 +1032,7 @@ SELECT LambdaArgumentsCount(($x, $y)->($x+$y))
 
 ### LambdaOptionalArgumentsCount
 
-#### Сигнатура {#signatura48}
+#### Сигнатура {#signatura50}
 
 ```yql
 LambdaOptionalArgumentsCount(LambdaFunction)->Uint32
@@ -989,9 +1040,29 @@ LambdaOptionalArgumentsCount(LambdaFunction)->Uint32
 
 Получение количества опциональных аргументов в лямбда-функции.
 
-#### Примеры {#primery46}
+#### Примеры {#primery48}
 
 ```yql
 SELECT LambdaOptionalArgumentsCount(($x, $y, $z?)->(if($x,$y,$z)))
 ; -- 1
+```
+
+### LinearTypeHandle и DynamicLinearTypeHandle {#lineartypehandle}
+
+#### Сигнатура {#signatura51}
+
+```yql
+LinearTypeHandle(TypeHandle)->хэндл статического линейного типа
+DynamicLinearTypeHandle(TypeHandle)->хэндл динамического линейного типа
+```
+
+Функции доступны начиная с версии [YQL 2025.04](https://github.com/ydb-platform/ydb/blob/7402b1bc5fce2db81cb0d8a2248dfa0fdf7c6751/yql/essentials/docs/ru/changelog/2025.04.md).  
+ Функции строят хендл статического или динамического линейного типа по переданному хендлу типа параметра.
+
+#### Примеры {#primery49}
+
+```yql
+SELECT FormatType(LinearTypeHandle(
+    TypeHandle(DataType("Bool"))
+)); -- Linear<Bool>
 ```

@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/udf/list/datetime.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/udf/list/datetime.md"
 description: "Модуль DateTime предоставляет набор функций для работы с датами и временем в YDB. Они поддерживают все доступные типы данных временных меток и интервалов как с"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # DateTime
@@ -133,6 +133,8 @@ SELECT
 
 Обновление одной или нескольких компонент во [внутреннем представлении](datetime.md#resource). Возвращает либо обновлённую копию, либо `NULL`, если после обновления получается некорректная дата или возникают другие противоречия.
 
+`Timezone` можно передать только как именованный аргумент.
+
 ### Список функций {#spisok-funkcij3}
 
 ```yql
@@ -176,11 +178,43 @@ SELECT
 ### Список функций {#spisok-funkcij5}
 
 - `DateTime::ToSeconds(Date/Datetime/Timestamp/TzDate/TzDatetime/TzTimestamp{Flags:AutoMap}) -> Uint32`;
-- `DateTime::ToSeconds(Date32/Datetime64/Timestamp64/TzDate32/TzDatetime64/TzTimestamp64{Flags:AutoMap}) -> Int64`;
-- `DateTime::ToMilliseconds(Date/Datetime/Timestamp/TzDate/TzDatetime/TzTimestamp{Flags:AutoMap}) -> Uint64`;
-- `DateTime::ToMilliseconds(Date32/Datetime64/Timestamp64/TzDate32/TzDatetime64/TzTimestamp64{Flags:AutoMap}) -> Int64`;
-- `DateTime::ToMicroseconds(Date/Datetime/Timestamp/TzDate/TzDatetime/TzTimestamp{Flags:AutoMap}) -> Uint64`;
-- `DateTime::ToMicroseconds(Date32/Datetime64/Timestamp64/TzDate32/TzDatetime64/TzTimestamp64{Flags:AutoMap}) -> Int64`.
+-
+
+```text
+DateTime::ToSeconds(
+Date32/Datetime64/Timestamp64/TzDate32/TzDatetime64/TzTimestamp64{Flags:AutoMap})
+-> Int64;
+```
+
+-
+
+```text
+DateTime::ToMilliseconds(Date/Datetime/Timestamp/TzDate/TzDatetime/TzTimestamp{Flags:AutoMap})
+-> Uint64;
+```
+
+-
+
+```text
+DateTime::ToMilliseconds(
+Date32/Datetime64/Timestamp64/TzDate32/TzDatetime64/TzTimestamp64{Flags:AutoMap})
+-> Int64;
+```
+
+-
+
+```text
+DateTime::ToMicroseconds(Date/Datetime/Timestamp/TzDate/TzDatetime/TzTimestamp{Flags:AutoMap})
+-> Uint64;
+```
+
+-
+
+```text
+DateTime::ToMicroseconds(
+Date32/Datetime64/Timestamp64/TzDate32/TzDatetime64/TzTimestamp64{Flags:AutoMap})
+-> Int64.
+```
 
 ### Примеры {#primery3}
 
@@ -343,7 +377,14 @@ SELECT
 
 ### Список функций {#spisok-funkcij9}
 
-- `DateTime::Format(String, alwaysWriteFractionalSeconds:Bool?) -> (Resource<TM64>{Flags:AutoMap}) -> String`
+-
+
+```text
+DateTime::Format(String, [AlwaysWriteFractionalSeconds:Bool?, WriteOffsetWithColon:Bool?])
+-> (Resource<TM64>{Flags:AutoMap}) -> String
+```
+
+Параметр `WriteOffsetWithColon` доступен в YDB 26.1 начиная с версии YQL 2025.01 при настройках сервера по умолчанию.
 
 Поддерживается множество спецификаторов для строки форматирования:
 
@@ -353,8 +394,8 @@ SELECT
 - `%d` — день, 2 цифры;
 - `%H` - час 2 цифры;
 - `%M` - минуты 2 цифры;
-- `%S` — секунды, 2 цифры или `XX.XXXXXX`, если есть микросекунды (и только если флаг `alwaysWriteFractionalSeconds` не установлен в `True`);
-- `%z` — `+hhmm` или `-hhmm`;
+- `%S`: секунды, 2 цифры. При ненулевых микросекундах добавляется дробная часть до 6 цифр. Если `AlwaysWriteFractionalSeconds` равен `True`, дробная часть всегда содержит ровно 6 цифр, включая `.000000` для целых секунд;
+- `%z`: `+hhmm` или `-hhmm` по умолчанию; `+hh:mm` или `-hh:mm`, если `WriteOffsetWithColon` равен `True`.
 - `%Z` - IANA имя таймзоны;
 - `%b` - короткое трехбуквенное английское название месяца (Jan);
 - `%B` - полное английское название месяца (January).
@@ -375,10 +416,16 @@ SELECT
 
 Парсит строку во внутреннее представление с использованием произвольной строки форматирования. Для незаполненных полей используются значения по умолчанию. При возникновении ошибок возвращается `NULL`.
 
+В этой версии при повторном использовании одного парсера `Parse` или `Parse64` значение `Z` может сохранить смещение от предыдущей строки. Перед разбором нормализуйте обозначение UTC `Z` в числовое смещение `+00:00`.
+
 ### Список функций {#spisok-funkcij10}
 
 - `DateTime::Parse(String) -> (String{Flags:AutoMap}) -> Resource<TM>?`;
 - `DateTime::Parse64(String) -> (String{Flags:AutoMap}) -> Resource<TM64>?`.
+
+Спецификатор `%z` в `DateTime::Parse` и `DateTime::Parse64` доступен начиная с версии [YQL 2025.05](https://github.com/ydb-platform/ydb/blob/7402b1bc5fce2db81cb0d8a2248dfa0fdf7c6751/yql/essentials/docs/ru/changelog/2025.05.md#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F-%D0%B2-%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B5-datetime-datetime-module).
+
+Спецификаторы `%z` и `%Z` нельзя совмещать в одной строке формата разбора: такое сочетание приводит к ошибке при построении парсера, а не к результату `NULL` при разборе входной строки.
 
 Реализованные спецификаторы:
 
@@ -389,6 +436,7 @@ SELECT
 - `%H` — час, 2 цифры;
 - `%M` — минуты, 2 цифры;
 - `%S` — секунды, могут включать микросекунды в форматах от `XX` до `XX.XXXXXX`;
+- `%z`: смещение часового пояса в формате `±hh:mm`, `±hhmm` или `±hh`. Также принимается `Z`.
 - `%Z` — имя таймзоны в формате IANA (например, GMT);
 - `%b` — короткое трёхбуквенное регистронезависимое английское название месяца (например, Jan).
 - `%B` - полное регистронезависимое английское название месяца (January).

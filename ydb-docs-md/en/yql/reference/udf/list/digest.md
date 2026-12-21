@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/udf/list/digest.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/udf/list/digest.md"
 description: "A set of commonly used hash functions. List of functions. Digest::Crc32c(String{Flags::AutoMap}) -> Uint32."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Digest
@@ -42,6 +42,7 @@ A set of commonly used hash functions.
 - `Digest::SuperFastHash(String{Flags:AutoMap}) -> Uint32`
 - `Digest::Sha1(String{Flags:AutoMap}) -> String`
 - `Digest::Sha256(String{Flags:AutoMap}) -> String`
+- `Digest::Sha512(String{Flags:AutoMap}) -> String` Added in the version [YQL 2025.03](https://github.com/ydb-platform/ydb/blob/7402b1bc5fce2db81cb0d8a2248dfa0fdf7c6751/yql/essentials/docs/en/changelog/2025.03.md)
 - `Digest::IntHash64(Uint64{Flags:AutoMap}) -> Uint64`
 - `Digest::XXH3(String{Flags:AutoMap}) -> Uint64`
 - `Digest::XXH3_128(String{Flags:AutoMap}) -> Tuple<Uint64,Uint64>`

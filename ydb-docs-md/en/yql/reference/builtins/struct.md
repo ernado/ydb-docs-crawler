@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/builtins/struct.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/struct.md"
 description: "TryMember. Trying to get a field from the structure. If it's not found among the fields or null in the structure value, use the default value. Arguments:"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Functions for structures
@@ -84,6 +84,30 @@ SELECT
   ) AS ab;
 ```
 
+## ReplaceMember
+
+Changing the field in the structure, including changing its type. If it is necessary to change several fields, it is preferable to use [RemoveMembers](struct.md#removemembers) and [ExpandStruct](struct.md#expandstruct).
+
+If the entered field does not exist, an error is returned.
+
+Arguments:
+
+1. struct - the original structure;
+2. key - the name of the field;
+3. new_value - a new value of the field.
+
+### Examples {#examples2}
+
+```yql
+$struct = <|a:1, b:2|>;
+SELECT
+  ReplaceMember(
+    $struct,
+    "b",
+    "foo"
+  ) AS ab; -- ("a": 1, "b": "foo")
+```
+
 ## RemoveMember
 
 Removing a field from the structure.
@@ -95,7 +119,7 @@ Arguments:
 1. Source structure.
 2. Field name.
 
-### Examples {#examples2}
+### Examples {#examples3}
 
 ```yql
 $struct = <|a:1, b:2|>;
@@ -117,7 +141,7 @@ Arguments:
 1. Source structure.
 2. Field name.
 
-### Examples {#examples3}
+### Examples {#examples4}
 
 ```yql
 $struct = <|a:1, b:2|>;
@@ -139,7 +163,7 @@ Arguments:
 1. Source structure.
 2. List of field names.
 
-### Examples {#examples4}
+### Examples {#examples5}
 
 ```yql
 $struct = <|a:1, b:2, c:3|>;
@@ -161,7 +185,7 @@ Arguments:
 1. Source structure.
 2. List of field names.
 
-### Examples {#examples5}
+### Examples {#examples6}
 
 ```yql
 $struct = <|a:1, b:2, c:3|>;
@@ -183,7 +207,7 @@ Arguments:
 1. Source structure.
 2. List of field names.
 
-### Examples {#examples6}
+### Examples {#examples7}
 
 ```yql
 $struct = <|a:1, b:2, c:3|>;
@@ -202,7 +226,7 @@ If the resulting field set contains duplicate values, an error is returned.
 
 Arguments: two or more structures.
 
-### Examples {#examples7}
+### Examples {#examples8}
 
 ```yql
 $struct1 = <|a:1, b:2|>;
@@ -222,7 +246,7 @@ If the resulting field set contains duplicate values, an error is returned.
 
 Arguments: two or more tuples of two items: prefix and structure.
 
-### Examples {#examples8}
+### Examples {#examples9}
 
 ```yql
 $struct1 = <|a:1, b:2|>;
@@ -240,7 +264,7 @@ Returns an unordered list of field names (possibly removing one Optional level) 
 
 Argument: structure
 
-### Examples {#examples9}
+### Examples {#examples10}
 
 ```yql
 $struct = <|a:1, b:2|>;
@@ -257,7 +281,7 @@ Arguments:
 1. Source structure.
 2. A tuple of field names: the original name, the new name.
 
-### Examples {#examples10}
+### Examples {#examples11}
 
 ```yql
 $struct = <|a:1, b:2|>;
@@ -274,7 +298,7 @@ Arguments:
 1. Source structure.
 2. A tuple of field names: the original name, the new name.
 
-### Examples {#examples11}
+### Examples {#examples12}
 
 ```yql
 $struct = <|a:1, b:2|>;
@@ -288,7 +312,7 @@ Returns an unordered list of tuples including the field name and value. For the 
 
 Argument: structure
 
-### Examples {#examples12}
+### Examples {#examples13}
 
 ```yql
 $struct = <|a:1, b:2|>;
@@ -305,7 +329,7 @@ Arguments:
 1. List of tuples: field name, field value.
 2. A list of all possible field names in the structure.
 
-### Examples {#examples13}
+### Examples {#examples14}
 
 ```yql
 SELECT
@@ -321,14 +345,14 @@ Arguments:
 1. List of tuples: field name, field value.
 2. A list of all possible field names in the structure.
 
-### Examples {#examples14}
+### Examples {#examples15}
 
 ```yql
 SELECT
   ForceSpreadMembers([('a',1),('a',2),('c',100)],['a','b']); -- (a: 2, b: null)
 ```
 
-## StructUnion, StructIntersection, StructDifference, StructSymmetricDifference {#structunion,-structintersection,-structdifference,-structsymmetricdifference}
+## StructUnion, StructIntersection, StructDifference, StructSymmetricDifference {#struct-combining}
 
 Combine two structures using one of the four methods (using the provided lambda to merge fields with the same name):
 
@@ -352,7 +376,7 @@ Arguments:
 2. `right` - second structure.
 3. `mergeLambda` - *(optional)* function to merge fields with the same name (arguments: field name, `Optional` field value of the first struct, `Optional` field value of the second struct - arguments are `Nothing<T?>` in case of absence of the corresponding struct field). By default, if present, the first structure's field value is used; otherwise, the second one's value is used.
 
-### Examples {#examples15}
+### Examples {#examples16}
 
 ```yql
 $merge = ($name, $l, $r) -> {

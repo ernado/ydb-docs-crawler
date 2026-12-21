@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/integrations/orm/spring-data-jdbc.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/integrations/orm/spring-data-jdbc.md"
 description: "This guide is intended for use with Spring Data JDBC and YDB."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # YDB Dialect for Spring Data JDBC

@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/devops/configuration-management/migration/migration-to-v2.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/devops/configuration-management/migration/migration-to-v2.md"
 description: "Важно."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Миграция на конфигурацию V2
@@ -65,7 +65,20 @@ revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
    ydb -e grpc://<node.ydb.tech>:2135 admin cluster config generate > config.yaml
    ```
 
-3. Включить [фича-флаг](../../../reference/configuration/feature_flags.md) `switch_to_config_v2` в полученном на шаге 1 или 2 файле `config.yaml`:
+3. Проверить, что полученный на шаге 1 или 2 файл `config.yaml` содержит настройки узлов хранения из актуальной статической конфигурации V1. Если файл был получен из существующей динамической конфигурации, эти настройки могут отсутствовать, так как в V1 динамическая конфигурация могла не содержать параметры узлов хранения.
+
+   Цель этого шага — получить единый объединенный конфигурационный файл, который содержит как параметры из динамической конфигурации, так и настройки из статической конфигурации.
+
+   Перенесите из статического конфигурационного файла в секцию `config` файла `config.yaml` все секции и параметры, которые описывают узлы хранения, диски, State Storage, статическую группу и профили каналов. В том числе проверьте наличие следующих секций и параметров, если они заданы в статической конфигурации V1:
+
+   - `hosts`;
+   - `host_configs`;
+   - `domains_config`;
+   - `blob_storage_config`;
+   - `channel_profile_config`;
+   - другие связанные параметры storage-конфигурации, например `static_erasure`.
+
+4. Включить [фича-флаг](../../../reference/configuration/feature_flags.md) `switch_to_config_v2` в проверенном и дополненном файле `config.yaml`:
 
    ```yaml
    feature_flags:
@@ -80,9 +93,9 @@ revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 
    </details>
 
-4. Разместить файл `config.yaml` на всех узлах кластера, заменив им предыдущий файл конфигурации.
+5. Разместить файл `config.yaml` на всех узлах кластера, заменив им предыдущий файл конфигурации.
 
-5. Создать директорию для работы узла YDB с конфигурацией на каждом из узлов. В случае запуска нескольких узлов кластера на одном хосте создайте отдельные директории под каждый узел. Инициализируйте директорию, выполнив команду [ydb admin node config init](../../../reference/ydb-cli/commands/configuration/node/init.md) на каждом из узлов. В параметре `--from-config` укажите путь к файлу `config.yaml`, размещённому на узлах ранее.
+6. Создать директорию для работы узла YDB с конфигурацией на каждом из узлов. В случае запуска нескольких узлов кластера на одном хосте создайте отдельные директории под каждый узел. Инициализируйте директорию, выполнив команду [ydb admin node config init](../../../reference/ydb-cli/commands/configuration/node/init.md) на каждом из узлов. В параметре `--from-config` укажите путь к файлу `config.yaml`, размещённому на узлах ранее.
 
    ```bash
    sudo mkdir -p /opt/ydb/config-dir
@@ -97,7 +110,7 @@ revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 
    </details>
 
-6. Перезапустить все узлы кластера с помощью процедуры [rolling-restart](../../../maintenance/manual/node_restarting.md), добавив опцию `ydbd --config-dir` при запуске узла с указанием пути до директории, а также убрав опцию `ydbd --yaml-config`.
+7. Перезапустить все узлы кластера с помощью процедуры [rolling-restart](../../../maintenance/manual/node_restarting.md), добавив опцию `ydbd --config-dir` при запуске узла с указанием пути до директории, а также убрав опцию `ydbd --yaml-config`.
 
    {% list tabs %}
 
@@ -125,7 +138,7 @@ revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 
    {% endlist %}
 
-7. Загрузить полученный ранее конфигурационный файл `config.yaml` в систему с помощью команды [ydb admin cluster config replace](../../../reference/ydb-cli/commands/configuration/cluster/replace.md):
+8. Загрузить полученный ранее конфигурационный файл `config.yaml` в систему с помощью команды [ydb admin cluster config replace](../../../reference/ydb-cli/commands/configuration/cluster/replace.md):
 
    ```bash
    ydb -e grpc://<node.ydb.tech>:2135 cluster config replace -f config.yaml
@@ -140,7 +153,7 @@ revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 
    </details>
 
-8. Получить текущую конфигурацию кластера с помощью [ydb admin cluster config fetch](../../../reference/ydb-cli/commands/configuration/cluster/fetch.md):
+9. Получить текущую конфигурацию кластера с помощью [ydb admin cluster config fetch](../../../reference/ydb-cli/commands/configuration/cluster/fetch.md):
 
    ```bash
    ydb -e grpc://<node.ydb.tech>:2135 admin cluster config fetch > config.yaml
@@ -148,33 +161,33 @@ revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 
    Файл `config.yaml` должен совпадать с конфигурационными файлами, разложенными по узлам кластера, за исключением поля `metadata.version`, которое должно быть больше на единицу по сравнению с версией на узлах кластера.
 
-9. Добавить в `config.yaml` в разделе `config` следующий блок:
+10. Добавить в `config.yaml` в разделе `config` следующий блок:
 
-   ```yaml
-   self_management_config:
-     enabled: true
-   ```
+    ```yaml
+    self_management_config:
+      enabled: true
+    ```
 
-   <details>
-   <summary>Подробнее</summary>
+    <details>
+    <summary>Подробнее</summary>
 
-   Данная секция отвечает за включение механизма [распределённой конфигурации](../../../concepts/glossary.md#distributed-configuration) в кластере. Хранение конфигурации и любые операции над ней будут осуществляться через данный механизм.
+    Данная секция отвечает за включение механизма [распределённой конфигурации](../../../concepts/glossary.md#distributed-configuration) в кластере. Хранение конфигурации и любые операции над ней будут осуществляться через данный механизм.
 
-   </details>
+    </details>
 
-10. Загрузить обновлённый конфигурационный файл в кластер с помощью [ydb admin cluster config replace](../../../reference/ydb-cli/commands/configuration/cluster/replace.md):
+11. Загрузить обновлённый конфигурационный файл в кластер с помощью [ydb admin cluster config replace](../../../reference/ydb-cli/commands/configuration/cluster/replace.md):
 
     ```bash
     ydb -e grpc://<node.ydb.tech>:2135 cluster config replace -f config.yaml
     ```
 
-11. Перезапустить все [узлы хранения](../../../concepts/glossary.md#storage-node) кластера с помощью процедуры [rolling restart](../../../reference/ydbops/rolling-restart-scenario.md).
+12. Перезапустить все [узлы хранения](../../../concepts/glossary.md#storage-node) кластера с помощью процедуры [rolling restart](../../../reference/ydbops/rolling-restart-scenario.md).
 
-12. При наличии секции `config.domains_config.security_config` в файле `config.yaml` вынести её на уровень выше — в секцию `config`.
+13. При наличии секции `config.domains_config.security_config` в файле `config.yaml` вынести её на уровень выше — в секцию `config`.
 
-13. Удалить из файла `config.yaml` секции `config.blob_storage_config` и `config.domains_config`.
+14. Удалить из файла `config.yaml` секции `config.blob_storage_config` и `config.domains_config`.
 
-14. Загрузить обновлённый конфигурационный файл в кластер:
+15. Загрузить обновлённый конфигурационный файл в кластер:
 
     ```bash
     ydb -e grpc://<node.ydb.tech>:2135 cluster config replace -f config.yaml

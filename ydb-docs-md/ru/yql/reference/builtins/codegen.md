@@ -7,12 +7,12 @@ lang: "ru"
 source_path: "ru/core/yql/reference/builtins/codegen.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/codegen.md"
 description: "Во время выполнения вычислений можно сгенерировать код, состоящий из узлов S-expressions. Для этого используется механизм представления кода, упакованного в рес"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Функции для работы с генерацией кода
 
-Во время выполнения вычислений можно сгенерировать код, состоящий из узлов S-expressions. Для этого используется механизм представления кода, упакованного в [ресурс](../types/special.md). После конструирования кода можно подставить его в основную програму с помощью функции [EvaluateCode](codegen.md#evaluatecode). Для отладки сконвертировать код в строку можно с помощью функции [FormatCode](codegen.md#formatcode).
+Во время выполнения вычислений можно сгенерировать код, состоящий из узлов S-expressions. Для этого используется механизм представления кода, упакованного в [ресурс](../types/special.md). После конструирования кода можно подставить его в основную программу с помощью функции [EvaluateCode](codegen.md#evaluatecode). Для отладки сконвертировать код в строку можно с помощью функции [FormatCode](codegen.md#formatcode).
 
 Возможные типы узлов в S-expressions, которые можно использовать для генерации кода:
 

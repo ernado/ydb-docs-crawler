@@ -6,11 +6,14 @@ version: "v26.1"
 lang: "ru"
 source_path: "ru/core/yql/reference/builtins/aggregation.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/aggregation.md"
-description: "COUNT Сигнатура. COUNT (*)-> Uint64 COUNT (T)-> Uint64 COUNT (T?)-> Uint64."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+description: "Примечание."
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Агрегатные функции
+
+> [!NOTE]
+> Большинство агрегатных функций пропускают значения `NULL`. `COUNT(*)` учитывает все строки, а `BOOL_AND` / `BOOL_OR` / `BOOL_XOR` учитывают `NULL` без пропусков. Поведение функций с несколькими аргументами зависит от назначения аргумента: например, `MIN_BY` и `MAX_BY` пропускают строки с `NULL` во втором аргументе, но могут вернуть `NULL` из первого аргумента.
 
 ## COUNT
 
@@ -109,7 +112,7 @@ SELECT AVG(value) FROM my_table;
 ### Сигнатура {#signatura4}
 
 ```yql
-COUNT_IF(Bool?)->Uint64?
+COUNT_IF(Bool?)->Uint64
 ```
 
 Количество строк, для которых указанное в качестве аргумента выражение истинно (результат вычисления выражения — true).

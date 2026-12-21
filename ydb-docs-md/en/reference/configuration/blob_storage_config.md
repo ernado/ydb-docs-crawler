@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/configuration/blob_storage_config.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/configuration/blob_storage_config.md"
 description: "The blob_storage_config section specifies a static cluster group's configuration. A static group is necessary for the operation of the basic cluster tablets, in"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # blob_storage_config

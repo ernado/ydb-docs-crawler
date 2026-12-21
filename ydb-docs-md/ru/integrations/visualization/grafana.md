@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/integrations/visualization/grafana.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/integrations/visualization/grafana.md"
 description: "YDB data source plugin позволяет использовать Grafana для запросов и визуализации данных из YDB. Установка."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Плагин-источник данных Grafana для интеграции с YDB

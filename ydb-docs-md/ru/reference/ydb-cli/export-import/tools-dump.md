@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/ydb-cli/export-import/tools-dump.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-cli/export-import/tools-dump.md"
 description: "Кластер. Команда admin сluster dump выгружает в клиентскую файловую систему метаданные кластера, в описанном в статье Файловая структура выгрузки формате:"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Выгрузка в файловую систему
@@ -38,9 +38,6 @@ ydb [connection options] admin cluster dump [options]
 Команда `admin database dump` выгружает в клиентскую файловую систему данные и метаданные базы данных, в описанном в статье [Файловая структура выгрузки](file-structure.md) формате:
 
 > [!WARNING]
-> На текущий момент данная команда не обрабатывает колоночные таблицы. Для экспорта данных из колоночных таблиц можно использовать [внешние источники данных](../../../concepts/datamodel/external_data_source.md). Подробнее см. в статье [Экспорт данных в объектное хранилище S3](../../../concepts/query_execution/federated_query/s3/write_data.md#export-to-s3).
-
-> [!WARNING]
 > На текущий момент данная команда не обрабатывает [секреты](../../../concepts/datamodel/secrets.md). Секреты необходимо [создавать](../../../yql/reference/syntax/create-secret.md) при восстановлении вручную до того, как будут восстановлены использующие их объекты, такие как, например, [трансферы данных](../../../concepts/transfer.md).
 
 ```bash
@@ -63,9 +60,6 @@ ydb [connection options] admin database dump [options]
 ## Объекты схемы данных {#schema-objects}
 
 Команда `tools dump` выгружает в клиентскую файловую систему данные и информацию об объектах схемы данных, в описанном в статье [Файловая структура выгрузки](file-structure.md) формате:
-
-> [!WARNING]
-> На текущий момент данная команда не обрабатывает колоночные таблицы. Для экспорта данных из колоночных таблиц можно использовать [внешние источники данных](../../../concepts/datamodel/external_data_source.md). Подробнее см. в статье [Экспорт данных в объектное хранилище S3](../../../concepts/query_execution/federated_query/s3/write_data.md#export-to-s3).
 
 > [!WARNING]
 > На текущий момент данная команда не обрабатывает [секреты](../../../concepts/datamodel/secrets.md). Секреты необходимо [создавать](../../../yql/reference/syntax/create-secret.md) при восстановлении вручную до того, как будут восстановлены использующие их объекты, такие как, например, [трансферы данных](../../../concepts/transfer.md).

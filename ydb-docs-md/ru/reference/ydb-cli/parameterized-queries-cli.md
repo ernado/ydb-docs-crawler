@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/ydb-cli/parameterized-queries-cli.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-cli/parameterized-queries-cli.md"
 description: "Важно. Данная страница устарела. Актуальная версия: Выполнение параметризованных запросов. Выполнение параметризованных YQL-запросов и скриптов Обзор."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # ru/reference/ydb-cli/parameterized-queries-cli

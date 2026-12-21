@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/integrations/sql-translation/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/integrations/sql-translation/index.md"
 description: "Инструмент Инструкция. Плагин ydb-sqlglot-plugin для SQLGlot. Инструкция. Конвертер SQL-диалектов в YQL. Инструкция."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Конвертация SQL-диалектов

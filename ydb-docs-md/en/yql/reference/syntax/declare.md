@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/syntax/declare.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/declare.md"
 description: "Declares a typed named expression whose value will be passed separately from the query text. With parameterization, you can separately develop an analytical sol"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # DECLARE
@@ -21,11 +21,11 @@ Passing of parameters is supported in the SDK, CLI, and graphical interfaces.
 ## Syntax
 
 ```yql
-DECLARE $named-node AS data_type;
+DECLARE $named_node AS data_type;
 ```
 
 1. `DECLARE` keyword.
-2. `$named-node`: The name by which you can access the passed value. It must start with `$`.
+2. `$named_node`: The name by which you can access the passed value. It must start with `$`.
 3. `AS` keyword.
 4. `data_type` is the data type [represented as a string in the accepted format](../types/type_string.md).
 

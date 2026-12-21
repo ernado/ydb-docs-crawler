@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/builtins/struct.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/struct.md"
 description: "TryMember. Попытка получить значение поля из структуры, а в случае его отсутствия среди полей или null в значении структуры использовать значение по умолчанию."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Функции для работы со структурами
@@ -107,11 +107,41 @@ SELECT
   ) AS ab; -- ("a": 1, "b": 2)
 ```
 
+## ReplaceMember
+
+Изменение поля в структуре, включая изменение его типа. Если необходимо изменить несколько полей, то предпочтительнее использовать [RemoveMembers](struct.md#removemembers) и [ExpandStruct](struct.md#expandstruct).
+
+В случае отсутствия поля будет возвращена ошибка.
+
+### Сигнатура {#signatura3}
+
+```yql
+ReplaceMember(struct:Struct<...key:T..>, key:String, new_value:U) -> Struct<...key:U...>
+```
+
+Аргументы:
+
+1. struct - исходная структура;
+2. key - имя поля;
+3. new_value - новое значение поля.
+
+### Примеры {#primery3}
+
+```yql
+$struct = <|a:1, b:2|>;
+SELECT
+  ReplaceMember(
+    $struct,
+    "b",
+    "foo"
+  ) AS ab; -- ("a": 1, "b": "foo")
+```
+
 ## RemoveMember
 
 Удаление поля из структуры. Если указанного поля не существовало, будет возвращена ошибка.
 
-### Сигнатура {#signatura3}
+### Сигнатура {#signatura4}
 
 ```yql
 RemoveMember(struct:Struct<...>, key_to_delete:String) -> Struct<...>
@@ -122,7 +152,7 @@ RemoveMember(struct:Struct<...>, key_to_delete:String) -> Struct<...>
 1. Исходная структура;
 2. Имя поля для удаления
 
-### Примеры {#primery3}
+### Примеры {#primery4}
 
 ```yql
 $struct = <|a:1, b:2|>;
@@ -139,7 +169,7 @@ SELECT
 
 Если указанного поля не существовало, в отличии от [RemoveMember](struct.md#removemember) ошибка возвращена не будет.
 
-### Сигнатура {#signatura4}
+### Сигнатура {#signatura5}
 
 ```yql
 ForceRemoveMember(struct:Struct<...>, key_to_delete:String) -> Struct<...>
@@ -150,7 +180,7 @@ ForceRemoveMember(struct:Struct<...>, key_to_delete:String) -> Struct<...>
 1. Исходная структура;
 2. Имя поля для удаления.
 
-### Примеры {#primery4}
+### Примеры {#primery5}
 
 ```yql
 $struct = <|a:1, b:2|>;
@@ -167,7 +197,7 @@ SELECT
 
 Если какого-либо из полей не существовало, будет возвращена ошибка.
 
-### Сигнатура {#signatura5}
+### Сигнатура {#signatura6}
 
 ```yql
 ChooseMembers(struct:Struct<...>, list_of_keys:List<String>) -> Struct<...>
@@ -178,7 +208,7 @@ ChooseMembers(struct:Struct<...>, list_of_keys:List<String>) -> Struct<...>
 1. Исходная структура;
 2. Список имен полей.
 
-### Примеры {#primery5}
+### Примеры {#primery6}
 
 ```yql
 $struct = <|a:1, b:2, c:3|>;
@@ -195,7 +225,7 @@ SELECT
 
 Если какого-либо из полей не существовало, будет возвращена ошибка.
 
-### Сигнатура {#signatura6}
+### Сигнатура {#signatura7}
 
 ```yql
 RemoveMembers(struct:Struct<...>, list_of_delete_keys:List<String>) -> Struct<...>
@@ -206,7 +236,7 @@ RemoveMembers(struct:Struct<...>, list_of_delete_keys:List<String>) -> Struct<..
 1. Исходная структура;
 2. Список имен полей.
 
-### Примеры {#primery6}
+### Примеры {#primery7}
 
 ```yql
 $struct = <|a:1, b:2, c:3|>;
@@ -223,7 +253,7 @@ SELECT
 
 Если какого-либо из полей не существовало, то оно игнорируется.
 
-### Сигнатура {#signatura7}
+### Сигнатура {#signatura8}
 
 ```yql
 ForceRemoveMembers(struct:Struct<...>, list_of_delete_keys:List<String>) -> Struct<...>
@@ -234,7 +264,7 @@ ForceRemoveMembers(struct:Struct<...>, list_of_delete_keys:List<String>) -> Stru
 1. Исходная структура;
 2. Список имен полей.
 
-### Примеры {#primery7}
+### Примеры {#primery8}
 
 ```yql
 $struct = <|a:1, b:2, c:3|>;
@@ -251,7 +281,7 @@ SELECT
 
 В случае возникновения дублей в результирующем наборе полей будет возвращена ошибка.
 
-### Сигнатура {#signatura8}
+### Сигнатура {#signatura9}
 
 ```yql
 CombineMembers(struct1:Struct<...>, struct2:Struct<...>, .....) -> Struct<...>
@@ -260,7 +290,7 @@ CombineMembers(struct1:Struct<...>?, struct2:Struct<...>?, .....) -> Struct<...>
 
 Аргументы: две и более структуры.
 
-### Примеры {#primery8}
+### Примеры {#primery9}
 
 ```yql
 $struct1 = <|a:1, b:2|>;
@@ -278,7 +308,7 @@ SELECT
 
 В случае возникновения дублей в результирующем наборе полей будет возвращена ошибка.
 
-### Сигнатура {#signatura9}
+### Сигнатура {#signatura10}
 
 ```yql
 FlattenMembers(prefix_struct1:Tuple<String, Struct<...>>, prefix_struct2:Tuple<String, Struct<...>>, ...) -> Struct<...>
@@ -286,7 +316,7 @@ FlattenMembers(prefix_struct1:Tuple<String, Struct<...>>, prefix_struct2:Tuple<S
 
 Аргументы: два и более кортежа из двух элементов: префикс и структура.
 
-### Примеры {#primery9}
+### Примеры {#primery10}
 
 ```yql
 $struct1 = <|a:1, b:2|>;
@@ -302,7 +332,7 @@ SELECT
 
 Возвращает неупорядоченный список имен полей (возможно, сняв один уровень опциональности) для единственного аргумента - структуры. Для `NULL` аргумента возвращается пустой список строк.
 
-### Сигнатура {#signatura10}
+### Сигнатура {#signatura11}
 
 ```yql
 StructMembers(struct:Struct<...>) -> List<String>
@@ -312,7 +342,7 @@ StructMembers(NULL) -> []
 
 Аргумент: структура
 
-### Примеры {#primery10}
+### Примеры {#primery11}
 
 ```yql
 $struct = <|a:1, b:2|>;
@@ -325,33 +355,10 @@ SELECT
 
 Переименовывает поля в переданной структуре. При этом исходное поле можно переименовать в несколько новых. Все поля, не упомянутые в переименовании как исходные, переносятся в результирующую структуру. Если нет какого-то исходного поля в списке для переименования, выдается ошибка. Для опциональной структуры либо `NULL` таким же является и результат.
 
-### Сигнатура {#signatura11}
-
-```yql
-RenameMembers(struct:Struct<...>, rename_rules:List<Tuple<String, String>>) -> Struct<...>
-```
-
-Аргументы:
-
-1. Исходная структура;
-2. Список имен полей в форме списка таплов: исходное имя, новое имя.
-
-### Примеры {#primery11}
-
-```yql
-$struct = <|a:1, b:2|>;
-SELECT
-  RenameMembers($struct, [('a', 'c'), ('a', 'e')]); -- (b:2, c:1, e:1)
-```
-
-## ForceRenameMembers {#forecerenamemembers}
-
-Переименовывает поля в переданной структуре. При этом исходное поле можно переименовать в несколько новых. Все поля, не упомянутые в переименовании как исходные, переносятся в результирующую структуру. Если нет какого-то исходного поля в списке для переименования, оно игнорируется. Для опциональной структуры либо `NULL` таким же является и результат.
-
 ### Сигнатура {#signatura12}
 
 ```yql
-ForceRenameMembers(struct:Struct<...>, rename_rules:List<Tuple<String, String>>) -> Struct<...>
+RenameMembers(struct:Struct<...>, rename_rules:List<Tuple<String, String>>) -> Struct<...>
 ```
 
 Аргументы:
@@ -364,6 +371,29 @@ ForceRenameMembers(struct:Struct<...>, rename_rules:List<Tuple<String, String>>)
 ```yql
 $struct = <|a:1, b:2|>;
 SELECT
+  RenameMembers($struct, [('a', 'c'), ('a', 'e')]); -- (b:2, c:1, e:1)
+```
+
+## ForceRenameMembers {#forecerenamemembers}
+
+Переименовывает поля в переданной структуре. При этом исходное поле можно переименовать в несколько новых. Все поля, не упомянутые в переименовании как исходные, переносятся в результирующую структуру. Если нет какого-то исходного поля в списке для переименования, оно игнорируется. Для опциональной структуры либо `NULL` таким же является и результат.
+
+### Сигнатура {#signatura13}
+
+```yql
+ForceRenameMembers(struct:Struct<...>, rename_rules:List<Tuple<String, String>>) -> Struct<...>
+```
+
+Аргументы:
+
+1. Исходная структура;
+2. Список имен полей в форме списка таплов: исходное имя, новое имя.
+
+### Примеры {#primery13}
+
+```yql
+$struct = <|a:1, b:2|>;
+SELECT
   ForceRenameMembers($struct, [('a', 'c'), ('d', 'e')]); -- (b:2, c:1)
 ```
 
@@ -371,7 +401,7 @@ SELECT
 
 Возвращает неупорядоченный список таплов из имени поля и значения. Для `NULL` аргумента возвращается `EmptyList`. Можно использовать только в тех случаях, когда типы элементов в структуре одинаковы или совместимы. Для опциональной структуры возвращает опциональный список.
 
-### Сигнатура {#signatura13}
+### Сигнатура {#signatura14}
 
 ```yql
 GatherMembers(struct:Struct<...>) -> List<Tuple<String,V>>
@@ -381,7 +411,7 @@ GatherMembers(NULL) -> []
 
 Аргумент: структура
 
-### Примеры {#primery13}
+### Примеры {#primery14}
 
 ```yql
 $struct = <|a:1, b:2|>;
@@ -394,32 +424,10 @@ SELECT
 
 Создает структуру с заданным списком полей и применяет к ней заданный список исправлений в формате (имя поля, значение). Все типы полей результирующей структуры совпадают, и равны типу значений в списке исправлений с добавленной опциональностью (если еще не были таковыми). Если поле не было упомянуто среди списка редактируемых полей, оно возвращается как `NULL`. Среди всех исправлений по одному полю сохраняется последнее. Если в списке исправлений встречается поле, которого нет в списке ожидаемых полей, выдается ошибка.
 
-### Сигнатура {#signatura14}
-
-```yql
-SpreadMembers(list_of_tuples:List<Tuple<String, T>>, result_keys:List<String>) -> Struct<...>
-```
-
-Аргументы:
-
-1. Список таплов: имя поля, значение поля;
-2. Список всех возможных имен полей в структуре.
-
-### Примеры {#primery14}
-
-```yql
-SELECT
-  SpreadMembers([('a',1),('a',2)],['a','b']); -- (a: 2, b: null)
-```
-
-## ForceSpreadMembers
-
-Создает структуру с заданным списком полей и применяет к ней заданный список исправлений в формате (имя поля, значение). Все типы полей результирующей структуры совпадают, и равны типу значений в списке исправлений с добавленной опциональностью (если еще не были таковыми). Если поле не было упомянуто среди списка редактируемых полей, оно возвращается как `NULL`. Среди всех исправлений по одному полю сохраняется последнее. Если в списке исправлений встречается поле, которого нет в списке ожидаемых полей, то это исправление игнорируется.
-
 ### Сигнатура {#signatura15}
 
 ```yql
-ForceSpreadMembers(list_of_tuples:List<Tuple<String, T>>, result_keys:List<String>) -> Struct<...>
+SpreadMembers(list_of_tuples:List<Tuple<String, T>>, result_keys:List<String>) -> Struct<...>
 ```
 
 Аргументы:
@@ -431,10 +439,32 @@ ForceSpreadMembers(list_of_tuples:List<Tuple<String, T>>, result_keys:List<Strin
 
 ```yql
 SELECT
+  SpreadMembers([('a',1),('a',2)],['a','b']); -- (a: 2, b: null)
+```
+
+## ForceSpreadMembers
+
+Создает структуру с заданным списком полей и применяет к ней заданный список исправлений в формате (имя поля, значение). Все типы полей результирующей структуры совпадают, и равны типу значений в списке исправлений с добавленной опциональностью (если еще не были таковыми). Если поле не было упомянуто среди списка редактируемых полей, оно возвращается как `NULL`. Среди всех исправлений по одному полю сохраняется последнее. Если в списке исправлений встречается поле, которого нет в списке ожидаемых полей, то это исправление игнорируется.
+
+### Сигнатура {#signatura16}
+
+```yql
+ForceSpreadMembers(list_of_tuples:List<Tuple<String, T>>, result_keys:List<String>) -> Struct<...>
+```
+
+Аргументы:
+
+1. Список таплов: имя поля, значение поля;
+2. Список всех возможных имен полей в структуре.
+
+### Примеры {#primery16}
+
+```yql
+SELECT
   ForceSpreadMembers([('a',1),('a',2),('c',100)],['a','b']); -- (a: 2, b: null)
 ```
 
-## StructUnion, StructIntersection, StructDifference, StructSymmetricDifference {#structunion,-structintersection,-structdifference,-structsymmetricdifference}
+## StructUnion, StructIntersection, StructDifference, StructSymmetricDifference {#struct-combining}
 
 Комбинируют две структуры одним из четырех способов, используя предоставленную функцию для слияния полей с одинаковыми именами:
 
@@ -458,7 +488,7 @@ StructSymmetricDifference(left:Struct<...>, right:Struct<...>)->Struct<...>
 2. `right` - вторая структура;
 3. `mergeLambda` - *(опционально)* позволяет задать функцию для объединения полей (аргументы: имя поля, `Optional` значение поля в первой структуре, `Optional` значение поля во второй структуре - аргументы принимают значение `Nothing<T?>` в случае отсутствия соответствующего поля); по умолчанию выбирается значение поля из первой структуры, а если в первой отсутствует — из второй.
 
-### Примеры {#primery16}
+### Примеры {#primery17}
 
 ```yql
 $merge = ($name, $l, $r) -> {

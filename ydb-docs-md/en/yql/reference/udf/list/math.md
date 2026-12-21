@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/udf/list/math.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/udf/list/math.md"
 description: "A set of wrappers around the functions from the libm library and the Yandex utilities. Constants List of functions. Math::Pi() -> Double. Math::E() -> Double."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Math
@@ -148,4 +148,21 @@ Functions return null if the divisor is zero.
 ```yql
 SELECT Math::Mod(-1, 7);        -- 6
 SELECT Math::Rem(-1, 7);        -- -1
+```
+
+## SwapBytes {#swap-bytes}
+
+Available since version [YQL 2025.03](https://github.com/ydb-platform/ydb/blob/7402b1bc5fce2db81cb0d8a2248dfa0fdf7c6751/yql/essentials/docs/en/changelog/2025.03.md#changes-in-math-module-math-module).
+
+### Signature
+
+- `Math::SwapBytes(T{Flags:AutoMap}) -> T`
+
+Reverses the bytes in the given integer value. Supported types: Uint8, Uint16, Uint32, Uint64.
+
+### Examples {#examples7}
+
+```yql
+-- 0x0001 -> 0x0100
+SELECT Math::SwapBytes(Uint16("1")); -- 256
 ```

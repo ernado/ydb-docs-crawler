@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/configuration/feature_flags.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/configuration/feature_flags.md"
 description: "YDB implements feature flags following the established feature toggling approach."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # feature_flags
@@ -89,6 +89,9 @@ feature_flags:
 | `enable_kafka_native_balancing` | Client balancing of partitions when reading using the [Kafka protocol](https://kafka.apache.org/documentation/#consumerconfigs_partition.assignment.strategy) |
 | `enable_topic_compactification_by_key` | Enabling topic compactification in the [YDB Topics Kafka API](../kafka-api/index.md) |
 | `enable_kafka_transactions` | Enabling transactions in the [YDB Topics Kafka API](../kafka-api/index.md) |
+| `enable_external_data_sources` | Enabling [external data sources](../../concepts/datamodel/external_data_source.md) |
+| `enable_grpc_audit` | Enabling [audit](../../security/audit-log.md) of gRPC connection state changes |
+| `enable_fs_backups` | Enabling [backup and restore operations to a network file system](../../concepts/backup.md) |
 | `switch_to_config_v2` | Switching from configuration V1 to [configuration V2](../../devops/configuration-management/migration/migration-to-v2.md) |
 | `enable_streaming_queries` | Enabling [streaming queries](../../concepts/streaming-query/streaming-query.md) |
 | `enable_stable_node_names` | Enabling [stable names for dynamic nodes](node_broker_config.md) |

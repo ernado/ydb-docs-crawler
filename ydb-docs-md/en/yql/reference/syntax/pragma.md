@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/syntax/pragma.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/pragma.md"
 description: "Definition. Redefinition of settings. Syntax. PRAGMA x.y = \"z\"; or PRAGMA x.y(\"z\", \"z2\", \"z3\");: x: (optional) The category of the setting."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # PRAGMA
@@ -74,14 +74,6 @@ Add the specified prefix to the cluster table paths. It uses standard file syste
 `PRAGMA TablePathPrefix = "home/yql"; SELECT * FROM test;`
 
 The prefix is not added if the table name is an absolute path (starts with /).
-
-### UseTablePrefixForEach {#use-table-prefix-for-each}
-
-| Value type | Default |
-| --- | --- |
-| Flag | false |
-
-EACH uses [TablePathPrefix](pragma.md#table-path-prefix) for each list item.
 
 ### Warning
 
@@ -243,6 +235,19 @@ When this mode is enabled, string literals without suffixes like "foo"/'bar'/@@m
 
 When this mode is enabled, a warning will be generated for string literals without suffixes like "foo"/'bar'/@@multiline@@. It can be suppressed by explicitly choosing the suffix `s` for the `String` type, or `u` for the `Utf8` type.  
  WarnUntypedStringLiterals is a [scoped](pragma.md#pragmascope) setting.
+
+### SimplePg
+
+`SimplePg`/`DisableSimplePg`
+
+| Value Type | Default |
+| --- | --- |
+| Flag | false |
+
+When enabled, functions from the [SimplePg](../udf/list/simple_pg.md) module can be called without a prefix. Function names supported by `SimplePg` also resolve to this module in explicitly qualified calls, for example `Math::Round` calls `SimplePg::round`.  
+ When disabled, the `SimplePg::` prefix is ​​required to call them.
+
+`SimplePg` is a [scoped](pragma.md#pragmascope) setting.
 
 ### AllowDotInAlias
 

@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/udf/list/postgres.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/udf/list/postgres.md"
 description: "YQL предоставляет возможность доступа к функциям и типам данных PostgreSQL."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # PostgreSQL UDF
@@ -66,7 +66,7 @@ SELECT
 ;
 ```
 
-### Литерал массива {#literal-massiva}
+### Литерал массива {#array-literal}
 
 Для построения литерала массива используется функция `PgArray`:
 
@@ -337,7 +337,7 @@ FROM (VALUES ('a'p),('b'p),('c'p)) as a(x); -- 'a'p,'a,b'p,'a,b,c'p
 > [!WARNING]
 > Не поддерживается режим `DISTINCT` над аргументами при вызове агрегационных PostgreSQL функций, а также использование `MULTI_AGGREGATE_BY`.
 
-## Логические операции {#logicheskie-operacii}
+## Логические операции {#logic-operations}
 
 Для выполнения логических операций используются функции `PgAnd`, `PgOr`, `PgNot`:
 

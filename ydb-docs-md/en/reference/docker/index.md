@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/docker/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/docker/index.md"
 description: "This section provides detailed information about working with YDB when delivered as a Docker container."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # YDB Docker container reference

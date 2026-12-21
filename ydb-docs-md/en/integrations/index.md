@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/integrations/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/integrations/index.md"
 description: "This section provides the main information about YDB integrations with third-party systems. Note."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Integrations YDB
@@ -96,6 +96,7 @@ This section provides the main information about YDB integrations with third-par
 | Tool | Guide |
 | --- | --- |
 | [LangChain](https://python.langchain.com/docs/introduction/) | [Guide](vectorsearch/langchain.md) |
+| [LlamaIndex](https://developers.llamaindex.ai/python/framework/) | [Guide](vectorsearch/llamaindex.md) |
 | [Mem0](https://mem0.ai/) | [Guide](vectorsearch/mem0.md) |
 
 ## See also

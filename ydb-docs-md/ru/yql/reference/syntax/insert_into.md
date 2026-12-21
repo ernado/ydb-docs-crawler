@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/syntax/insert_into.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/insert_into.md"
 description: "Важно."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # INSERT INTO
@@ -21,25 +21,25 @@ revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 
 `INSERT INTO` позволяет выполнять следующие операции:
 
-- Добавление константных значений с помощью [`VALUES`](values.md).
+- Добавлять константные значения с помощью [`VALUES`](values.md).
 
   ```yql
-  INSERT INTO my_table (Key1, Key2, Value1, Value2)
+  INSERT INTO my_table (Column1, Column2, Column3, Column4)
   VALUES (345987,'ydb', 'Яблочный край', 1414);
   COMMIT;
   ```
 
   ```yql
-  INSERT INTO my_table (key, value)
+  INSERT INTO my_table (Column1, Column2)
   VALUES ("foo", 1), ("bar", 2);
   ```
 
-- Сохранение результата выборки `SELECT`.
+- Сохранять результаты выборки `SELECT`.
 
   ```yql
   INSERT INTO my_table
-  SELECT Key AS Key1, "Empty" AS Key2, Value AS Value1
-  FROM my_table1;
+  SELECT SourceTableColumn1 AS MyTableColumn1, "Empty" AS MyTableColumn2, SourceTableColumn2 AS MyTableColumn3
+  FROM source_table;
   ```
 
 При работе с [внешними файловыми источниками данных](../../../concepts/datamodel/external_data_source.md) можно дополнительно указывать ряд параметров:

@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/integrations/ingestion/fluent-bit.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/integrations/ingestion/fluent-bit.md"
 description: "This section describes the integration between YDB and the log capture tool FluentBit to save and analyze the log records in YDB. Overview."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Log records collection using FluentBit

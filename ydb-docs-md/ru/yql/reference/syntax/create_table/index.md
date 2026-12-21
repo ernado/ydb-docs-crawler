@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/syntax/create_table/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/create_table/index.md"
 description: "Вызов CREATE TABLE создает таблицу с указанной схемой данных и ключевыми колонками ( PRIMARY KEY ). Позволяет определить вторичные индексы на создаваемой таблиц"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # CREATE TABLE
@@ -20,13 +20,13 @@ CREATE TABLE [IF NOT EXISTS] <table_name> (
   [COMPRESSION([algorithm=<algorithm_name>[, level=<value>]])]
   [, ...],
     INDEX <index_name>
-      [GLOBAL]
-      [SYNC|ASYNC]
+      { GLOBAL [UNIQUE] [SYNC|ASYNC]
+      | LOCAL }
       [USING <index_type>]
       ON ( <index_columns> )
       [COVER ( <cover_columns> )]
       [WITH ( <parameter_name> = <parameter_value>[, ...])]
-    [, ...]
+    [, ...],
   PRIMARY KEY ( <column>[, ...]),
   [FAMILY <column_family> ( family_options[, ...])]
 )

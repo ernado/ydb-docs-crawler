@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/dev/primary-key/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/dev/primary-key/index.md"
 description: "The recommendations for choosing a proper primary key for a table depend on its type: Row-oriented tables. Column-oriented tables."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Choosing a primary key

@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/downloads/ydb-ops.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/downloads/ydb-ops.md"
 description: "YDB Ops ( ydbops ) is a command-line utility for managing YDB clusters. Linux Version Release date Download Changelog. v0.0.25. 03/12/2026. Binary file."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Download YDB Ops

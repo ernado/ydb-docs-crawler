@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/builtins/window.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/window.md"
 description: "Синтаксис вызова оконных функций подробно описан в отдельной статье. Агрегатные функции. Все агрегатные функции также могут использоваться в роли оконных."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Список оконных функций в YQL
@@ -95,7 +95,7 @@ item  odd  lag1
 */
 ```
 
-## FIRST_VALUE / LAST_VALUE {#first_value-/-last_value}
+## FIRST_VALUE / LAST_VALUE {#first-last-value}
 
 Доступ к значениям из первой и последней (в порядке `ORDER BY` на окне) строк [рамки окна](../syntax/select/window.md#frame). Единственный аргумент - выражение, к которому необходим доступ.
 
@@ -231,7 +231,7 @@ FROM my_table
 WINDOW w AS (ORDER BY key);
 ```
 
-## SessionState() {#session-state}
+## SessionState {#session-state}
 
 Нестандартная оконная функция `SessionState()` (без аргументов) позволяет получить состояние расчета сессий из [SessionWindow](../syntax/select/group-by.md#session-window) для текущей строки.
 

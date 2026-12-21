@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/dev/resource-consumption-management.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/dev/resource-consumption-management.md"
 description: "Resource pools allow you to isolate database resources between running queries or configure resource allocation strategies in case of oversubscription (allocati"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Workload Manager — resource consumption management
@@ -20,7 +20,9 @@ For example, one typical resource isolation scenario is to separate two classes 
 2. Analysts who perform ad hoc queries.
 
 > [!WARNING]
-> The presented functionality for managing resource consumption is in the Preview stage
+> **Experimental feature**
+>
+> This feature is under development and is disabled by default by the [`enable_resource_pools`](../reference/configuration/feature_flags.md) flag. Its behavior may change without backward compatibility, and the feature may never become generally available. Enabling the flag may cause errors, cluster instability, or make it impossible to change the YDB version. Do not enable this flag in production clusters. [Learn more](../reference/configuration/feature_flags.md#experimental).
 
 ## Creating a resource-pool
 
@@ -69,7 +71,7 @@ As with `CONCURRENT_QUERY_LIMIT` , when the specified load threshold is exceeded
 
 ### Resource allocation according to RESOURCES_WEIGHT {#resources_weight}
 
-![resource_pools](https://ydb.tech/docs/docs-assets/ydb-platform--ydb/rev/780761e5730f9426e80edd01d9e643ba5ba3c423/en/_assets/resources_weight.png)
+![resource_pools](https://ydb.tech/docs/docs-assets/ydb-platform--ydb/rev/628a039b250b8d43945fdb2f0dc5d8d3a757f1df/en/_assets/resources_weight.png)
 
 The `RESOURCES_WEIGHT` parameter starts working only in case of oversubscription and if there is more than one resource pool in the system. In the current implementation, `RESOURCES_WEIGHT` only affects the allocation of `vCPU` resources. When querys appear in the resource pool, it begins to participate in resource allocation. To do this, the limits in the pools are recalculated according to the [Max-min fairness](https://en.wikipedia.org/wiki/Max-min_fairness) algorithm. The redistribution of resources itself is performed on each computing node individually, as shown in the figure above.
 

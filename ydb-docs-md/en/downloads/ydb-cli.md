@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/downloads/ydb-cli.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/downloads/ydb-cli.md"
 description: "YDB CLI ( ydb ) is a command-line utility for working with YDB databases. It is distributed under the Apache 2.0 license. Tip."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Download YDB CLI

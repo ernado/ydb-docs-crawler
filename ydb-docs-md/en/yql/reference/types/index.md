@@ -6,8 +6,8 @@ version: "v26.1"
 lang: "en"
 source_path: "en/core/yql/reference/types/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/types/index.md"
-description: "This section contains articles on YQL data types: Simple/Primitive types. Serial types. Optional types. Containers. Special types. Type casting."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+description: "This section contains articles on YQL data types: Simple/Primitive types. Serial types. Optional types. Containers. Special types. Linear types. Type casting."
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # YQL data types
@@ -19,6 +19,7 @@ This section contains articles on YQL data types:
 - [Optional types](optional.md)
 - [Containers](containers.md)
 - [Special types](special.md)
+- [Linear types](linear.md)
 - [Type casting](cast.md)
 - [Text representation of data types](type_string.md)
 - [Data representation in JSON format](json.md)

@@ -6,11 +6,14 @@ version: "v26.1"
 lang: "en"
 source_path: "en/core/yql/reference/builtins/aggregation.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/aggregation.md"
-description: "COUNT."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+description: "Note."
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Aggregate functions
+
+> [!NOTE]
+> Most aggregate functions skip `NULL` values. `COUNT(*)` counts all rows, while `BOOL_AND` / `BOOL_OR` / `BOOL_XOR` include `NULL` values. For functions with multiple arguments, the behavior depends on the role of the argument: for example, `MIN_BY` and `MAX_BY` skip rows with `NULL` in the second argument, but may return `NULL` from the first argument.
 
 ## COUNT
 
@@ -52,6 +55,8 @@ As an argument, you may use an arbitrary computable expression with a numeric re
 
 Integers are automatically expanded to 64 bits to reduce the risk of overflow.
 
+### Examples {#examples2}
+
 ```yql
 SELECT SUM(value) FROM my_table;
 ```
@@ -64,7 +69,7 @@ As an argument, you may use an arbitrary computable expression with a numeric re
 
 Integer values and time intervals are automatically converted to Double.
 
-### Examples {#examples2}
+### Examples {#examples3}
 
 ```yql
 SELECT AVG(value) FROM my_table;
@@ -78,7 +83,7 @@ The value `NULL` is equated to `false` (if the argument type is `Bool?`).
 
 The function *does not* do the implicit type casting to Boolean for strings and numbers.
 
-### Examples {#examples3}
+### Examples {#examples4}
 
 ```yql
 SELECT
@@ -101,7 +106,7 @@ Sum or arithmetic average, but only for the rows that satisfy the condition pass
 
 Therefore, `SUM_IF(value, condition)` is a slightly shorter notation for `SUM(IF(condition, value))`, same for `AVG`. The argument's data type expansion is similar to the same-name functions without a suffix.
 
-### Examples {#examples4}
+### Examples {#examples5}
 
 ```yql
 SELECT
@@ -128,7 +133,7 @@ Get the value for an expression specified as an argument, for one of the table r
 
 Because of no guarantee, `SOME` is computationally cheaper than [MIN / MAX](aggregation.md#min-max) often used in similar situations.
 
-### Examples {#examples5}
+### Examples {#examples6}
 
 ```yql
 SELECT
@@ -152,7 +157,7 @@ By selecting accuracy, you can trade added resource and RAM consumption for decr
 
 All the three functions are aliases at the moment, but `CountDistinctEstimate` may start using a different algorithm in the future.
 
-### Examples {#examples6}
+### Examples {#examples7}
 
 ```yql
 SELECT
@@ -178,7 +183,7 @@ To return a list of multiple values from one line, **DO NOT** use the `AGGREGATE
 
 For example, you can combine it with `DISTINCT` and the function [String::JoinFromList](../udf/list/string.md) (it's an equivalent of `','.join(list)` in Python) to output to a string all the values found in the column after [GROUP BY](../syntax/select/group-by.md).
 
-### Examples {#examples7}
+### Examples {#examples8}
 
 ```yql
 SELECT
@@ -220,7 +225,7 @@ If your task needs absolutely all values, and their number is measured in dozens
 
 When you use [aggregation factories](basic.md#aggregationfactory), a `Tuple` containing a value and a key is passed as the first [AGGREGATE_BY](aggregation.md#aggregate-by) argument.
 
-### Examples {#examples8}
+### Examples {#examples9}
 
 ```yql
 SELECT
@@ -243,7 +248,7 @@ FROM my_table;
 
 Return a list of the maximum/minimum values of an expression. The first argument is an expression, the second argument limits the number of items.
 
-### Examples {#examples9}
+### Examples {#examples10}
 
 ```yql
 SELECT
@@ -268,7 +273,7 @@ Return a list of values of the first argument for the rows containing the maximu
 
 When you use [aggregation factories](basic.md#aggregationfactory), a `Tuple` containing a value and a key is passed as the first [AGGREGATE_BY](aggregation.md#aggregate-by) argument. In this case, the limit for the number of items is passed by the second argument at factory creation.
 
-### Examples {#examples10}
+### Examples {#examples11}
 
 ```yql
 SELECT
@@ -301,7 +306,7 @@ Optional arguments:
 1. For `TOPFREQ`, the desired number of items in the result. `MODE` is an alias to `TOPFREQ` with this argument set to 1. For `TOPFREQ`, this argument is also 1 by default.
 2. The number of items in the buffer used: lets you trade memory consumption for accuracy. Default: 100.
 
-### Examples {#examples11}
+### Examples {#examples12}
 
 ```yql
 SELECT
@@ -323,7 +328,7 @@ Several abbreviated aliases are also defined, for example, `VARPOP` or `STDDEVSA
 
 If all the values passed are `NULL`, it returns `NULL`.
 
-### Examples {#examples12}
+### Examples {#examples13}
 
 ```yql
 SELECT
@@ -342,7 +347,7 @@ Unlike most other aggregate functions, they don't skip `NULL`, but accept it as 
 
 When you use [aggregation factories](basic.md#aggregationfactory), a `Tuple` containing two values is passed as the first [AGGREGATE_BY](aggregation.md#aggregate-by) argument.
 
-### Examples {#examples13}
+### Examples {#examples14}
 
 ```yql
 SELECT
@@ -398,7 +403,7 @@ If you pass two arguments, the meaning of the second argument is determined by i
 
 When you use [aggregation factories](basic.md#aggregationfactory), a `Tuple` containing a value and a weight is passed as the first [AGGREGATE_BY](aggregation.md#aggregate-by) argument.
 
-### Examples {#examples14}
+### Examples {#examples15}
 
 ```yql
 SELECT
@@ -438,7 +443,7 @@ The format of the result is totally similar to [adaptive histograms](aggregation
 
 If the spread of input values is uncontrollably large, we recommend that you specify the minimum and maximum values to prevent potential failures due to high memory consumption.
 
-### Examples {#examples15}
+### Examples {#examples16}
 
 ```yql
 SELECT
@@ -481,7 +486,7 @@ Examples of such behavior can be found below.
 
 To skip `NULL` values during aggregation, use the `MIN`/`MAX` or `BIT_AND`/`BIT_OR`/`BIT_XOR` functions.
 
-### Examples {#examples16}
+### Examples {#examples17}
 
 ```yql
 $data = [
@@ -510,7 +515,7 @@ FROM AS_TABLE($data);
 
 Apply the relevant bitwise operation to all values of a numeric column or expression.
 
-### Examples {#examples17}
+### Examples {#examples18}
 
 ```yql
 SELECT
@@ -531,7 +536,7 @@ Applying an [aggregation factory](basic.md#aggregationfactory) to all values of 
 1. Column, `DISTINCT` column or expression.
 2. Factory.
 
-### Examples {#examples18}
+### Examples {#examples19}
 
 ```yql
 $count_factory = AggregationFactory("COUNT");

@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/syntax/drop-backup-collection.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/drop-backup-collection.md"
 description: "Выражение DROP BACKUP COLLECTION удаляет коллекцию резервных копий и все содержащиеся в ней резервные копии. DROP BACKUP COLLECTION collection_name; Параметры."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # DROP BACKUP COLLECTION

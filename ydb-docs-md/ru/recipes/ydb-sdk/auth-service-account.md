@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/recipes/ydb-sdk/auth-service-account.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/recipes/ydb-sdk/auth-service-account.md"
 description: "Ниже приведены примеры кода аутентификации при помощи файла сервисного аккаунта в разных YDB SDK. C++. Go. Java. JavaScript. Python. C#. Rust. PHP. Native SDK."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Аутентификация при помощи файла сервисного аккаунта

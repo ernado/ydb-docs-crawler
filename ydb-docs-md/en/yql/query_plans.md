@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/query_plans.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/query_plans.md"
 description: "To understand how a query will be executed, you can build and analyze its plan. The query plan structure in YDB is represented as a graph, where each node conta"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Query plan structure

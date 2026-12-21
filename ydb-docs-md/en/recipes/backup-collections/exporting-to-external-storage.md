@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/recipes/backup-collections/exporting-to-external-storage.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/recipes/backup-collections/exporting-to-external-storage.md"
 description: "Export backup collections to S3-compatible storage or filesystem for disaster recovery. Export to S3."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Exporting Backups to External Storage

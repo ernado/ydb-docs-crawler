@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/syntax/pragma.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/pragma.md"
 description: "Определение. Переопределение настроек. Синтаксис. PRAGMA x.y = \"z\"; или PRAGMA x.y(\"z\", \"z2\", \"z3\");: x — (опционально) категория настройки."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # PRAGMA
@@ -78,14 +78,6 @@ SELECT * FROM test;
 ```
 
 Префикс не добавляется, если имя таблицы указано как абсолютный путь (начинается с /).
-
-### UseTablePrefixForEach {#use-table-prefix-for-each}
-
-| Тип значения | По умолчанию |
-| --- | --- |
-| Флаг | false |
-
-`EACH` использует [TablePathPrefix](pragma.md#table-path-prefix) для каждого элемента списка.
 
 ### Warning
 
@@ -265,6 +257,19 @@ SELECT * FROM test;
 
 При включенном режиме для строковых литералов без суффиксов вида "foo"/'bar'/@@multiline@@ будет генерироваться предупреждение. Его можно подавить, если явно выбрать суффикс `s` для типа `String`, либо `u` для типа `Utf8`.  
  WarnUntypedStringLiterals является [scoped](pragma.md#pragmascope) настройкой.
+
+### SimplePg
+
+`SimplePg`/`DisableSimplePg`
+
+| Тип значения | По умолчанию |
+| --- | --- |
+| Флаг | false |
+
+При включенном режиме функции из модуля [SimplePg](../udf/list/simple_pg.md) можно вызывать без префикса. Имена функций, поддерживаемых `SimplePg`, перенаправляются в этот модуль также в явно квалифицированных вызовах, например `Math::Round` вызывает `SimplePg::round`.  
+ При выключенном режиме для вызова этих функций требуется префикс `SimplePg::`.
+
+`SimplePg` является [scoped](pragma.md#pragmascope) настройкой.
 
 ### AllowDotInAlias
 

@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/syntax/declare.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/declare.md"
 description: "Объявляет типизированное именованное выражение, значение для которого будет передано параметром отдельно от текста запроса. Параметризация дает возможность отде"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # DECLARE
@@ -21,11 +21,11 @@ revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 ## Синтаксис {#sintaksis}
 
 ```yql
-DECLARE $named-node AS data_type;
+DECLARE $named_node AS data_type;
 ```
 
 1. Ключевое слово `DECLARE`.
-2. `$named-node` — имя, по которому можно будет обращаться к переданному значению, должно начинаться с символа `$`.
+2. `$named_node` — имя, по которому можно будет обращаться к переданному значению, должно начинаться с символа `$`.
 3. Ключевое слово `AS`.
 4. `data_type` — тип данных [в виде строки в принятом формате](../types/type_string.md).
 

@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/syntax/insert_into.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/insert_into.md"
 description: "Warning."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # INSERT INTO
@@ -24,13 +24,13 @@ Adds rows to the table. If you try to insert a row into a table with an existing
 - Adding constant values using [`VALUES`](values.md).
 
   ```yql
-  INSERT INTO my_table (Key1, Key2, Value1, Value2)
+  INSERT INTO my_table (Column1, Column2, Column3, Column4)
   VALUES (345987,'ydb', 'Pied piper', 1414);
   COMMIT;
   ```
 
   ```yql
-  INSERT INTO my_table (key, value)
+  INSERT INTO my_table (Column1, Column2)
   VALUES ("foo", 1), ("bar", 2);
   ```
 
@@ -38,8 +38,8 @@ Adds rows to the table. If you try to insert a row into a table with an existing
 
   ```yql
   INSERT INTO my_table
-  SELECT Key AS Key1, "Empty" AS Key2, Value AS Value1
-  FROM my_table1;
+  SELECT SourceTableColumn1 AS MyTableColumn1, "Empty" AS MyTableColumn2, SourceTableColumn2 AS MyTableColumn3
+  FROM source_table;
   ```
 
 When working with [external file data sources](../../../concepts/datamodel/external_data_source.md), you can specify additional parameters:

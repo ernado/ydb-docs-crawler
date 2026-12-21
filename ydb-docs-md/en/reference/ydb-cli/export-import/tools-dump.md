@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/ydb-cli/export-import/tools-dump.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/export-import/tools-dump.md"
 description: "Cluster."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Exporting data to the file system
@@ -38,9 +38,6 @@ A [cluster configuration](../../../devops/configuration-management/configuration
 The `admin database dump` command dumps the database' data and metadata to the client file system in the format described in [File structure of an export](file-structure.md):
 
 > [!WARNING]
-> Currently, this command does not process column tables. To export data from column tables, you can use [external data sources](../../../concepts/datamodel/external_data_source.md). For more information, see [Exporting data to S3 object storage](../../../concepts/query_execution/federated_query/s3/write_data.md#export-to-s3).
-
-> [!WARNING]
 > Currently, this command does not process [secrets](../../../concepts/datamodel/secrets.md). You must [create](../../../yql/reference/syntax/create-secret.md) secrets manually during restore before restoring objects that use them, such as [data transfers](../../../concepts/transfer.md).
 
 ```bash
@@ -63,9 +60,6 @@ A [database configuration](../../../devops/configuration-management/configuratio
 ## Schema objects
 
 The `tools dump` command dumps the schema objects to the client file system in the format described in [File structure of an export](file-structure.md):
-
-> [!WARNING]
-> Currently, this command does not process column tables. To export data from column tables, you can use [external data sources](../../../concepts/datamodel/external_data_source.md). For more information, see [Exporting data to S3 object storage](../../../concepts/query_execution/federated_query/s3/write_data.md#export-to-s3).
 
 > [!WARNING]
 > Currently, this command does not process [secrets](../../../concepts/datamodel/secrets.md). You must [create](../../../yql/reference/syntax/create-secret.md) secrets manually during restore before restoring objects that use them, such as [data transfers](../../../concepts/transfer.md).

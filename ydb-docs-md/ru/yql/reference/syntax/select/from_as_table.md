@@ -7,14 +7,16 @@ lang: "ru"
 source_path: "ru/core/yql/reference/syntax/select/from_as_table.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/select/from_as_table.md"
 description: "Обращение к именованным выражениям как к таблицам с помощью функции AS_TABLE."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # FROM AS_TABLE
 
 Обращение к именованным выражениям как к таблицам с помощью функции `AS_TABLE`.
 
-`AS_TABLE($variable)` позволяет использовать значение `$variable` в качестве источника данных для запроса. При этом переменная `$variable` должна иметь тип `List<Struct<...>>`.
+`AS_TABLE($variable)` позволяет использовать значение `$variable` в качестве источника данных для запроса. Например, переменная `$variable` может иметь тип `List<Struct<...>>`, `Optional<Struct<...>>` или быть лямбдой без аргументов, возвращающей `Stream<Struct<...>>`.
+
+При этом, если `$variable` имеет тип `Optional<List<Struct<...>>>`, то будет ошибка запроса: `Optional` в этом контексте преобразуется в список из нуля или одного элемента, а типом элемента остаётся `List<Struct<...>>` вместо требуемого `Struct<...>`. Привести тип `Optional<List<Struct<...>>>` к типу `List<Struct<...>>` можно, например, с помощью функции [Coalesce](../../builtins/basic.md#coalesce) или [Unwrap](../../builtins/basic.md#unwrap). Чтобы считать отсутствующий список пустой таблицей, используйте `AS_TABLE(Coalesce($variable, []))`. `Unwrap` подходит только для присутствующего optional-списка, иначе запрос завершается с ошибкой.
 
 ## Пример {#primer}
 

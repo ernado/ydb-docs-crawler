@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/configuration/system_tablet_backup_config.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/configuration/system_tablet_backup_config.md"
 description: "Механизм резервного копирования системных таблеток обеспечивает инкрементальное копирование метаданных кластера — таких как Hive, BSController и SchemeShard — н"
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # system_tablet_backup_config

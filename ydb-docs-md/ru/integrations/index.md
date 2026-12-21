@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/integrations/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/integrations/index.md"
 description: "В данном разделе приведена основная информация про интеграции YDB со сторонними системами. Примечание."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Интеграции YDB
@@ -97,6 +97,7 @@ revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
 | Инструмент | Инструкция |
 | --- | --- |
 | [LangChain](https://python.langchain.com/docs/introduction/) | [Инструкция](vectorsearch/langchain.md) |
+| [LlamaIndex](https://developers.llamaindex.ai/python/framework/) | [Инструкция](vectorsearch/llamaindex.md) |
 | [Mem0](https://mem0.ai/) | [Инструкция](vectorsearch/mem0.md) |
 
 ## Конвертация SQL-диалектов {#sql-translation}

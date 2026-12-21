@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/ydb-cli/export-import/tools-restore.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-cli/export-import/tools-restore.md"
 description: "Кластер."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Загрузка из файловой системы
@@ -48,9 +48,6 @@ ydb [connection options] admin cluster restore -i <PATH> [options]
 Команда `admin database restore` восстанавливает базу данных из резервной копии на файловой системы, ранее выгруженную туда командой `admin database dump`, или подготовленную вручную в соответствии с правилами, описанными в статье [Файловая структура выгрузки](file-structure.md):
 
 > [!WARNING]
-> На текущий момент данная команда не восстанавливает данные колоночных таблиц (эти данные не выгружаются в резервную копию). Для импорта данных из колоночных таблиц можно использовать [внешние источники данных](../../../concepts/datamodel/external_data_source.md). Подробнее см. в статье [Импорт данных](../../../concepts/query_execution/federated_query/import_and_export.md#import).
-
-> [!WARNING]
 > На текущий момент данная команда не восстанавливает [секреты](../../../concepts/datamodel/secrets.md) (эти данные не выгружаются в резервную копию). Секреты необходимо [создавать](../../../yql/reference/syntax/create-secret.md) при восстановлении вручную до того, как будут восстановлены использующие их объекты, такие как, например, [трансферы данных](../../../concepts/transfer.md).
 
 ```bash
@@ -81,9 +78,6 @@ ydb [connection options] admin database restore -i <PATH> [options]
 ## Объекты схемы данных {#schema-objects}
 
 Команда `tools restore` создает в базе данных объекты схемы данных и загружает в них данные из файловой системы, ранее выгруженные туда командой `tools dump`, или подготовленные вручную в соответствии с правилами, описанными в статье [Файловая структура](file-structure.md):
-
-> [!WARNING]
-> На текущий момент данная команда не восстанавливает данные колоночных таблиц (эти данные не выгружаются в резервную копию). Для импорта данных из колоночных таблиц можно использовать [внешние источники данных](../../../concepts/datamodel/external_data_source.md). Подробнее см. в статье [Импорт данных](../../../concepts/query_execution/federated_query/import_and_export.md#import).
 
 > [!WARNING]
 > На текущий момент данная команда не восстанавливает [секреты](../../../concepts/datamodel/secrets.md) (эти данные не выгружаются в резервную копию). Секреты необходимо [создавать](../../../yql/reference/syntax/create-secret.md) при восстановлении вручную до того, как будут восстановлены использующие их объекты, такие как, например, [трансферы данных](../../../concepts/transfer.md).

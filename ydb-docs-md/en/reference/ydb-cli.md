@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/ydb-cli/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/index.md"
 description: "The YDB CLI provides software for managing your data in YDB. To use the YDB CLI, first install it and then set up the connection and authentication."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # YDB CLI

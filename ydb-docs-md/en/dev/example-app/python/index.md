@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/dev/example-app/python/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/dev/example-app/python/index.md"
 description: "This page contains a detailed description of the code of a test app that is available as part of the YDB Python SDK. Downloading and starting."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Example app in Python

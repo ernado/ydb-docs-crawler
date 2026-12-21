@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/kafka-api/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/kafka-api/index.md"
 description: "YDB поддерживает работу с топиками по протоколу Kafka версия 3.4.0. Документация по SDK содержит следующие разделы: Аутентификация. Чтение и запись."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Kafka API

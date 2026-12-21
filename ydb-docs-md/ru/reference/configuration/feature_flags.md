@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/configuration/feature_flags.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/configuration/feature_flags.md"
 description: "В рамках классического подхода feature toggling проект YDB реализует механизм фича-флагов."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # feature_flags
@@ -90,6 +90,8 @@ feature_flags:
 | `enable_topic_compactification_by_key` | Включение компактификации топиков в [YDB Topics Kafka API](../kafka-api/index.md) |
 | `enable_kafka_transactions` | Включение транзакций в [YDB Topics Kafka API](../kafka-api/index.md) |
 | `enable_external_data_sources` | Включение [внешних источников данных](../../concepts/datamodel/external_data_source.md) |
+| `enable_grpc_audit` | Включение [аудита](../../security/audit-log.md) изменений состояния gRPC-соединения |
+| `enable_fs_backups` | Включение операций [резервного копирования и восстановления на сетевую файловую систему](../../concepts/backup.md) |
 | `switch_to_config_v2` | Переход с конфигурации V1 на [конфигурацию V2](../../devops/configuration-management/migration/migration-to-v2.md) |
 | `enable_streaming_queries` | Включение [потоковых запросов](../../concepts/streaming-query/streaming-query.md) |
 | `enable_stable_node_names` | Включение [стабильных имен динамических узлов](node_broker_config.md) |

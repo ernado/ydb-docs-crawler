@@ -7,14 +7,16 @@ lang: "en"
 source_path: "en/core/yql/reference/syntax/select/from_as_table.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/select/from_as_table.md"
 description: "Accessing named expressions as tables using the AS_TABLE function."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # FROM AS_TABLE
 
 Accessing named expressions as tables using the `AS_TABLE` function.
 
-`AS_TABLE($variable)` lets you use the value of `$variable` as the data source for the query. In this case, the variable `$variable` must have the type `List<Struct<...>>`.
+`AS_TABLE($variable)` allows using the value of $variable as the data source for a query. For example, $variable can be of type `List<Struct<...>>`, `Optional<Struct<...>>`, or a lambda with no arguments and returning a `Stream<Struct<...>>`.
+
+If `$variable` is of type `Optional<List<Struct<...>>>`, the query will fail: `Optional` is converted to a list of zero or one element in this context, and its element type remains `List<Struct<...>>` rather than the required `Struct<...>`. You can cast `Optional<List<Struct<...>>>` to `List<Struct<...>>`, for example, using [Coalesce](../../builtins/basic.md#coalesce) or [Unwrap](../../builtins/basic.md#unwrap) functions. Use `AS_TABLE(Coalesce($variable, []))` to treat an absent list as an empty table. `Unwrap` is suitable only when the optional list is present; otherwise, it terminates the query.
 
 ## Example
 

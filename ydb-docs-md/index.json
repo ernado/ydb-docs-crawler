@@ -4,20 +4,20 @@
   "languages": [
     {
       "lang": "en",
-      "revision": "780761e5730f9426e80edd01d9e643ba5ba3c423",
-      "page_count": 727,
+      "revision": "628a039b250b8d43945fdb2f0dc5d8d3a757f1df",
+      "page_count": 730,
       "toc": "toc.en.json",
       "summary": "SUMMARY.en.md"
     },
     {
       "lang": "ru",
-      "revision": "780761e5730f9426e80edd01d9e643ba5ba3c423",
-      "page_count": 739,
+      "revision": "628a039b250b8d43945fdb2f0dc5d8d3a757f1df",
+      "page_count": 742,
       "toc": "toc.ru.json",
       "summary": "SUMMARY.ru.md"
     }
   ],
-  "page_count": 1466,
+  "page_count": 1472,
   "pages": [
     {
       "doc_path": "en/",
@@ -874,7 +874,7 @@
       "description": " This section describes the specifics of YQL implementation for YDB transactions. Query Language.",
       "source_path": "en/core/concepts/transactions.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/concepts/transactions.md",
-      "bytes": 10711,
+      "bytes": 10970,
       "lang": "en"
     },
     {
@@ -1204,7 +1204,7 @@
       "description": " There are two products based on the source code from the YDB repository with independent release cycles: YDB server. YDB command-line interface (CLI).",
       "source_path": "en/core/contributor/manage-releases.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/contributor/manage-releases.md",
-      "bytes": 7322,
+      "bytes": 7516,
       "lang": "en"
     },
     {
@@ -1468,7 +1468,7 @@
       "description": "Resource pools allow you to isolate database resources between running queries or configure resource allocation strategies in case of oversubscription (allocati",
       "source_path": "en/core/dev/resource-consumption-management.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/dev/resource-consumption-management.md",
-      "bytes": 13299,
+      "bytes": 13723,
       "lang": "en"
     },
     {
@@ -2172,7 +2172,7 @@
       "description": " Warning.",
       "source_path": "en/core/devops/configuration-management/migration/migration-to-v2.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/devops/configuration-management/migration/migration-to-v2.md",
-      "bytes": 11000,
+      "bytes": 12013,
       "lang": "en"
     },
     {
@@ -2733,7 +2733,7 @@
       "description": " This section provides the main information about YDB integrations with third-party systems. Note.",
       "source_path": "en/core/integrations/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/integrations/index.md",
-      "bytes": 5049,
+      "bytes": 5156,
       "lang": "en"
     },
     {
@@ -3104,10 +3104,10 @@
       "url": "https://ydb.tech/docs/en/integrations/vectorsearch/?version=v26.1",
       "file": "en/integrations/vectorsearch/index.md",
       "title": "Vector search",
-      "description": " Tool Guide. LangChain. Guide. Mem0. Guide.",
+      "description": " Tool Guide. LangChain. Guide. LlamaIndex. Guide. Mem0. Guide.",
       "source_path": "en/core/integrations/vectorsearch/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/integrations/vectorsearch/index.md",
-      "bytes": 638,
+      "bytes": 751,
       "lang": "en"
     },
     {
@@ -3119,6 +3119,17 @@
       "source_path": "en/core/integrations/vectorsearch/langchain.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/integrations/vectorsearch/langchain.md",
       "bytes": 8007,
+      "lang": "en"
+    },
+    {
+      "doc_path": "en/integrations/vectorsearch/llamaindex",
+      "url": "https://ydb.tech/docs/en/integrations/vectorsearch/llamaindex?version=v26.1",
+      "file": "en/integrations/vectorsearch/llamaindex.md",
+      "title": "LlamaIndex",
+      "description": "LlamaIndex is a Python framework for building applications that retrieve information from your data and pass it to a language model. The llama-index-ydb integra",
+      "source_path": "en/core/integrations/vectorsearch/llamaindex.md",
+      "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/integrations/vectorsearch/llamaindex.md",
+      "bytes": 8247,
       "lang": "en"
     },
     {
@@ -4119,7 +4130,7 @@
       "description": " YDB implements feature flags following the established feature toggling approach.",
       "source_path": "en/core/reference/configuration/feature_flags.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/configuration/feature_flags.md",
-      "bytes": 7720,
+      "bytes": 8063,
       "lang": "en"
     },
     {
@@ -5186,7 +5197,7 @@
       "description": " Cluster.",
       "source_path": "en/core/reference/ydb-cli/export-import/tools-dump.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/export-import/tools-dump.md",
-      "bytes": 8261,
+      "bytes": 7575,
       "lang": "en"
     },
     {
@@ -5197,7 +5208,7 @@
       "description": " Cluster.",
       "source_path": "en/core/reference/ydb-cli/export-import/tools-restore.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/export-import/tools-restore.md",
-      "bytes": 13129,
+      "bytes": 12305,
       "lang": "en"
     },
     {
@@ -5384,7 +5395,7 @@
       "description": "You can use the ydb sql subcommand to execute an SQL query. The query can be of any type (DDL, DML, etc.) and can consist of several subqueries. The ydb sql sub",
       "source_path": "en/core/reference/ydb-cli/sql.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/sql.md",
-      "bytes": 5722,
+      "bytes": 6566,
       "lang": "en"
     },
     {
@@ -6404,10 +6415,10 @@
       "url": "https://ydb.tech/docs/en/yql/reference/builtins/aggregation?version=v26.1",
       "file": "en/yql/reference/builtins/aggregation.md",
       "title": "Aggregate functions",
-      "description": " COUNT.",
+      "description": " Note.",
       "source_path": "en/core/yql/reference/builtins/aggregation.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/aggregation.md",
-      "bytes": 20274,
+      "bytes": 20669,
       "lang": "en"
     },
     {
@@ -6418,7 +6429,7 @@
       "description": "Below are the general-purpose functions. For specialized functions, there are separate articles: aggregate functions, window functions, and functions for lists,",
       "source_path": "en/core/yql/reference/builtins/basic.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/basic.md",
-      "bytes": 38411,
+      "bytes": 47904,
       "lang": "en"
     },
     {
@@ -6440,7 +6451,7 @@
       "description": " DictCreate.",
       "source_path": "en/core/yql/reference/builtins/dict.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/dict.md",
-      "bytes": 7713,
+      "bytes": 23678,
       "lang": "en"
     },
     {
@@ -6462,7 +6473,7 @@
       "description": " ListCreate.",
       "source_path": "en/core/yql/reference/builtins/list.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/list.md",
-      "bytes": 14521,
+      "bytes": 14891,
       "lang": "en"
     },
     {
@@ -6473,7 +6484,7 @@
       "description": " TryMember. Trying to get a field from the structure. If it's not found among the fields or null in the structure value, use the default value. Arguments:",
       "source_path": "en/core/yql/reference/builtins/struct.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/struct.md",
-      "bytes": 10109,
+      "bytes": 10625,
       "lang": "en"
     },
     {
@@ -6484,7 +6495,7 @@
       "description": " FormatType.",
       "source_path": "en/core/yql/reference/builtins/types.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/types.md",
-      "bytes": 17654,
+      "bytes": 20194,
       "lang": "en"
     },
     {
@@ -6495,7 +6506,7 @@
       "description": " The syntax for calling window functions is detailed in a separate article. Aggregate functions. All aggregate functions can also be used as window functions.",
       "source_path": "en/core/yql/reference/builtins/window.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/builtins/window.md",
-      "bytes": 6523,
+      "bytes": 6513,
       "lang": "en"
     },
     {
@@ -7034,7 +7045,7 @@
       "description": "The invocation of CREATE TABLE creates a table with the specified data schema and primary key columns ( PRIMARY KEY ). It also allows defining secondary indexes",
       "source_path": "en/core/yql/reference/syntax/create_table/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/create_table/index.md",
-      "bytes": 11913,
+      "bytes": 11933,
       "lang": "en"
     },
     {
@@ -7298,7 +7309,7 @@
       "description": " String concatenation. Executed using the binary operator ||. As with other binary operators, if the data on either side is NULL, the result is also NULL.",
       "source_path": "en/core/yql/reference/syntax/expressions.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/expressions.md",
-      "bytes": 20206,
+      "bytes": 20340,
       "lang": "en"
     },
     {
@@ -7320,7 +7331,7 @@
       "description": " Warning.",
       "source_path": "en/core/yql/reference/syntax/insert_into.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/insert_into.md",
-      "bytes": 4291,
+      "bytes": 4364,
       "lang": "en"
     },
     {
@@ -7353,7 +7364,7 @@
       "description": " The query in the YQL language is a valid UTF-8 text consisting of statements separated by semicolons (; ). The last semicolon can be omitted.",
       "source_path": "en/core/yql/reference/syntax/lexer.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/lexer.md",
-      "bytes": 9455,
+      "bytes": 9268,
       "lang": "en"
     },
     {
@@ -7375,7 +7386,7 @@
       "description": " Definition. Redefinition of settings. Syntax. PRAGMA x.y = \"z\"; or PRAGMA x.y(\"z\", \"z2\", \"z3\");: x: (optional) The category of the setting.",
       "source_path": "en/core/yql/reference/syntax/pragma.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/pragma.md",
-      "bytes": 11225,
+      "bytes": 11526,
       "lang": "en"
     },
     {
@@ -7463,7 +7474,7 @@
       "description": " FLATTEN BY. Converts rows in the source table using vertical unpacking of containers of variable length (lists or dictionaries). For example: Source table:",
       "source_path": "en/core/yql/reference/syntax/select/flatten.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/select/flatten.md",
-      "bytes": 5309,
+      "bytes": 6552,
       "lang": "en"
     },
     {
@@ -7474,7 +7485,7 @@
       "description": " FROM.",
       "source_path": "en/core/yql/reference/syntax/select/from.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/select/from.md",
-      "bytes": 944,
+      "bytes": 1091,
       "lang": "en"
     },
     {
@@ -7485,7 +7496,7 @@
       "description": " Accessing named expressions as tables using the AS_TABLE function.",
       "source_path": "en/core/yql/reference/syntax/select/from_as_table.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/select/from_as_table.md",
-      "bytes": 1675,
+      "bytes": 2353,
       "lang": "en"
     },
     {
@@ -7650,7 +7661,7 @@
       "description": " Specified after the data source in FROM and used to provide additional hints for table usage. Hints cannot be specified for subqueries and named expressions.",
       "source_path": "en/core/yql/reference/syntax/select/with.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/select/with.md",
-      "bytes": 6592,
+      "bytes": 5091,
       "lang": "en"
     },
     {
@@ -7658,10 +7669,10 @@
       "url": "https://ydb.tech/docs/en/yql/reference/syntax/select/without?version=v26.1",
       "file": "en/yql/reference/syntax/select/without.md",
       "title": "WITHOUT",
-      "description": " Excluding columns from the result of SELECT *. Examples. SELECT * WITHOUT foo, bar FROM my_table;",
+      "description": " Excluding columns from the result of SELECT *. The IF EXISTS modifier does not throw an error for missing columns. Examples.",
       "source_path": "en/core/yql/reference/syntax/select/without.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/select/without.md",
-      "bytes": 765,
+      "bytes": 913,
       "lang": "en"
     },
     {
@@ -7735,10 +7746,10 @@
       "url": "https://ydb.tech/docs/en/yql/reference/types/?version=v26.1",
       "file": "en/yql/reference/types/index.md",
       "title": "YQL data types",
-      "description": " This section contains articles on YQL data types: Simple/Primitive types. Serial types. Optional types. Containers. Special types. Type casting.",
+      "description": " This section contains articles on YQL data types: Simple/Primitive types. Serial types. Optional types. Containers. Special types. Linear types. Type casting.",
       "source_path": "en/core/yql/reference/types/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/types/index.md",
-      "bytes": 890,
+      "bytes": 932,
       "lang": "en"
     },
     {
@@ -7772,6 +7783,17 @@
       "source_path": "en/core/yql/reference/types/json.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/types/json.md",
       "bytes": 4867,
+      "lang": "en"
+    },
+    {
+      "doc_path": "en/yql/reference/types/linear",
+      "url": "https://ydb.tech/docs/en/yql/reference/types/linear?version=v26.1",
+      "file": "en/yql/reference/types/linear.md",
+      "title": "Linear Types",
+      "description": " Most types in YQL are immutable, meaning expressions return new values ​​rather than modify existing ones.",
+      "source_path": "en/core/yql/reference/types/linear.md",
+      "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/types/linear.md",
+      "bytes": 4134,
       "lang": "en"
     },
     {
@@ -7848,7 +7870,7 @@
       "description": "Many application functions that on the one hand are too specific to become part of the YQL core, and on the other hand might be useful to a wide range of users,",
       "source_path": "en/core/yql/reference/udf/list/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/udf/list/index.md",
-      "bytes": 1136,
+      "bytes": 1163,
       "lang": "en"
     },
     {
@@ -7859,7 +7881,7 @@
       "description": "The DateTime module provides a set of functions for working with dates and times in YDB. These functions support all available timestamp and interval data types",
       "source_path": "en/core/yql/reference/udf/list/datetime.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/udf/list/datetime.md",
-      "bytes": 29657,
+      "bytes": 30810,
       "lang": "en"
     },
     {
@@ -7870,7 +7892,7 @@
       "description": " A set of commonly used hash functions. List of functions. Digest::Crc32c(String{Flags::AutoMap}) -> Uint32.",
       "source_path": "en/core/yql/reference/udf/list/digest.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/udf/list/digest.md",
-      "bytes": 2889,
+      "bytes": 3103,
       "lang": "en"
     },
     {
@@ -7900,10 +7922,10 @@
       "url": "https://ydb.tech/docs/en/yql/reference/udf/list/ip?version=v26.1",
       "file": "en/yql/reference/udf/list/ip.md",
       "title": "Ip",
-      "description": " The Ip module supports both the IPv4 and IPv6 addresses. By default, they are represented as binary strings of 4 and 16 bytes, respectively. List of functions.",
+      "description": " The Ip module supports both the IPv4 and IPv6 addresses. By default, they are represented as binary strings of 4 and 16 bytes, respectively.",
       "source_path": "en/core/yql/reference/udf/list/ip.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/udf/list/ip.md",
-      "bytes": 2404,
+      "bytes": 3369,
       "lang": "en"
     },
     {
@@ -7925,7 +7947,7 @@
       "description": " A set of wrappers around the functions from the libm library and the Yandex utilities. Constants List of functions. Math::Pi() -> Double. Math::E() -> Double.",
       "source_path": "en/core/yql/reference/udf/list/math.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/udf/list/math.md",
-      "bytes": 5027,
+      "bytes": 5515,
       "lang": "en"
     },
     {
@@ -7958,7 +7980,7 @@
       "description": " List of functions.",
       "source_path": "en/core/yql/reference/udf/list/re2.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/udf/list/re2.md",
-      "bytes": 6952,
+      "bytes": 8456,
       "lang": "en"
     },
     {
@@ -7973,6 +7995,17 @@
       "lang": "en"
     },
     {
+      "doc_path": "en/yql/reference/udf/list/simple_pg",
+      "url": "https://ydb.tech/docs/en/yql/reference/udf/list/simple_pg?version=v26.1",
+      "file": "en/yql/reference/udf/list/simple_pg.md",
+      "title": "SimplePg",
+      "description": " The SimplePg module provides access to some functions from the PostgreSQL codebase, with input and output arguments adapted to primitive types.",
+      "source_path": "en/core/yql/reference/udf/list/simple_pg.md",
+      "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/udf/list/simple_pg.md",
+      "bytes": 8105,
+      "lang": "en"
+    },
+    {
       "doc_path": "en/yql/reference/udf/list/string",
       "url": "https://ydb.tech/docs/en/yql/reference/udf/list/string?version=v26.1",
       "file": "en/yql/reference/udf/list/string.md",
@@ -7980,7 +8013,7 @@
       "description": " Functions for ASCII strings: List of functions. String::Base64Encode(String{Flags:AutoMap}) -> String. String::Base64Decode(String) -> String?",
       "source_path": "en/core/yql/reference/udf/list/string.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/udf/list/string.md",
-      "bytes": 6071,
+      "bytes": 8706,
       "lang": "en"
     },
     {
@@ -8013,7 +8046,7 @@
       "description": " YSON is a JSON-like data format developed at Yandex. Similarities with JSON: Does not have a strict scheme.",
       "source_path": "en/core/yql/reference/udf/list/yson.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/udf/list/yson.md",
-      "bytes": 15365,
+      "bytes": 39948,
       "lang": "en"
     },
     {
@@ -8860,7 +8893,7 @@
       "description": " Этот раздел описывает особенности реализации YQL для YDB транзакций. Язык запросов.",
       "source_path": "ru/core/concepts/transactions.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/concepts/transactions.md",
-      "bytes": 17903,
+      "bytes": 18282,
       "lang": "ru"
     },
     {
@@ -9476,7 +9509,7 @@
       "description": "Пулы ресурсов позволяют изолировать ресурсы баз данных между выполняемыми запросами или же настраивать стратегии распределения ресурсов в случае переподписки (з",
       "source_path": "ru/core/dev/resource-consumption-management.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/dev/resource-consumption-management.md",
-      "bytes": 22369,
+      "bytes": 23059,
       "lang": "ru"
     },
     {
@@ -9586,7 +9619,7 @@
       "description": "Для получения служебной информации о состоянии базы данных можно обращаться к системным представлениям (system views). Они доступны из корня дерева базы данных ",
       "source_path": "ru/core/dev/system-views.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/dev/system-views.md",
-      "bytes": 49980,
+      "bytes": 50413,
       "lang": "ru"
     },
     {
@@ -10202,7 +10235,7 @@
       "description": " Важно.",
       "source_path": "ru/core/devops/configuration-management/migration/migration-to-v2.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/devops/configuration-management/migration/migration-to-v2.md",
-      "bytes": 15825,
+      "bytes": 17541,
       "lang": "ru"
     },
     {
@@ -10763,7 +10796,7 @@
       "description": " В данном разделе приведена основная информация про интеграции YDB со сторонними системами. Примечание.",
       "source_path": "ru/core/integrations/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/integrations/index.md",
-      "bytes": 7140,
+      "bytes": 7262,
       "lang": "ru"
     },
     {
@@ -11134,10 +11167,10 @@
       "url": "https://ydb.tech/docs/ru/integrations/vectorsearch/?version=v26.1",
       "file": "ru/integrations/vectorsearch/index.md",
       "title": "Векторный поиск",
-      "description": " Инструмент Инструкция. LangChain. Инструкция. Mem0. Инструкция.",
+      "description": " Инструмент Инструкция. LangChain. Инструкция. LlamaIndex. Инструкция. Mem0. Инструкция.",
       "source_path": "ru/core/integrations/vectorsearch/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/integrations/vectorsearch/index.md",
-      "bytes": 792,
+      "bytes": 935,
       "lang": "ru"
     },
     {
@@ -11149,6 +11182,17 @@
       "source_path": "ru/core/integrations/vectorsearch/langchain.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/integrations/vectorsearch/langchain.md",
       "bytes": 13720,
+      "lang": "ru"
+    },
+    {
+      "doc_path": "ru/integrations/vectorsearch/llamaindex",
+      "url": "https://ydb.tech/docs/ru/integrations/vectorsearch/llamaindex?version=v26.1",
+      "file": "ru/integrations/vectorsearch/llamaindex.md",
+      "title": "LlamaIndex",
+      "description": "LlamaIndex позволяет создавать на Python приложения, которые ищут информацию в ваших данных и передают её языковой модели. Интеграция llama-index-ydb использует",
+      "source_path": "ru/core/integrations/vectorsearch/llamaindex.md",
+      "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/integrations/vectorsearch/llamaindex.md",
+      "bytes": 12186,
       "lang": "ru"
     },
     {
@@ -12204,7 +12248,7 @@
       "description": " В рамках классического подхода feature toggling проект YDB реализует механизм фича-флагов.",
       "source_path": "ru/core/reference/configuration/feature_flags.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/configuration/feature_flags.md",
-      "bytes": 12705,
+      "bytes": 13076,
       "lang": "ru"
     },
     {
@@ -13304,7 +13348,7 @@
       "description": " Кластер. Команда admin сluster dump выгружает в клиентскую файловую систему метаданные кластера, в описанном в статье Файловая структура выгрузки формате:",
       "source_path": "ru/core/reference/ydb-cli/export-import/tools-dump.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-cli/export-import/tools-dump.md",
-      "bytes": 13884,
+      "bytes": 12772,
       "lang": "ru"
     },
     {
@@ -13315,7 +13359,7 @@
       "description": " Кластер.",
       "source_path": "ru/core/reference/ydb-cli/export-import/tools-restore.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-cli/export-import/tools-restore.md",
-      "bytes": 22257,
+      "bytes": 21045,
       "lang": "ru"
     },
     {
@@ -13502,7 +13546,7 @@
       "description": "С помощью подкоманды ydb sql вы можете выполнить SQL-запрос. Запрос может быть любого типа (DDL, DML и т.д.), а так же состоять из нескольких подзапросов. Подко",
       "source_path": "ru/core/reference/ydb-cli/sql.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-cli/sql.md",
-      "bytes": 8728,
+      "bytes": 10077,
       "lang": "ru"
     },
     {
@@ -14533,10 +14577,10 @@
       "url": "https://ydb.tech/docs/ru/yql/reference/builtins/aggregation?version=v26.1",
       "file": "ru/yql/reference/builtins/aggregation.md",
       "title": "Агрегатные функции",
-      "description": " COUNT Сигнатура. COUNT (*)-> Uint64 COUNT (T)-> Uint64 COUNT (T?)-> Uint64.",
+      "description": " Примечание.",
       "source_path": "ru/core/yql/reference/builtins/aggregation.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/aggregation.md",
-      "bytes": 36398,
+      "bytes": 36938,
       "lang": "ru"
     },
     {
@@ -14547,7 +14591,7 @@
       "description": "Ниже описаны функции общего назначения, а для специализированных функций есть отдельные статьи: агрегатные, оконные, а также для работы со списками, словарями, ",
       "source_path": "ru/core/yql/reference/builtins/basic.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/basic.md",
-      "bytes": 64710,
+      "bytes": 77523,
       "lang": "ru"
     },
     {
@@ -14558,7 +14602,7 @@
       "description": "Во время выполнения вычислений можно сгенерировать код, состоящий из узлов S-expressions. Для этого используется механизм представления кода, упакованного в рес",
       "source_path": "ru/core/yql/reference/builtins/codegen.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/codegen.md",
-      "bytes": 9575,
+      "bytes": 9577,
       "lang": "ru"
     },
     {
@@ -14569,7 +14613,7 @@
       "description": " DictCreate Сигнатура. DictCreate (K,V)-> Dict <K,V>.",
       "source_path": "ru/core/yql/reference/builtins/dict.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/dict.md",
-      "bytes": 14858,
+      "bytes": 33976,
       "lang": "ru"
     },
     {
@@ -14577,10 +14621,10 @@
       "url": "https://ydb.tech/docs/ru/yql/reference/builtins/json?version=v26.1",
       "file": "ru/yql/reference/builtins/json.md",
       "title": "Функции для работы с JSON",
-      "description": "JSON - слабо схематизированный формат данных, представленный в YQL типом Json. В отличии от реляционных таблиц, JSON может хранить данные, для которых схема не ",
+      "description": "JSON - слабо схематизированный формат данных, представленный в YQL типом Json. В отличие от реляционных таблиц, JSON может хранить данные, для которых схема не ",
       "source_path": "ru/core/yql/reference/builtins/json.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/json.md",
-      "bytes": 61223,
+      "bytes": 61154,
       "lang": "ru"
     },
     {
@@ -14591,7 +14635,7 @@
       "description": " ListCreate.",
       "source_path": "ru/core/yql/reference/builtins/list.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/list.md",
-      "bytes": 31523,
+      "bytes": 31853,
       "lang": "ru"
     },
     {
@@ -14602,7 +14646,7 @@
       "description": " TryMember. Попытка получить значение поля из структуры, а в случае его отсутствия среди полей или null в значении структуры использовать значение по умолчанию.",
       "source_path": "ru/core/yql/reference/builtins/struct.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/struct.md",
-      "bytes": 18113,
+      "bytes": 18942,
       "lang": "ru"
     },
     {
@@ -14613,7 +14657,7 @@
       "description": " Помимо обычных функций, которые работают с конкретными значениями (типа FIND, COALESCE), YQL поддерживает функции для работами с типами.",
       "source_path": "ru/core/yql/reference/builtins/types.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/types.md",
-      "bytes": 31702,
+      "bytes": 34927,
       "lang": "ru"
     },
     {
@@ -14624,7 +14668,7 @@
       "description": " Синтаксис вызова оконных функций подробно описан в отдельной статье. Агрегатные функции. Все агрегатные функции также могут использоваться в роли оконных.",
       "source_path": "ru/core/yql/reference/builtins/window.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/builtins/window.md",
-      "bytes": 8817,
+      "bytes": 8807,
       "lang": "ru"
     },
     {
@@ -15163,7 +15207,7 @@
       "description": "Вызов CREATE TABLE создает таблицу с указанной схемой данных и ключевыми колонками ( PRIMARY KEY ). Позволяет определить вторичные индексы на создаваемой таблиц",
       "source_path": "ru/core/yql/reference/syntax/create_table/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/create_table/index.md",
-      "bytes": 18178,
+      "bytes": 18198,
       "lang": "ru"
     },
     {
@@ -15427,7 +15471,7 @@
       "description": " Конкатенация строк. Выполняется через бинарный оператор ||.",
       "source_path": "ru/core/yql/reference/syntax/expressions.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/expressions.md",
-      "bytes": 32085,
+      "bytes": 32307,
       "lang": "ru"
     },
     {
@@ -15449,7 +15493,7 @@
       "description": " Важно.",
       "source_path": "ru/core/yql/reference/syntax/insert_into.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/insert_into.md",
-      "bytes": 6065,
+      "bytes": 6134,
       "lang": "ru"
     },
     {
@@ -15471,7 +15515,7 @@
       "description": " Позволяет объединить несколько источников данных (подзапросов или таблиц) по равенству значений указанных столбцов или выражений (ключей JOIN ). Синтаксис.",
       "source_path": "ru/core/yql/reference/syntax/select/join.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/select/join.md",
-      "bytes": 8308,
+      "bytes": 8324,
       "lang": "ru"
     },
     {
@@ -15479,10 +15523,10 @@
       "url": "https://ydb.tech/docs/ru/yql/reference/syntax/lexer?version=v26.1",
       "file": "ru/yql/reference/syntax/lexer.md",
       "title": "Лексическая структура",
-      "description": " Запрос на языке YQL представляет собой валидный UTF-8 текст, который состоит из команд (statement) разделенных символом точка с запятой (; ).",
+      "description": "Запрос на языке YQL представляет собой валидный UTF-8 текст, который состоит из команд (statement), разделенных символом точка с запятой (; ). Последняя точка с",
       "source_path": "ru/core/yql/reference/syntax/lexer.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/lexer.md",
-      "bytes": 20200,
+      "bytes": 20071,
       "lang": "ru"
     },
     {
@@ -15504,7 +15548,7 @@
       "description": " Определение. Переопределение настроек. Синтаксис. PRAGMA x.y = \"z\"; или PRAGMA x.y(\"z\", \"z2\", \"z3\");: x — (опционально) категория настройки.",
       "source_path": "ru/core/yql/reference/syntax/pragma.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/pragma.md",
-      "bytes": 19695,
+      "bytes": 20207,
       "lang": "ru"
     },
     {
@@ -15592,7 +15636,7 @@
       "description": " FLATTEN BY. Преобразует строки исходной таблицы с помощью вертикального разворачивания контейнеров переменной длины (списков или словарей). Например:",
       "source_path": "ru/core/yql/reference/syntax/select/flatten.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/select/flatten.md",
-      "bytes": 8010,
+      "bytes": 10013,
       "lang": "ru"
     },
     {
@@ -15603,7 +15647,7 @@
       "description": "Источник данных для SELECT. В качестве аргумента может принимать имя таблицы, результат другого SELECT или именованное выражение. К именованным выражениям можно",
       "source_path": "ru/core/yql/reference/syntax/select/from.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/select/from.md",
-      "bytes": 2176,
+      "bytes": 1746,
       "lang": "ru"
     },
     {
@@ -15614,7 +15658,7 @@
       "description": " Обращение к именованным выражениям как к таблицам с помощью функции AS_TABLE.",
       "source_path": "ru/core/yql/reference/syntax/select/from_as_table.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/select/from_as_table.md",
-      "bytes": 2086,
+      "bytes": 3171,
       "lang": "ru"
     },
     {
@@ -15647,7 +15691,7 @@
       "description": " Позволяет объединить несколько источников данных (подзапросов или таблиц) по равенству значений указанных столбцов или выражений (ключей JOIN ). Синтаксис.",
       "source_path": "ru/core/yql/reference/syntax/select/join.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/select/join.md",
-      "bytes": 8325,
+      "bytes": 8341,
       "lang": "ru"
     },
     {
@@ -15768,7 +15812,7 @@
       "description": "Задается после источника данных во FROM и используется для указания дополнительных подсказок использования таблиц. Подсказки нельзя задать для подзапросов и име",
       "source_path": "ru/core/yql/reference/syntax/select/with.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/select/with.md",
-      "bytes": 9393,
+      "bytes": 6891,
       "lang": "ru"
     },
     {
@@ -15776,10 +15820,10 @@
       "url": "https://ydb.tech/docs/ru/yql/reference/syntax/select/without?version=v26.1",
       "file": "ru/yql/reference/syntax/select/without.md",
       "title": "WITHOUT",
-      "description": " Исключение столбцов из результата запроса SELECT *. Примеры. SELECT * WITHOUT foo, bar FROM my_table;",
+      "description": " Исключение столбцов из результата запроса SELECT *. С модификатором IF EXISTS не выдается ошибки для отсутствующих столбцов. Примеры.",
       "source_path": "ru/core/yql/reference/syntax/select/without.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/select/without.md",
-      "bytes": 872,
+      "bytes": 1138,
       "lang": "ru"
     },
     {
@@ -15853,10 +15897,10 @@
       "url": "https://ydb.tech/docs/ru/yql/reference/types/?version=v26.1",
       "file": "ru/yql/reference/types/index.md",
       "title": "Типы данных YQL",
-      "description": " В данном разделе размещены статьи по типам данных YQL: Простые/примитивные типы. Серийные типы. Опциональные типы. Контейнеры. Специальные типы.",
+      "description": " В данном разделе размещены статьи по типам данных YQL: Простые/примитивные типы. Серийные типы. Опциональные типы. Контейнеры. Специальные типы. Линейные типы.",
       "source_path": "ru/core/yql/reference/types/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/types/index.md",
-      "bytes": 1327,
+      "bytes": 1344,
       "lang": "ru"
     },
     {
@@ -15890,6 +15934,17 @@
       "source_path": "ru/core/yql/reference/types/json.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/types/json.md",
       "bytes": 9699,
+      "lang": "ru"
+    },
+    {
+      "doc_path": "ru/yql/reference/types/linear",
+      "url": "https://ydb.tech/docs/ru/yql/reference/types/linear?version=v26.1",
+      "file": "ru/yql/reference/types/linear.md",
+      "title": "Линейные типы",
+      "description": " Большинство типов в YQL являются неизменяемыми, то есть выражения возвращают новые значения, а не меняют существующие.",
+      "source_path": "ru/core/yql/reference/types/linear.md",
+      "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/types/linear.md",
+      "bytes": 7090,
       "lang": "ru"
     },
     {
@@ -15966,7 +16021,7 @@
       "description": "Многие прикладные функции, которые с одной стороны слишком специфичны, чтобы стать частью ядра YQL, а с другой — могут быть полезны широкому кругу пользователей",
       "source_path": "ru/core/yql/reference/udf/list/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/udf/list/index.md",
-      "bytes": 1476,
+      "bytes": 1503,
       "lang": "ru"
     },
     {
@@ -15977,7 +16032,7 @@
       "description": "Модуль DateTime предоставляет набор функций для работы с датами и временем в YDB. Они поддерживают все доступные типы данных временных меток и интервалов как с ",
       "source_path": "ru/core/yql/reference/udf/list/datetime.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/udf/list/datetime.md",
-      "bytes": 37911,
+      "bytes": 39772,
       "lang": "ru"
     },
     {
@@ -15988,7 +16043,7 @@
       "description": "Модуль Digest вычисляют хеши (aka fingerprint'ы) от исходных сообщений. Хеши представляют собой (обычно) некоторую строку небольшого / фиксированного размера. Ф",
       "source_path": "ru/core/yql/reference/udf/list/digest.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/udf/list/digest.md",
-      "bytes": 8662,
+      "bytes": 8892,
       "lang": "ru"
     },
     {
@@ -16021,7 +16076,7 @@
       "description": " В модуле Ip поддерживаются как IPv4, так и IPv6 адреса. По умолчанию они представляются в виде бинарных строк длиной 4 и 16 байт, соответственно.",
       "source_path": "ru/core/yql/reference/udf/list/ip.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/udf/list/ip.md",
-      "bytes": 2845,
+      "bytes": 4175,
       "lang": "ru"
     },
     {
@@ -16043,7 +16098,7 @@
       "description": " Набор обёрток вокруг функций из библиотеки libm, а также утилит Яндекс. Константы Список функций. Math::Pi() -> Double. Math::E() -> Double.",
       "source_path": "ru/core/yql/reference/udf/list/math.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/udf/list/math.md",
-      "bytes": 7693,
+      "bytes": 8606,
       "lang": "ru"
     },
     {
@@ -16076,7 +16131,7 @@
       "description": " YQL предоставляет возможность доступа к функциям и типам данных PostgreSQL.",
       "source_path": "ru/core/yql/reference/udf/list/postgres.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/udf/list/postgres.md",
-      "bytes": 14988,
+      "bytes": 14982,
       "lang": "ru"
     },
     {
@@ -16087,7 +16142,7 @@
       "description": " Список функций.",
       "source_path": "ru/core/yql/reference/udf/list/re2.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/udf/list/re2.md",
-      "bytes": 9234,
+      "bytes": 11669,
       "lang": "ru"
     },
     {
@@ -16102,6 +16157,17 @@
       "lang": "ru"
     },
     {
+      "doc_path": "ru/yql/reference/udf/list/simple_pg",
+      "url": "https://ydb.tech/docs/ru/yql/reference/udf/list/simple_pg?version=v26.1",
+      "file": "ru/yql/reference/udf/list/simple_pg.md",
+      "title": "SimplePg",
+      "description": " Модуль SimplePg предоставляет доступ к некоторым функциям из кодовой базы PostgreSQL, при этом входные и выходные аргументы адаптированны к примитивным типам.",
+      "source_path": "ru/core/yql/reference/udf/list/simple_pg.md",
+      "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/udf/list/simple_pg.md",
+      "bytes": 11515,
+      "lang": "ru"
+    },
+    {
       "doc_path": "ru/yql/reference/udf/list/string",
       "url": "https://ydb.tech/docs/ru/yql/reference/udf/list/string?version=v26.1",
       "file": "ru/yql/reference/udf/list/string.md",
@@ -16109,7 +16175,7 @@
       "description": " Функции для работы с ASCII-строками. Список функций. String::Base32Encode(string:String{Flags:AutoMap}) -> String.",
       "source_path": "ru/core/yql/reference/udf/list/string.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/udf/list/string.md",
-      "bytes": 10051,
+      "bytes": 13657,
       "lang": "ru"
     },
     {
@@ -16131,7 +16197,7 @@
       "description": " Normalize. Url::Normalize(String) -> String? Нормализует URL удобным для Web-роботов образом: приводит hostname в нижний регистр, выкидывает фрагмент и т.п.",
       "source_path": "ru/core/yql/reference/udf/list/url.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/udf/list/url.md",
-      "bytes": 10265,
+      "bytes": 10267,
       "lang": "ru"
     },
     {
@@ -16142,7 +16208,7 @@
       "description": " YSON — разработанный в Яндексе формат данных, похожий на JSON. Сходства с JSON: не имеет строгой схемы;",
       "source_path": "ru/core/yql/reference/udf/list/yson.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/udf/list/yson.md",
-      "bytes": 20881,
+      "bytes": 53942,
       "lang": "ru"
     }
   ],

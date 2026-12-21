@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/syntax/expressions.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/expressions.md"
 description: "String concatenation. Executed using the binary operator ||. As with other binary operators, if the data on either side is NULL, the result is also NULL."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Expressions
@@ -19,6 +19,8 @@ Executed using the binary operator `||`.
 As with other binary operators, if the data on either side is `NULL`, the result is also `NULL`.
 
 Don't confuse this operator with a logical "or": in SQL, it's denoted by the `OR` keyword. It's also not worth doing concatenation using `+`.
+
+There is a similar function for this operator [Concat](../builtins/basic.md#concat), which supports an arbitrary number of arguments.
 
 ### Examples
 
@@ -82,7 +84,7 @@ The operators `+`, `-`, `*`, `/`, `%` are defined for [primitive data types](../
 
 For the Decimal data type, bankers rounding is used (to the nearest even integer).
 
-#### Examples {#examples2}
+### Examples {#examples2}
 
 ```yql
 SELECT 2 + 2;

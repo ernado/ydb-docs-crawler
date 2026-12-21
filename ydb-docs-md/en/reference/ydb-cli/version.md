@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/ydb-cli/version.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/ydb-cli/version.md"
 description: "Use the version subcommand to find out the version of the YDB CLI installed and manage new version availability auto checks."
-revision: "780761e5730f9426e80edd01d9e643ba5ba3c423"
+revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
 ---
 
 # Getting YDB CLI version
