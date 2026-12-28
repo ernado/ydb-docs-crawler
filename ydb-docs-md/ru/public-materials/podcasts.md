@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/public-materials/podcasts.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/public-materials/podcasts.md"
 description: "Подкасты разделены по категориям и размечены тегами: Overview. – обзорные материалы, знакомящие с YDB и технологиями, которые применяются в ней. Use cases."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Подкасты

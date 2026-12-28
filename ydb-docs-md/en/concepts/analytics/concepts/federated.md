@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/concepts/analytics/concepts/federated.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/concepts/analytics/concepts/federated.md"
 description: "Federated queries allow you to query data stored in external systems without first loading it (ETL) into YDB. The most popular use case is working with data in"
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Federated queries

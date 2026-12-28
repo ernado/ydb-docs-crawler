@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/configuration/immediate_controls_config.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/configuration/immediate_controls_config.md"
 description: "The immediate_controls_config section provides a set of dynamic parameters for fine-tuning YDB components, including DataShard, Coordinator, SchemeShard, BlobSt"
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # immediate_controls_config

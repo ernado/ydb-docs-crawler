@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/concepts/datamodel/external_data_source.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/concepts/datamodel/external_data_source.md"
 description: "Внешний источник (external data source) - это объект в YDB, описывающий параметры подключения к внешнему источнику данных. Например, в случае ClickHouse внешний"
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Внешние источники данных

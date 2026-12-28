@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/dev/terraform.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/dev/terraform.md"
 description: "Terraform can create, delete, and modify the following objects inside a YDB cluster: tables. indexes of tables. change data capture for tables. topics. Warning."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Managing YDB using Terraform

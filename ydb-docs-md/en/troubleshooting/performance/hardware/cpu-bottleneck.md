@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/troubleshooting/performance/hardware/cpu-bottleneck.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/troubleshooting/performance/hardware/cpu-bottleneck.md"
 description: "High CPU usage can lead to slow query processing and increased response times. When CPU resources are constrained, the database may have difficulty handling com"
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # CPU bottleneck
@@ -28,7 +28,7 @@ YDB nodes primarily consume CPU resources for running [actors](../../../concepts
 
    4. On the **Info** tab, click the **CPU** button and see if any pools show high CPU usage.
 
-      ![](https://ydb.tech/docs/docs-assets/ydb-platform--ydb/rev/628a039b250b8d43945fdb2f0dc5d8d3a757f1df/en/troubleshooting/performance/hardware/_assets/embedded-ui-cpu-system-pool.png)
+      ![](https://ydb.tech/docs/docs-assets/ydb-platform--ydb/rev/14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff/en/troubleshooting/performance/hardware/_assets/embedded-ui-cpu-system-pool.png)
 
 2. Use Grafana charts to analyze CPU utilization in all pools:
 

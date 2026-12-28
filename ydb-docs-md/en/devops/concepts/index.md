@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/devops/concepts/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/devops/concepts/index.md"
 description: "This section supplements the general Concepts YDB section with theoretical materials primarily relevant for DevOps engineers. Main topics:"
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Concepts for DevOps Engineers

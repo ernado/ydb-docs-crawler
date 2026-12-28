@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/ydb-cli/export-import/tools-dump.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/ydb-cli/export-import/tools-dump.md"
 description: "Кластер. Команда admin сluster dump выгружает в клиентскую файловую систему метаданные кластера, в описанном в статье Файловая структура выгрузки формате:"
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Выгрузка в файловую систему

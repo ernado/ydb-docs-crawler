@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/integrations/vectorsearch/llamaindex.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/integrations/vectorsearch/llamaindex.md"
 description: "LlamaIndex is a Python framework for building applications that retrieve information from your data and pass it to a language model. The llama-index-ydb integra"
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # LlamaIndex

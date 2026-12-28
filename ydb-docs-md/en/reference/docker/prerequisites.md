@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/docker/prerequisites.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/docker/prerequisites.md"
 description: "Before using the YDB in Docker, install and configure the Docker environment. Refer to the official documentation for your operating system: Linux. macOS."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Prerequisites for working with YDB in Docker

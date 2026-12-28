@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/syntax/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/index.md"
 description: "Lexical structure. Expressions. SELECT. VALUES. CREATE TABLE. DROP TABLE. INSERT. SHOW CREATE. ANALYZE. ALTER TABLE. UPDATE. DELETE. REPLACE. UPSERT."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # List of articles on YQL syntax

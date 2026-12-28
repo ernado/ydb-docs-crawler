@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/syntax/lexer.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/lexer.md"
 description: "The query in the YQL language is a valid UTF-8 text consisting of statements separated by semicolons (; ). The last semicolon can be omitted."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Lexical structure

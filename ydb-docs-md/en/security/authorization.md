@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/security/authorization.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/security/authorization.md"
 description: "Basic concepts. Authorization in YDB is based on the concepts of: Access object. Access subject. Access right. Access control list. Owner. User. Group."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Authorization

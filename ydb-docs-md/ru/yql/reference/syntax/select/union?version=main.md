@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/syntax/select/union.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/select/union.md"
 description: "UNION. Объединение результатов нескольких подзапросов с удалением дубликатов. Поведение идентично последовательному исполнению UNION ALL и SELECT DISTINCT *."
-revision: "5a9413868240752049c1afe0527ce93ecc396ee7"
+revision: "fec679f82583b1976962c49b868f65640174f7c0"
 ---
 
 # Объединение результатов подзапросов (UNION)

@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/reference/observability/tracing/setup.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/observability/tracing/setup.md"
 description: "Примечание. Подробно трассировка описана на сайте opentelemetry в разделе observability primer."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Трассировка в YDB

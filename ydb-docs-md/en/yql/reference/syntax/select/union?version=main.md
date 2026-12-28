@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/syntax/select/union.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/select/union.md"
 description: "UNION. Union of the results of the underlying queries, with duplicates removed. Behavior is identical to using UNION ALL followed by SELECT DISTINCT *."
-revision: "5a9413868240752049c1afe0527ce93ecc396ee7"
+revision: "fec679f82583b1976962c49b868f65640174f7c0"
 ---
 
 # Combining subquery results (UNION)

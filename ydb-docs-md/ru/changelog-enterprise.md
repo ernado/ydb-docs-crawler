@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/changelog-enterprise.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/changelog-enterprise.md"
 description: "Версия 26.1 Версия 26.1.1.ent.3. Дата выхода: 3 августа 2026."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Список изменений сервера Корпоративной СУБД Яндекса

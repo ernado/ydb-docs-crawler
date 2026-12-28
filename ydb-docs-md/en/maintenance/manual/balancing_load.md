@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/maintenance/manual/balancing_load.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/maintenance/manual/balancing_load.md"
 description: "YDB supports two methods for disk load balancing: Distribute the load evenly across groups. Distribute VDisks evenly across block store volumes."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Disk load balancing

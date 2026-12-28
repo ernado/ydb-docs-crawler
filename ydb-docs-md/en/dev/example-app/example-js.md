@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/dev/example-app/example-js.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/dev/example-app/example-js.md"
 description: "This page provides a detailed description of the example application code that uses the YDB JavaScript SDK."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Example app in JavaScript

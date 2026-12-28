@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/syntax/create-backup-collection.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/create-backup-collection.md"
 description: "The CREATE BACKUP COLLECTION statement creates a backup collection. CREATE BACKUP COLLECTION collection_name ( TABLE table_name [, TABLE another_table_name...]"
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # CREATE BACKUP COLLECTION

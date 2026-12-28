@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/reference/configuration/table_service_config.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/configuration/table_service_config.md"
 description: "The table_service_config section contains configuration parameters for the table service, including spilling settings. spilling_service_config."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # `table_service_config` configuration section

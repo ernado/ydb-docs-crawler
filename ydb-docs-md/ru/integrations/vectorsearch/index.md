@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/integrations/vectorsearch/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/integrations/vectorsearch/index.md"
 description: "Инструмент Инструкция. LangChain. Инструкция. LlamaIndex. Инструкция. Mem0. Инструкция."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Векторный поиск

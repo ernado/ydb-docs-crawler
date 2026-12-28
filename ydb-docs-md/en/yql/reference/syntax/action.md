@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/syntax/action.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/action.md"
 description: "DEFINE ACTION. Specifies a named action that is a parameterizable block of multiple top-level expressions. Syntax. DEFINE ACTION: action definition."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # ACTION

@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/recipes/backup-collections/microservices-backup-strategy.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/recipes/backup-collections/microservices-backup-strategy.md"
 description: "Organize backup collections by service boundaries for independent backup and recovery operations. Service-specific collections."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Backup Strategy for Microservices

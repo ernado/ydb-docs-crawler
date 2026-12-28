@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/recipes/ttl.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/recipes/ttl.md"
 description: "This section contains recipes for configuration of table's TTL with YQL. Enabling TTL for an existing table."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Configuring Time to Live (TTL)

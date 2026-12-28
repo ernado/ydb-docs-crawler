@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/security/encryption/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/security/encryption/index.md"
 description: "YDB предоставляет два основных подхода к шифрованию пользовательских данных: Шифрование данных при хранении. Шифрование данных при передаче."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Шифрование в YDB

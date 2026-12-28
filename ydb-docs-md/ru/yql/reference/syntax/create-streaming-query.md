@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/syntax/create-streaming-query.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/create-streaming-query.md"
 description: "CREATE STREAMING QUERY создаёт потоковый запрос. Синтаксис."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # CREATE STREAMING QUERY
@@ -120,6 +120,33 @@ DO BEGIN
             Name Utf8 NOT NULL
         )
     );
+
+END DO
+```
+
+### Чтение с указанием читателя {#example-consumer}
+
+Чтение топика [читателем](../../../concepts/datamodel/topic.md#consumer), заданным в прагме `PRAGMA pq.Consumer`. Подробнее о читателях — в разделе [Использование читателя](create-streaming-query.md#consumer-usage).
+
+```yql
+CREATE STREAMING QUERY my_streaming_query AS
+DO BEGIN
+
+PRAGMA pq.Consumer = "my_consumer";
+
+UPSERT INTO output_table
+SELECT
+    Id,
+    Name
+FROM
+    input_topic -- или внешний топик ext_source.input_topic
+WITH (
+    FORMAT = json_each_row,  -- Формат входных данных
+    SCHEMA = (               -- Схема входных данных
+        Id Uint64 NOT NULL,
+        Name Utf8 NOT NULL
+    )
+);
 
 END DO
 ```

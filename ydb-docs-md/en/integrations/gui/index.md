@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/integrations/gui/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/integrations/gui/index.md"
 description: "Environment Instruction Compatibility level. Embedded UI. Instruction. DBeaver. Instruction. By JDBC-driver. JetBrains Database viewer. —. By JDBC-driver."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Graphical user interfaces

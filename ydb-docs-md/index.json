@@ -4,14 +4,14 @@
   "languages": [
     {
       "lang": "en",
-      "revision": "628a039b250b8d43945fdb2f0dc5d8d3a757f1df",
+      "revision": "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff",
       "page_count": 730,
       "toc": "toc.en.json",
       "summary": "SUMMARY.en.md"
     },
     {
       "lang": "ru",
-      "revision": "628a039b250b8d43945fdb2f0dc5d8d3a757f1df",
+      "revision": "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff",
       "page_count": 742,
       "toc": "toc.ru.json",
       "summary": "SUMMARY.ru.md"
@@ -841,7 +841,7 @@
       "description": "A streaming query is a type of query designed for continuous processing of an unbounded data stream ( stream processing ). Unlike regular queries, a streaming q",
       "source_path": "en/core/concepts/streaming-query/streaming-query.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/concepts/streaming-query/streaming-query.md",
-      "bytes": 8355,
+      "bytes": 8573,
       "lang": "en"
     },
     {
@@ -4130,7 +4130,7 @@
       "description": " YDB implements feature flags following the established feature toggling approach.",
       "source_path": "en/core/reference/configuration/feature_flags.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/reference/configuration/feature_flags.md",
-      "bytes": 8063,
+      "bytes": 8343,
       "lang": "en"
     },
     {
@@ -6701,10 +6701,10 @@
       "url": "https://ydb.tech/docs/en/yql/reference/syntax/alter_database/?version=v26.1",
       "file": "en/yql/reference/syntax/alter_database/index.md",
       "title": "ALTER DATABASE",
-      "description": " Changes database settings. Syntax. ALTER DATABASE path action; Parameters. path — path to the database;",
+      "description": " Experimental feature. This feature is under development and is disabled by default by the enable_alter_database flag.",
       "source_path": "en/core/yql/reference/syntax/alter_database/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/alter_database/index.md",
-      "bytes": 864,
+      "bytes": 1424,
       "lang": "en"
     },
     {
@@ -6712,10 +6712,10 @@
       "url": "https://ydb.tech/docs/en/yql/reference/syntax/alter_database/owner?version=v26.1",
       "file": "en/yql/reference/syntax/alter_database/owner.md",
       "title": "Change database owner",
-      "description": " Changes the database owner. Only a database administrator can perform this operation. Syntax. ALTER DATABASE path OWNER TO user_name; Parameters.",
+      "description": " Experimental feature. This feature is under development and is disabled by default by the enable_alter_database flag.",
       "source_path": "en/core/yql/reference/syntax/alter_database/owner.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/alter_database/owner.md",
-      "bytes": 1035,
+      "bytes": 1555,
       "lang": "en"
     },
     {
@@ -6723,10 +6723,10 @@
       "url": "https://ydb.tech/docs/en/yql/reference/syntax/alter_database/settings?version=v26.1",
       "file": "en/yql/reference/syntax/alter_database/settings.md",
       "title": "Change database settings",
-      "description": " Changes database settings. Only a database administrator can perform this operation. Syntax. ALTER DATABASE path SET ( key = value,...). Parameters.",
+      "description": " Experimental feature. This feature is under development and is disabled by default by the enable_alter_database flag.",
       "source_path": "en/core/yql/reference/syntax/alter_database/settings.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/alter_database/settings.md",
-      "bytes": 1698,
+      "bytes": 2215,
       "lang": "en"
     },
     {
@@ -6990,7 +6990,7 @@
       "description": " CREATE STREAMING QUERY creates a streaming query. Syntax.",
       "source_path": "en/core/yql/reference/syntax/create-streaming-query.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/create-streaming-query.md",
-      "bytes": 6100,
+      "bytes": 6772,
       "lang": "en"
     },
     {
@@ -8860,7 +8860,7 @@
       "description": "Потоковый запрос — это тип запроса, предназначенный для непрерывной обработки неограниченного потока данных ( stream processing ). В отличие от обычных запросов",
       "source_path": "ru/core/concepts/streaming-query/streaming-query.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/concepts/streaming-query/streaming-query.md",
-      "bytes": 14451,
+      "bytes": 14709,
       "lang": "ru"
     },
     {
@@ -12248,7 +12248,7 @@
       "description": " В рамках классического подхода feature toggling проект YDB реализует механизм фича-флагов.",
       "source_path": "ru/core/reference/configuration/feature_flags.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/reference/configuration/feature_flags.md",
-      "bytes": 13076,
+      "bytes": 13420,
       "lang": "ru"
     },
     {
@@ -14852,10 +14852,10 @@
       "url": "https://ydb.tech/docs/ru/yql/reference/syntax/alter_database/?version=v26.1",
       "file": "ru/yql/reference/syntax/alter_database/index.md",
       "title": "ALTER DATABASE",
-      "description": " Изменяет настройки базы данных. Синтаксис. ALTER DATABASE path action; Параметры. path — путь к базе данных;",
+      "description": " Экспериментальная функциональность. Функциональность находится в разработке и по умолчанию выключена флагом enable_alter_database.",
       "source_path": "ru/core/yql/reference/syntax/alter_database/index.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/alter_database/index.md",
-      "bytes": 1142,
+      "bytes": 2104,
       "lang": "ru"
     },
     {
@@ -14863,10 +14863,10 @@
       "url": "https://ydb.tech/docs/ru/yql/reference/syntax/alter_database/owner?version=v26.1",
       "file": "ru/yql/reference/syntax/alter_database/owner.md",
       "title": "Изменение владельца базы данных",
-      "description": " Изменяет владельца базы данных. Выполнить операцию может только администратор базы данных. Синтаксис. ALTER DATABASE path OWNER TO user_name; Параметры.",
+      "description": " Экспериментальная функциональность. Функциональность находится в разработке и по умолчанию выключена флагом enable_alter_database.",
       "source_path": "ru/core/yql/reference/syntax/alter_database/owner.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/alter_database/owner.md",
-      "bytes": 1482,
+      "bytes": 2366,
       "lang": "ru"
     },
     {
@@ -14874,10 +14874,10 @@
       "url": "https://ydb.tech/docs/ru/yql/reference/syntax/alter_database/settings?version=v26.1",
       "file": "ru/yql/reference/syntax/alter_database/settings.md",
       "title": "Изменение настроек базы данных",
-      "description": " Изменяет настройки базы данных. Выполнить операцию может только администратор базы данных. Синтаксис. ALTER DATABASE path SET ( key = value,...). Параметры.",
+      "description": " Экспериментальная функциональность. Функциональность находится в разработке и по умолчанию выключена флагом enable_alter_database.",
       "source_path": "ru/core/yql/reference/syntax/alter_database/settings.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/alter_database/settings.md",
-      "bytes": 2430,
+      "bytes": 3310,
       "lang": "ru"
     },
     {
@@ -15152,7 +15152,7 @@
       "description": " CREATE STREAMING QUERY создаёт потоковый запрос. Синтаксис.",
       "source_path": "ru/core/yql/reference/syntax/create-streaming-query.md",
       "vcs_url": "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/create-streaming-query.md",
-      "bytes": 9069,
+      "bytes": 9905,
       "lang": "ru"
     },
     {

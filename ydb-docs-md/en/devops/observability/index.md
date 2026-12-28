@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/devops/observability/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/devops/observability/index.md"
 description: "This section contains descriptions for working with YDB cluster observability tools. Main subsections: Setting Up YDB Cluster Monitoring. Logging in YDB."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Observability Overview

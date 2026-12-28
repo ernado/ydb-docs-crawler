@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/recipes/backup-collections/microservices-backup-strategy.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/recipes/backup-collections/microservices-backup-strategy.md"
 description: "Организация коллекций резервных копий по границам сервисов для независимых операций резервного копирования и восстановления. Коллекции для отдельных сервисов."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Стратегия резервного копирования для микросервисов

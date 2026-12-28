@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/yql/reference/syntax/alter-transfer.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/yql/reference/syntax/alter-transfer.md"
 description: "Вызов ALTER TRANSFER изменяет параметры и состояние экземпляра трансфера. Синтаксис. ALTER TRANSFER <name> [ SET USING lambda | SET ( option = value [,...])]."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # ALTER TRANSFER

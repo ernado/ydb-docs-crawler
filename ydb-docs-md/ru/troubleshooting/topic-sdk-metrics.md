@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/troubleshooting/topic-sdk-metrics.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/troubleshooting/topic-sdk-metrics.md"
 description: "В этой статье описаны типовые сценарии поиска причин задержек чтения, записи и подтверждения сообщений по метрикам топиков YDB SDK. Имена метрик в сценариях ука"
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Диагностика клиентов топиков по метрикам SDK

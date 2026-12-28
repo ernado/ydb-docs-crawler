@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/analyst/datasets/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/analyst/datasets/index.md"
 description: "These pages describe popular datasets that you can load into YDB to familiarize yourself with the database's functionality and test various use cases."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Overview

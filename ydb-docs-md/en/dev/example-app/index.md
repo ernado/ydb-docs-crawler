@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/dev/example-app/index.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/dev/example-app/index.md"
 description: "This section outlines the implementation of example applications, all designed to perform similar functions, using the YDB SDKs across various programming langu"
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Example applications working with YDB

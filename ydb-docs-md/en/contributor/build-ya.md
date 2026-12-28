@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/contributor/build-ya.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/contributor/build-ya.md"
 description: "Ya Make is a build and test system used historically for YDB development. Initially designed for C++, now it supports number of programming languages including"
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Build and test YDB using Ya Make

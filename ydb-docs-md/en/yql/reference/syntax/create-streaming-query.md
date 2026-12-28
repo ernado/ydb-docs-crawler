@@ -7,7 +7,7 @@ lang: "en"
 source_path: "en/core/yql/reference/syntax/create-streaming-query.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/en/core/yql/reference/syntax/create-streaming-query.md"
 description: "CREATE STREAMING QUERY creates a streaming query. Syntax."
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # CREATE STREAMING QUERY
@@ -120,6 +120,33 @@ DO BEGIN
             Name Utf8 NOT NULL
         )
     );
+
+END DO
+```
+
+### Reading with a Consumer {#example-consumer}
+
+Reading a topic with a [consumer](../../../concepts/datamodel/topic.md#consumer) set in the `PRAGMA pq.Consumer` pragma. For more about consumers, see the [Using a Consumer](create-streaming-query.md#consumer-usage) section.
+
+```yql
+CREATE STREAMING QUERY my_streaming_query AS
+DO BEGIN
+
+PRAGMA pq.Consumer = "my_consumer";
+
+UPSERT INTO output_table
+SELECT
+    Id,
+    Name
+FROM
+    input_topic -- or external topic ext_source.input_topic
+WITH (
+    FORMAT = json_each_row,  -- Input data format
+    SCHEMA = (               -- Input data schema
+        Id Uint64 NOT NULL,
+        Name Utf8 NOT NULL
+    )
+);
 
 END DO
 ```

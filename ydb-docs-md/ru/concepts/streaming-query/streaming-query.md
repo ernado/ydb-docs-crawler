@@ -7,7 +7,7 @@ lang: "ru"
 source_path: "ru/core/concepts/streaming-query/streaming-query.md"
 vcs_url: "https://github.com/ydb-platform/ydb/tree/main/ydb/docs/ru/core/concepts/streaming-query/streaming-query.md"
 description: "Потоковый запрос — это тип запроса, предназначенный для непрерывной обработки неограниченного потока данных ( stream processing ). В отличие от обычных запросов"
-revision: "628a039b250b8d43945fdb2f0dc5d8d3a757f1df"
+revision: "14471ed9e0a2a78da0fdfa2e326f2dd2974d5aff"
 ---
 
 # Потоковые запросы
@@ -74,7 +74,7 @@ YDB реализует потоковую обработку как часть �
 
 Также не поддерживаются в текущей версии:
 
-- Признак [важного читателя](../datamodel/topic.md#important-consumer) для потребителей, используемых потоковыми запросами.
+- Создание [важного читателя](../datamodel/topic.md#important-consumer) в тексте потокового запроса. Чтобы использовать важного читателя, создайте его в источнике заранее и укажите в прагме `PRAGMA pq.Consumer` — пример в [CREATE STREAMING QUERY](../../yql/reference/syntax/create-streaming-query.md#example-consumer).
 - [Автопартиционирование](../datamodel/topic.md#autopartitioning) (split/merge партиций) топиков, используемых потоковыми запросами. При увеличении числа партиций в топике, из которого читает работающий потоковый запрос, новые партиции не будут обрабатываться.
 - Изменение текста работающего запроса. Чтобы изменить запрос, его нужно пересоздать — удалить с помощью [DROP STREAMING QUERY](../../yql/reference/syntax/drop-streaming-query.md) и создать заново с помощью [CREATE STREAMING QUERY](../../yql/reference/syntax/create-streaming-query.md).
 
